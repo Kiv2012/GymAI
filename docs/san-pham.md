@@ -29,8 +29,8 @@ Nếu đưa FitTrack thành app Android có tài khoản và đồng bộ, ghi b
 | Chỉ số | Hiện tại | Mục tiêu | Đo bằng gì |
 |---|---|---|---|
 | App có mặt trên Google Play (production) | Chưa có | Phát hành | Google Play Console |
-| Người dùng hoạt động hằng tuần (WAU) | 0 | _[CẦN XÁC NHẬN]_ | Số user có ≥ 1 buổi tập trong 7 ngày (Supabase) |
-| Giữ chân sau 30 ngày | 0 | _[CẦN XÁC NHẬN]_ ví dụ ≥ 20% | Play Console / truy vấn Supabase |
+| Người dùng hoạt động hằng tuần (WAU) | 0 | 100 sau 3 tháng phát hành | Số user có ≥ 1 buổi tập trong 7 ngày (Supabase) |
+| Giữ chân sau 30 ngày | 0 | ≥ 20% | Play Console / truy vấn Supabase |
 | Tỷ lệ phiên không crash | — | ≥ 99,5% | Sentry / Android vitals |
 | Ghi một set | — | ≤ 3 lần chạm, chạy được khi offline | Kiểm thử E2E |
 
@@ -73,7 +73,7 @@ Nếu đưa FitTrack thành app Android có tài khoản và đồng bộ, ghi b
 
 ## Ràng buộc
 
-- Thời hạn: _[CẦN XÁC NHẬN]_.
+- Thời hạn: không gấp, ưu tiên chất lượng.
 - Ngân sách: gói miễn phí cho backend giai đoạn đầu. Phí Google Play Developer 25 USD, trả một lần.
 - Nền tảng: Android trước, cài từ Google Play.
 - Đội ngũ: một người làm cùng AI.
@@ -107,5 +107,4 @@ Nếu đưa FitTrack thành app Android có tài khoản và đồng bộ, ghi b
 
 ## Câu hỏi còn mở
 
-- Thời hạn phát hành.
-- Mục tiêu số cho WAU và tỷ lệ giữ chân 30 ngày.
+- _(không còn)_

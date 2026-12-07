@@ -1,0 +1,99 @@
+# Nhiệm vụ: Khung dự án (Mốc 1)
+
+> Đề xuất: [de-xuat.md](de-xuat.md). Mỗi nhiệm vụ làm trong khoảng 15–60 phút, có test và lệnh kiểm tra riêng.
+> AI tick `[x]` khi đã làm xong và lệnh kiểm tra đã đạt. Chỉ chủ dự án mới đánh dấu cả thay đổi là "Xong".
+> Nhánh: `feat/khung-du-an`.
+
+## Giai đoạn 1: Chuẩn bị
+
+- [ ] **1. Khởi tạo app Expo bằng pnpm**
+  - File:
+    - `package.json` (có `packageManager`), `pnpm-lock.yaml`, `.npmrc` (`node-linker=hoisted`), `.nvmrc` (Node LTS);
+    - `tsconfig.json` (`strict`, alias `@/*` → `src/*`), `app/`.
+  - Cách làm: `corepack enable`, chạy `create-expo-app` template `default` vào thư mục tạm rồi chép vào repo. Không ghi đè `.gitignore` và `.editorconfig` của bộ chuẩn; phần cần thiết của template thì gộp vào.
+  - Test: chưa có (nhiệm vụ hạ tầng).
+  - Kiểm tra: `pnpm install --frozen-lockfile` và `npx expo-doctor`. Mong đợi: cài xong, doctor không lỗi.
+  - Commit: `chore(app): khởi tạo Expo + TypeScript + Expo Router bằng pnpm`
+
+- [ ] **2. Dọn code mẫu và cấu hình app**
+  - File: `app.config.ts` (thay `app.json`: tên GymAI, slug `gymai`, package `vn.gymai.app`, scheme `gymai`, `userInterfaceStyle: automatic`). Xóa màn hình, component và hook mẫu của template.
+  - Test: chưa có.
+  - Kiểm tra: `npx expo config --type public`. Mong đợi: `android.package` là `vn.gymai.app`, `name` là `GymAI`.
+  - Commit: `chore(app): cấu hình GymAI và bỏ code mẫu`
+
+## Giai đoạn 2: Cổng chất lượng (YC-05)
+
+- [ ] **3. Prettier + ESLint, chặn import chéo feature**
+  - File: `eslint.config.js` (`eslint-config-expo` + `import/no-restricted-paths` cho từng zone `src/features/*`; shared không import features; features không import `app/`), `.prettierrc`, `.prettierignore`, script `lint`, `format`, `format:check`.
+  - Test: tạo tạm một file vi phạm `src/features/workout/__lint_probe__.ts` import từ `src/features/exercises`, chạy lint để thấy lỗi, rồi xóa file. Ghi kết quả vào báo cáo.
+  - Kiểm tra: `pnpm lint` và `pnpm format:check`. Mong đợi: 0 lỗi (sau khi xóa file thử).
+  - Commit: `chore(lint): ESLint, Prettier và ranh giới import giữa feature`
+
+- [ ] **4. Jest + RNTL với ngưỡng độ phủ 80%**
+  - File: `jest.config.js` (preset `jest-expo`, `coverageThreshold.global` lines/branches/functions/statements 80, `collectCoverageFrom` gồm `src/**/*.{ts,tsx}` và `app/**/*.{ts,tsx}`), `jest.setup.ts`, script `typecheck`, `test`, `test:coverage`.
+  - Test: `src/theme/__tests__/tokens.test.ts`: bộ `light` và `dark` có cùng khóa token.
+  - Kiểm tra: `pnpm typecheck` và `pnpm test:coverage`. Mong đợi: pass. Thử hạ độ phủ (tạm bỏ test) thì lệnh thoát với mã khác 0.
+  - Commit: `test: cấu hình Jest + RNTL, ngưỡng độ phủ 80%`
+
+## Giai đoạn 3: Khung giao diện
+
+- [ ] **5. Theme token + `useTheme` + UI dùng chung (YC-03)**
+  - File: `src/theme/{tokens.ts,useTheme.ts,index.ts}`, `src/components/ui/{Screen.tsx,ThemedText.tsx,index.ts}`.
+  - Test: `src/theme/__tests__/useTheme.test.tsx` (mock `useColorScheme` trả `dark` thì nhận bộ màu `dark`, trả `light` hoặc `null` thì nhận `light`); `src/components/ui/__tests__/Screen.test.tsx` (nền lấy theo theme, áp dụng safe area).
+  - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass, ≥ 80%.
+  - Commit: `feat(theme): token sáng/tối và thành phần UI dùng chung`
+
+- [ ] **6. Điều hướng 5 tab + màn hình giữ chỗ (YC-01)**
+  - File:
+    - `app/_layout.tsx`, `app/(tabs)/_layout.tsx`;
+    - `app/(tabs)/{index,workout,exercises,progress,profile}.tsx` (route mỏng);
+    - `src/features/{home,workout,exercises,progress,profile}/screens/*Screen.tsx`;
+    - `.gitkeep` cho `src/features/auth`, `src/db`, `src/sync`, `src/lib`.
+  - Test: `app/__tests__/tabs.test.tsx` (dùng `renderRouter` từ `expo-router/testing-library`): mở `/` thấy Home và đủ 5 tab có `accessibilityLabel`; chạm "Exercises" thì thấy màn hình Exercises.
+  - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass.
+  - Commit: `feat(nav): điều hướng 5 tab với màn hình giữ chỗ`
+
+- [ ] **7. Not-found + ErrorBoundary gốc (YC-02, YC-04)** `[song song với 6 sau khi có _layout]`
+  - File: `app/+not-found.tsx`, `src/components/ui/ErrorFallback.tsx`, export `ErrorBoundary` trong `app/_layout.tsx`.
+  - Test: `app/__tests__/not-found.test.tsx` (route `/khong-ton-tai` thì thấy "Không tìm thấy"; chạm "Về trang chủ" thì về Home); `src/components/ui/__tests__/ErrorFallback.test.tsx` (hiển thị thông báo, chạm "Thử lại" thì gọi `retry`).
+  - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass.
+  - Commit: `feat(nav): màn hình không tìm thấy và ErrorBoundary gốc`
+
+## Giai đoạn 4: CI và build
+
+- [ ] **8. Bật bước kiểm tra trên CI (YC-06)**
+  - File: `.github/workflows/kiem-tra.yml`: thêm `pnpm/action-setup` và `actions/setup-node` (ghim SHA, `node-version-file: .nvmrc`, cache pnpm), bỏ comment bước "Kiểm tra dự án" (`pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test:coverage`).
+  - Test: chính workflow.
+  - Kiểm tra: push nhánh `feat/khung-du-an` và mở PR (xin phép trước khi push). Mong đợi: job `kiem-tra` xanh.
+  - Commit: `ci: chạy lint, typecheck, test có độ phủ trên GitHub Actions`
+
+- [ ] **9. Cấu hình EAS và build APK preview (YC-07)**
+  - File: `eas.json` (profile `development` với dev client, `preview` ra APK có `distribution: internal`, `production` ra AAB).
+  - Cần chủ dự án: tạo tài khoản expo.dev và tự chạy `npx eas-cli login` (AI không nhập mật khẩu). Sau đó `npx eas-cli init` sẽ gắn `projectId` vào `app.config.ts`.
+  - Test: kiểm thủ công trên máy thật.
+  - Kiểm tra: `npx eas-cli build -p android --profile preview`. Mong đợi: có link APK; cài lên điện thoại thì app "GymAI" mở vào Home.
+  - Commit: `chore(build): cấu hình EAS build`
+
+## Giai đoạn cuối: Hoàn thiện
+
+- [ ] **10. Chạy kiểm tra toàn bộ và chốt lệnh**
+  - Kiểm tra: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo-doctor`. Mong đợi: tất cả đạt.
+  - Kiểm thủ công: `npx expo start` và mở bằng Expo Go, chuyển đủ 5 tab, đổi máy sang chế độ tối.
+  - Tài liệu (AGENTS.md §2, `cau-hinh.yaml`, `kien-truc.md`, CHANGELOG) không cập nhật ở đây mà ở `/hoan-tat`, sau Cổng 2.
+
+## Bảng đối chiếu
+
+| Mã yêu cầu / kịch bản (`YC-xx`) | Nhiệm vụ | Test |
+|---|---|---|
+| `YC-01` mở app, chuyển tab | 6 | `app/__tests__/tabs.test.tsx` |
+| `YC-02` deep link sai | 7 | `app/__tests__/not-found.test.tsx` |
+| `YC-03` theme tối | 5 | `src/theme/__tests__/useTheme.test.tsx`, `src/components/ui/__tests__/Screen.test.tsx`, `src/theme/__tests__/tokens.test.ts` |
+| `YC-04` lỗi render | 7 | `src/components/ui/__tests__/ErrorFallback.test.tsx` |
+| `YC-05` độ phủ thấp | 4 | Chạy `pnpm test:coverage` khi đã tạm bỏ test, mong đợi exit ≠ 0 (ghi trong báo cáo) |
+| `YC-05` import chéo | 3 | File thử `__lint_probe__.ts`, chạy `pnpm lint` thấy lỗi (ghi trong báo cáo) |
+| `YC-06` CI | 8 | Job `kiem-tra` trên PR |
+| `YC-07` APK preview | 9 | Kiểm thủ công trên máy thật |
+
+## Lệch kế hoạch
+
+<!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
