@@ -56,7 +56,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
 
 ## Giai đoạn 3: Ghi chú
 
-- [ ] **6. Ghi chú mock RN trong `jest.setup.ts`**
+- [x] **6. Ghi chú mock RN trong `jest.setup.ts`**
   - File: `jest.setup.ts`
   - Nội dung: vì sao mock đường dẫn nội bộ (`useColorScheme` của RN 0.88 đọc thẳng `getColorScheme`, không spy được qua `Appearance`), rủi ro khi nâng RN, và cách kiểm lại (chạy `useTheme.test.tsx` và `tabs.test.tsx` chế độ tối)
   - Test: không có hành vi mới; các test hiện có giữ xanh
