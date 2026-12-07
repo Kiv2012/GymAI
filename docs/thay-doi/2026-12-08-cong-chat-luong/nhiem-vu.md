@@ -19,7 +19,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
   - Kiểm tra: `pnpm test __tests__/lint`. Mong đợi: passed. Tạm xoá zone feature trong `eslint.config.js` thì test đỏ (thử tay rồi trả lại)
   - Commit: `test(lint): test hồi quy cho luật ranh giới import`
 
-- [ ] **2. Test kiểm ngưỡng độ phủ**
+- [x] **2. Test kiểm ngưỡng độ phủ**
   - File: `__tests__/lint/jest-config.test.ts`
   - Test (YC-05): `coverageThreshold.global` có `lines`, `branches`, `functions`, `statements` đều ≥ 80
   - Kiểm tra: `pnpm test __tests__/lint`. Mong đợi: passed. Tạm hạ `lines` xuống 79 thì đỏ (thử tay rồi trả lại)
