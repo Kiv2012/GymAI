@@ -1,0 +1,14 @@
+node_modules/
+pnpm-lock.yaml
+coverage/
+dist/
+.expo/
+android/
+ios/
+docs/
+*.md
+.claude/
+.agents/
+assets/
+.github/
+.pre-commit-config.yaml

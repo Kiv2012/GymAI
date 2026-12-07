@@ -23,7 +23,7 @@
 
 ## Giai đoạn 2: Cổng chất lượng (YC-05)
 
-- [ ] **3. Prettier + ESLint, chặn import chéo feature**
+- [x] **3. Prettier + ESLint, chặn import chéo feature**
   - File: `eslint.config.js` (`eslint-config-expo` + `import/no-restricted-paths` cho từng zone `src/features/*`; shared không import features; features không import `app/`), `.prettierrc`, `.prettierignore`, script `lint`, `format`, `format:check`.
   - Test: tạo tạm một file vi phạm `src/features/workout/__lint_probe__.ts` import từ `src/features/exercises`, chạy lint để thấy lỗi, rồi xóa file. Ghi kết quả vào báo cáo.
   - Kiểm tra: `pnpm lint` và `pnpm format:check`. Mong đợi: 0 lỗi (sau khi xóa file thử).
