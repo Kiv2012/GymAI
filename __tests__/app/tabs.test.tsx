@@ -1,7 +1,15 @@
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Platform } from 'react-native';
 
 import { mockColorScheme } from '@/test-utils/colorScheme';
 import { colors } from '@/theme';
+
+/** Nút tab: React Navigation dùng role 'button' trên iOS (nhãn "Home, tab, 1 of 5") và 'tab' trên Android. */
+function getTab(name: string) {
+  return screen.getByRole(Platform.OS === 'ios' ? 'button' : 'tab', {
+    name: new RegExp(`^${name}\\b`),
+  });
+}
 
 const TABS = [
   { name: 'Home', path: '/' },
@@ -18,9 +26,9 @@ describe('điều hướng tab', () => {
     expect(router.getPathname()).toBe('/');
     expect(screen.getByRole('header', { name: 'Home' })).toBeOnTheScreen();
     for (const { name } of TABS) {
-      expect(screen.getByLabelText(`Tab ${name}`)).toBeOnTheScreen();
+      expect(getTab(name)).toBeOnTheScreen();
     }
-    expect(screen.getByLabelText('Tab Home')).toBeSelected();
+    expect(getTab('Home')).toBeSelected();
   });
 
   it.each(TABS.slice(1))(
@@ -28,12 +36,12 @@ describe('điều hướng tab', () => {
     async ({ name, path }) => {
       const router = await renderRouter('./app', { initialUrl: '/' });
 
-      await fireEvent.press(screen.getByLabelText(`Tab ${name}`));
+      await fireEvent.press(getTab(name));
 
       expect(router.getPathname()).toBe(path);
       expect(await screen.findByRole('header', { name })).toBeOnTheScreen();
-      expect(screen.getByLabelText(`Tab ${name}`)).toBeSelected();
-      expect(screen.getByLabelText('Tab Home')).not.toBeSelected();
+      expect(getTab(name)).toBeSelected();
+      expect(getTab('Home')).not.toBeSelected();
     },
   );
 });
