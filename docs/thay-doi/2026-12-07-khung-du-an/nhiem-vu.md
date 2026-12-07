@@ -15,7 +15,7 @@
   - Kiểm tra: `pnpm install --frozen-lockfile` và `npx expo-doctor`. Mong đợi: cài xong, doctor không lỗi.
   - Commit: `chore(app): khởi tạo Expo + TypeScript + Expo Router bằng pnpm`
 
-- [ ] **2. Dọn code mẫu và cấu hình app**
+- [x] **2. Dọn code mẫu và cấu hình app**
   - File: `app.config.ts` (thay `app.json`: tên GymAI, slug `gymai`, package `vn.gymai.app`, scheme `gymai`, `userInterfaceStyle: automatic`). Xóa màn hình, component và hook mẫu của template.
   - Test: chưa có.
   - Kiểm tra: `npx expo config --type public`. Mong đợi: `android.package` là `vn.gymai.app`, `name` là `GymAI`.
