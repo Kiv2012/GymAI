@@ -37,7 +37,7 @@
 
 ## Giai đoạn 3: Khung giao diện
 
-- [ ] **5. Theme token + `useTheme` + UI dùng chung (YC-03)**
+- [x] **5. Theme token + `useTheme` + UI dùng chung (YC-03)**
   - File: `src/theme/{tokens.ts,useTheme.ts,index.ts}`, `src/components/ui/{Screen.tsx,ThemedText.tsx,index.ts}`.
   - Test: `src/theme/__tests__/useTheme.test.tsx` (mock `useColorScheme` trả `dark` thì nhận bộ màu `dark`, trả `light` hoặc `null` thì nhận `light`); `src/components/ui/__tests__/Screen.test.tsx` (nền lấy theo theme, áp dụng safe area).
   - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass, ≥ 80%.
@@ -108,3 +108,4 @@
 8. **NV4, tsconfig:** TypeScript 6 không tự nạp `@types/jest`; thêm `"types": ["jest"]`. Thêm `noUncheckedIndexedAccess` theo mẫu `tham-khao/cau-hinh-linter-mau.md`.
 9. **NV4, kiểm YC-05 độ phủ thấp:** trước khi có smoke test, độ phủ là 60% và `pnpm test:coverage` thoát mã 1 với thông báo "Coverage for lines (60%) does not meet global threshold (80%)".
 10. **NV3, kiểm YC-05 import chéo:** file thử trong `src/features/workout` import `src/features/exercises` (cả đường tương đối và alias `@/`), cùng một file trong `src/components/ui` import feature, đều bị `import/no-restricted-paths` báo lỗi; lint thoát mã 1. Đã xóa file thử.
+11. **NV5, mock chế độ màu:** `useColorScheme` của RN 0.88 đọc thẳng `getColorScheme` nên không spy được qua `Appearance`. `jest.setup.ts` mock module `react-native/Libraries/Utilities/useColorScheme` (mặc định `light`); test đổi bằng helper `src/test-utils/colorScheme.ts` (loại khỏi độ phủ). RNTL v14 có `render`/`renderHook` dạng async nên test dùng `await`.
