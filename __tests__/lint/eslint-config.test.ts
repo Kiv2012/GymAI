@@ -58,3 +58,42 @@ describe('eslint.config.js: ranh giới import', () => {
     expect(ids).toContain('import/no-restricted-paths');
   });
 });
+
+describe('eslint.config.js: src/test-utils chỉ dành cho test', () => {
+  const testUtilsMessage = 'Chỉ test mới được import src/test-utils';
+
+  it('chặn màn hình import @/test-utils', async () => {
+    const messages = await lint(
+      'src/features/home/screens/Probe.ts',
+      "import { safeAreaMetrics } from '@/test-utils/render';\nexport const probe = safeAreaMetrics;\n",
+    );
+    expect(messages.map((m) => m.message).join('\n')).toContain(testUtilsMessage);
+  });
+
+  it('chặn import test-utils bằng đường dẫn tương đối', async () => {
+    const messages = await lint(
+      'src/components/ui/Probe.ts',
+      "import { safeAreaMetrics } from '../../test-utils/render';\nexport const probe = safeAreaMetrics;\n",
+    );
+    expect(messages.map((m) => m.message).join('\n')).toContain(testUtilsMessage);
+  });
+
+  it('chặn route trong app/ import test-utils', async () => {
+    const messages = await lint(
+      'app/probe.ts',
+      "import { safeAreaMetrics } from '@/test-utils/render';\nexport const probe = safeAreaMetrics;\n",
+    );
+    expect(messages.map((m) => m.message).join('\n')).toContain(testUtilsMessage);
+  });
+
+  it.each(['src/components/ui/__tests__/Probe.test.tsx', 'src/theme/Probe.test.ts'])(
+    'cho phép file test %s import test-utils',
+    async (file) => {
+      const ids = await ruleIds(
+        file,
+        "import { safeAreaMetrics } from '@/test-utils/render';\nexport const probe = safeAreaMetrics;\n",
+      );
+      expect(ids).not.toContain('no-restricted-imports');
+    },
+  );
+});

@@ -27,7 +27,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
 
 ## Giai đoạn 2: Luật mới
 
-- [ ] **3. Cấm code sản phẩm import `src/test-utils`**
+- [x] **3. Cấm code sản phẩm import `src/test-utils`**
   - File: `eslint.config.js`, `__tests__/lint/eslint-config.test.ts`
   - Test (YC-09), viết test đỏ trước:
     - màn hình import `@/test-utils/render` → lỗi kèm thông báo "Chỉ test mới được import src/test-utils";

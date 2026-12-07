@@ -56,4 +56,22 @@ module.exports = defineConfig([
       ],
     },
   },
+  {
+    // Helper test không được lọt vào code sản phẩm (và bundle app).
+    files: ['src/**', 'app/**'],
+    ignores: ['**/__tests__/**', '**/*.test.{ts,tsx}', 'src/test-utils/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@/test-utils', '@/test-utils/*', '**/test-utils', '**/test-utils/*'],
+              message: 'Chỉ test mới được import src/test-utils.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
