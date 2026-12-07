@@ -3,6 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'GymAI',
   slug: 'gymai',
+  owner: 'kiv2012',
   version: '1.0.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
@@ -39,6 +40,10 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
+  },
+  extra: {
+    // Project trên EAS (@kiv2012/gymai). ID này không phải bí mật.
+    eas: { projectId: '817461eb-9ef8-4d12-b2bb-2dccc87b078f' },
   },
 };
 
