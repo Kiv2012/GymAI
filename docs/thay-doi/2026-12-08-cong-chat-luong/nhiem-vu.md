@@ -65,7 +65,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
 
 ## Giai đoạn cuối: Hoàn thiện
 
-- [ ] **7. Chạy kiểm tra toàn bộ**
+- [x] **7. Chạy kiểm tra toàn bộ**
   - Kiểm tra: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo export --platform android`. Mong đợi: tất cả ĐẠT, độ phủ ≥ 80%. Ghi thời gian chạy `pnpm lint` trước và sau vào "Lệch kế hoạch"
   - Tài liệu (đặc tả `khung-ung-dung`, `lo-trinh.md` xoá 3 dòng nợ, `kien-truc.md`, CHANGELOG) không cập nhật ở đây mà ở `/hoan-tat`, sau Cổng 2.
 

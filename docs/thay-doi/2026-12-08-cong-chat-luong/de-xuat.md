@@ -1,6 +1,6 @@
 # Đề xuất: Cổng chất lượng (trả nợ kỹ thuật trước Mốc 2)
 
-- **Trạng thái:** Đang làm
+- **Trạng thái:** Đã làm
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** thay đổi
 - **Mức:** Vừa (sửa cấu hình lint áp cho toàn repo, đụng YC-05 của đặc tả)
