@@ -44,3 +44,8 @@ jobs:
           pnpm lint
           pnpm typecheck
           pnpm test:coverage
+
+      - name: Kiểm môi trường Expo và lỗ hổng phụ thuộc (mức high trở lên)
+        run: |
+          pnpm dlx expo-doctor
+          pnpm audit --audit-level high
