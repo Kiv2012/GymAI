@@ -162,10 +162,18 @@ describe('eslint.config.js: typed linting cho .ts/.tsx', () => {
   });
 
   it('không áp luật typed cho file .js', async () => {
-    const messages = await lint('probe.config.js', 'module.exports = async function probe() {};\n');
-    expect(messages.filter((m) => m.ruleId?.startsWith('@typescript-eslint/no-floating'))).toEqual(
-      [],
+    // Có promise bị bỏ quên: nếu luật typed lọt sang .js thì sẽ báo no-floating-promises,
+    // hoặc báo lỗi fatal vì project service không biết file này.
+    const messages = await lint(
+      'probe.config.js',
+      'async function load() {\n  return 1;\n}\nload();\nmodule.exports = load;\n',
     );
+    const typedRules = [
+      '@typescript-eslint/no-floating-promises',
+      '@typescript-eslint/no-misused-promises',
+      '@typescript-eslint/await-thenable',
+    ];
+    expect(messages.filter((m) => m.ruleId && typedRules.includes(m.ruleId))).toEqual([]);
     expect(messages.filter((m) => m.fatal)).toEqual([]);
   });
 });

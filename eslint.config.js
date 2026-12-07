@@ -72,6 +72,8 @@ module.exports = defineConfig([
   },
   {
     // Helper test không được lọt vào code sản phẩm (và bundle app).
+    // Luật trong flat config không gộp: khối sau đặt no-restricted-imports cho cùng file sẽ ghi đè khối này.
+    // Cần cấm thêm mẫu import nào thì thêm vào patterns ở đây.
     files: ['src/**', 'app/**'],
     ignores: ['**/__tests__/**', '**/*.test.{ts,tsx}', 'src/test-utils/**'],
     rules: {
