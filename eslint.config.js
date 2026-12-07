@@ -21,6 +21,11 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
+    // File cấu hình chạy trên Node (CommonJS).
+    files: ['*.config.js'],
+    languageOptions: { globals: { __dirname: 'readonly' } },
+  },
+  {
     ignores: ['dist/*', 'coverage/*', '.expo/*', 'android/*', 'ios/*'],
   },
   {
