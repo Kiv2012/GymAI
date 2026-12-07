@@ -1,23 +1,16 @@
 import { render, screen } from '@testing-library/react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { mockColorScheme } from '@/test-utils/colorScheme';
+import { renderWithProviders, safeAreaMetrics } from '@/test-utils/render';
 import { colors } from '@/theme';
 
 import { Screen, ThemedText } from '..';
 
-const metrics = {
-  frame: { x: 0, y: 0, width: 390, height: 844 },
-  insets: { top: 47, left: 0, right: 0, bottom: 34 },
-};
-
-async function renderScreen() {
-  return render(
-    <SafeAreaProvider initialMetrics={metrics}>
-      <Screen testID="screen">
-        <ThemedText variant="title">Xin chào</ThemedText>
-      </Screen>
-    </SafeAreaProvider>,
+function renderScreen() {
+  return renderWithProviders(
+    <Screen testID="screen">
+      <ThemedText variant="title">Xin chào</ThemedText>
+    </Screen>,
   );
 }
 
@@ -38,7 +31,7 @@ describe('Screen', () => {
 
     expect(screen.getByTestId('screen')).toHaveStyle({
       backgroundColor: colors.light.background,
-      paddingTop: metrics.insets.top,
+      paddingTop: safeAreaMetrics.insets.top,
     });
   });
 });

@@ -1,5 +1,8 @@
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
+import { mockColorScheme } from '@/test-utils/colorScheme';
+import { colors } from '@/theme';
+
 const TABS = [
   { name: 'Home', path: '/' },
   { name: 'Workout', path: '/workout' },
@@ -33,4 +36,14 @@ describe('điều hướng tab', () => {
       expect(screen.getByLabelText('Tab Home')).not.toBeSelected();
     },
   );
+});
+
+describe('theme ở mức app', () => {
+  it('máy ở chế độ tối thì màn hình Home dùng bộ màu dark', async () => {
+    mockColorScheme('dark');
+
+    await renderRouter('./app', { initialUrl: '/' });
+
+    expect(screen.getByRole('header', { name: 'Home' })).toHaveStyle({ color: colors.dark.text });
+  });
 });

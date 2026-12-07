@@ -53,7 +53,7 @@
   - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass.
   - Commit: `feat(nav): điều hướng 5 tab với màn hình giữ chỗ`
 
-- [ ] **7. Not-found + ErrorBoundary gốc (YC-02, YC-04)** `[song song với 6 sau khi có _layout]`
+- [x] **7. Not-found + ErrorBoundary gốc (YC-02, YC-04)** `[song song với 6 sau khi có _layout]`
   - File: `app/+not-found.tsx`, `src/components/ui/ErrorFallback.tsx`, export `ErrorBoundary` trong `app/_layout.tsx`.
   - Test: `app/__tests__/not-found.test.tsx` (route `/khong-ton-tai` thì thấy "Không tìm thấy"; chạm "Về trang chủ" thì về Home); `src/components/ui/__tests__/ErrorFallback.test.tsx` (hiển thị thông báo, chạm "Thử lại" thì gọi `retry`).
   - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass.
@@ -110,3 +110,4 @@
 10. **NV3, kiểm YC-05 import chéo:** file thử trong `src/features/workout` import `src/features/exercises` (cả đường tương đối và alias `@/`), cùng một file trong `src/components/ui` import feature, đều bị `import/no-restricted-paths` báo lỗi; lint thoát mã 1. Đã xóa file thử.
 11. **NV5, mock chế độ màu:** `useColorScheme` của RN 0.88 đọc thẳng `getColorScheme` nên không spy được qua `Appearance`. `jest.setup.ts` mock module `react-native/Libraries/Utilities/useColorScheme` (mặc định `light`); test đổi bằng helper `src/test-utils/colorScheme.ts` (loại khỏi độ phủ). RNTL v14 có `render`/`renderHook` dạng async nên test dùng `await`.
 12. **NV6, điều hướng:** dùng `Tabs` từ `expo-router/js-tabs` (bản export từ `expo-router` đã deprecated) thay cho `NativeTabs` của template, để test được bằng RNTL. Tab chưa có icon (cần `@expo/vector-icons` hoặc asset riêng, ngoài phạm vi), chỉ có nhãn. Thêm `src/components/ui/ComingSoon.tsx` dùng chung cho 5 màn hình giữ chỗ. Test tab dùng `it.each` để mở đủ 5 tab.
+13. **NV7, thành phần phát sinh:** thêm `Button` và `MessageScreen` trong `src/components/ui/` để `ErrorFallback` và `+not-found` dùng chung. `ErrorFallback` không hiển thị nội dung lỗi cho người dùng. Thêm test tích hợp `__tests__/app/error-boundary.test.tsx` (route ném lỗi thì `ErrorBoundary` ở `_layout` hiện màn hình lỗi), test chế độ tối ở mức app trong `tabs.test.tsx`, và helper `src/test-utils/render.tsx` (bọc `SafeAreaProvider`).
