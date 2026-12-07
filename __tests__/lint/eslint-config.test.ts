@@ -5,14 +5,39 @@
 // Nội dung được lint qua lintText với filePath trỏ vào thư mục thật của repo (file không cần tồn tại).
 import path from 'node:path';
 
-import { ESLint } from 'eslint';
+import { ESLint, type Linter } from 'eslint';
 
 const root = path.resolve(__dirname, '../..');
 // Jest không chạy được dynamic import mà ESLint dùng để nạp file cấu hình,
 // nên nạp eslint.config.js bằng require rồi truyền thẳng vào.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const config = require('../../eslint.config.js') as ESLint.Options['overrideConfig'];
-const eslint = new ESLint({ cwd: root, overrideConfigFile: true, overrideConfig: config });
+const config = require('../../eslint.config.js') as Linter.Config[];
+
+// File Probe là file ảo, không có trên đĩa nên project service không thấy. Chỉ trong test này,
+// cho chúng vào "default project" dùng chính tsconfig.json của repo. Luật vẫn lấy từ cấu hình thật.
+const probeFiles = [
+  'src/*/Probe.ts',
+  'src/*/Probe.test.ts',
+  'src/*/*/Probe.ts',
+  'src/*/*/__tests__/Probe.test.tsx',
+  'src/features/*/screens/Probe.ts',
+  'app/probe.ts',
+];
+const probeProject: Linter.Config = {
+  files: probeFiles,
+  languageOptions: {
+    parserOptions: {
+      projectService: { allowDefaultProject: probeFiles, defaultProject: 'tsconfig.json' },
+      tsconfigRootDir: root,
+    },
+  },
+};
+
+const eslint = new ESLint({
+  cwd: root,
+  overrideConfigFile: true,
+  overrideConfig: [...config, probeProject],
+});
 
 async function lint(relativePath: string, code: string) {
   const [result] = await eslint.lintText(code, { filePath: path.join(root, relativePath) });
@@ -96,4 +121,51 @@ describe('eslint.config.js: src/test-utils chỉ dành cho test', () => {
       expect(ids).not.toContain('no-restricted-imports');
     },
   );
+});
+
+describe('eslint.config.js: typed linting cho .ts/.tsx', () => {
+  it('chặn kiểu any tường minh', async () => {
+    const ids = await ruleIds('src/lib/Probe.ts', 'export const probe: any = 1;\n');
+    expect(ids).toContain('@typescript-eslint/no-explicit-any');
+  });
+
+  it('chặn promise bị bỏ quên (quên await)', async () => {
+    const ids = await ruleIds(
+      'src/lib/Probe.ts',
+      'async function load(): Promise<number> {\n  return 1;\n}\nexport function probe(): void {\n  load();\n}\n',
+    );
+    expect(ids).toContain('@typescript-eslint/no-floating-promises');
+  });
+
+  it('chặn hàm async truyền vào chỗ chờ hàm trả về void', async () => {
+    const ids = await ruleIds(
+      'src/lib/Probe.ts',
+      'type Props = { onPress: () => void };\nexport const probe: Props = {\n  onPress: async () => {\n    await Promise.resolve();\n  },\n};\n',
+    );
+    expect(ids).toContain('@typescript-eslint/no-misused-promises');
+  });
+
+  it('chặn await một giá trị không phải promise', async () => {
+    const ids = await ruleIds(
+      'src/lib/Probe.ts',
+      'export async function probe(): Promise<number> {\n  return await 1;\n}\n',
+    );
+    expect(ids).toContain('@typescript-eslint/await-thenable');
+  });
+
+  it('chặn quên await trong file test', async () => {
+    const ids = await ruleIds(
+      'src/components/ui/__tests__/Probe.test.tsx',
+      "import { render } from '@testing-library/react-native';\nimport { Text } from 'react-native';\n\nit('probe', () => {\n  render(<Text>x</Text>);\n});\n",
+    );
+    expect(ids).toContain('@typescript-eslint/no-floating-promises');
+  });
+
+  it('không áp luật typed cho file .js', async () => {
+    const messages = await lint('probe.config.js', 'module.exports = async function probe() {};\n');
+    expect(messages.filter((m) => m.ruleId?.startsWith('@typescript-eslint/no-floating'))).toEqual(
+      [],
+    );
+    expect(messages.filter((m) => m.fatal)).toEqual([]);
+  });
 });

@@ -15,4 +15,13 @@ describe('ErrorFallback', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Thử lại' }));
     expect(retry).toHaveBeenCalledTimes(1);
   });
+
+  it('chạm "Thử lại" vẫn gọi retry khi retry trả về promise', async () => {
+    const retry = jest.fn<Promise<void>, []>().mockResolvedValue(undefined);
+
+    await renderWithProviders(<ErrorFallback error={new Error('hỏng')} retry={retry} />);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Thử lại' }));
+    expect(retry).toHaveBeenCalledTimes(1);
+  });
 });

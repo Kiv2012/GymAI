@@ -36,7 +36,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
   - Kiểm tra: `pnpm test __tests__/lint && pnpm lint`. Mong đợi: passed, lint đạt
   - Commit: `chore(lint): cấm code sản phẩm import src/test-utils`
 
-- [ ] **4. Bật 4 luật typed linting**
+- [x] **4. Bật 4 luật typed linting**
   - File: `eslint.config.js`, `__tests__/lint/eslint-config.test.ts`
   - Test (YC-08), viết test đỏ trước:
     - `const x: any` → `no-explicit-any`;
@@ -48,7 +48,7 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
   - Kiểm tra: `pnpm test __tests__/lint`. Mong đợi: passed. `pnpm lint` lúc này có thể đỏ ở code cũ (sửa ở nhiệm vụ 5)
   - Commit: gộp với nhiệm vụ 5 để `main` luôn lint xanh
 
-- [ ] **5. Sửa chỗ vi phạm trong code hiện có**
+- [x] **5. Sửa chỗ vi phạm trong code hiện có**
   - File: dự kiến `src/components/ui/ErrorFallback.tsx` (`retry` trả về `Promise` truyền vào `onPress`), cùng các file test mà lint báo
   - Test (YC-08): `ErrorFallback.test.tsx` thêm ca `retry` trả về promise, chạm "Thử lại" thì `retry` được gọi và không có unhandled rejection; `error-boundary.test.tsx` giữ xanh
   - Kiểm tra: `pnpm lint && pnpm test`. Mong đợi: lint đạt, `grep -rn "eslint-disable" src app __tests__` không có dòng nào cho 4 luật mới
@@ -82,3 +82,8 @@ Viết test trước, vì luật ranh giới import đã có. Test phải xanh n
 ## Lệch kế hoạch
 
 <!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
+
+1. **NV1, ESLint trong Jest:** `new ESLint()` nạp `eslint.config.js` bằng dynamic import, Jest báo "A dynamic import callback was invoked without --experimental-vm-modules". Test nạp cấu hình bằng `require` rồi truyền qua `overrideConfig` với `overrideConfigFile: true`. Test vẫn kiểm đúng mảng cấu hình thật.
+2. **NV4, file ảo và project service (rủi ro đã ghi ở đề xuất):** `lintText` với file không có trên đĩa thì project service báo "was not found by the project service", làm hỏng cả các test không dùng luật typed. Chỉ trong test, thêm một khối cho các file `Probe` ảo dùng `projectService.allowDefaultProject` với `defaultProject: 'tsconfig.json'`; luật vẫn lấy từ cấu hình thật. Đã kiểm ngược: đổi 4 luật sang `off` thì đúng 5 ca typed đỏ; tạo tạm một file thật trong `src/lib/` có promise bỏ quên và `any` thì `pnpm lint` báo 2 lỗi (đã xoá file).
+3. **NV5, không có vi phạm:** sau khi bật 4 luật, `pnpm lint` không báo lỗi nào trong code hiện có. `ErrorFallback` đã dùng `onAction={() => void retry()}` từ Mốc 1, nên không sửa code sản phẩm. Vẫn thêm ca test "retry trả về promise" theo kế hoạch.
+4. **Thời gian lint:** `pnpm lint` từ khoảng 2,6 giây lên khoảng 4,4 giây sau khi bật typed linting (đo trên máy dev).
