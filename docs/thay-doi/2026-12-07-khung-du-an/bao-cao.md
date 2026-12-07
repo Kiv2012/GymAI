@@ -5,6 +5,20 @@
 ## Kiểm tra
 
 ```
+BÁO CÁO KIỂM TRA: 2026-12-08 00:00, nhánh feat/khung-du-an, commit a9d28e7
+Build      : ĐẠT  (expo export android: Hermes 2.5 MB; expo export web: đạt; EAS build chưa chạy, cần tài khoản Expo)
+Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
+Lint       : ĐẠT  (pnpm lint và npx eslint .: 0 lỗi, 0 cảnh báo, 41 file)
+Test       : ĐẠT  (33/33; dòng 100%, nhánh 92.85%, hàm 100%, câu lệnh 100%)
+Bảo mật    : ĐẠT  (0 bí mật trong 68 file của diff, không có .env/khóa bị git theo dõi; expo-doctor 20/20;
+                   pnpm audit --audit-level high đạt; còn 5 moderate bắc cầu qua expo CLI/jest như lần trước)
+Sót debug  : ĐẠT  (0 chỗ; không có .only/.skip, eslint-disable, ts-ignore)
+Diff       : 68 file, +12315/-13 (bỏ pnpm-lock.yaml: 67 file, +1402/-13), trong phạm vi: có
+KẾT LUẬN   : SẴN SÀNG
+Cần xử lý  : không. Ghi chú: docs/thiet-ke/giao-dien-muc-tieu.html chưa được theo dõi, của chủ dự án, không nằm trong diff.
+```
+
+```
 BÁO CÁO KIỂM TRA: 2026-12-07 23:45, nhánh feat/khung-du-an, commit 2cbaebc
 Build      : ĐẠT  (npx expo export --platform android: bundle Hermes 2.5 MB; EAS build chưa chạy, cần tài khoản Expo)
 Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
