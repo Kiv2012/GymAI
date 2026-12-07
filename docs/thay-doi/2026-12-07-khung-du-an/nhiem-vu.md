@@ -6,7 +6,7 @@
 
 ## Giai đoạn 1: Chuẩn bị
 
-- [ ] **1. Khởi tạo app Expo bằng pnpm**
+- [x] **1. Khởi tạo app Expo bằng pnpm**
   - File:
     - `package.json` (có `packageManager`), `pnpm-lock.yaml`, `.npmrc` (`node-linker=hoisted`), `.nvmrc` (Node LTS);
     - `tsconfig.json` (`strict`, alias `@/*` → `src/*`), `app/`.
