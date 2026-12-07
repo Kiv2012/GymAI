@@ -1,6 +1,6 @@
 # Kiến trúc: GymAI
 
-> Bản đồ hệ thống. Hiện **chưa có code**: đây là kiến trúc dự kiến theo [ADR 0002](quyet-dinh/0002-chon-stack.md). `/hoan-tat` sẽ cập nhật file này khi code thật được dựng.
+> Bản đồ hệ thống. Mốc 1 (2026-12-08) đã dựng khung app; phần chưa làm được đánh dấu _(dự kiến)_. Theo [ADR 0002](quyet-dinh/0002-chon-stack.md).
 > Lý do cho từng lựa chọn nằm trong [quyet-dinh/](quyet-dinh/).
 
 ## Tổng quan
@@ -24,36 +24,41 @@ App Android viết bằng Expo, theo hướng **offline-first**:
   └─ Thông báo local (nhắc lịch, đồng hồ nghỉ)
 ```
 
-## Stack (dự kiến)
+## Stack
 
 | Lớp | Công nghệ | Phiên bản | ADR |
 |---|---|---|---|
-| App | Expo SDK + React Native + TypeScript strict, Expo Router | bản ổn định mới nhất lúc dựng khung | 0002 |
-| State | TanStack Query (dữ liệu), Zustand (UI), React Hook Form + Zod | | 0002 |
-| Lưu trữ local | expo-sqlite + Drizzle ORM; expo-secure-store cho token | | 0002 |
-| Backend | Supabase: Auth, Postgres, Storage, Edge Functions (Deno) | | 0002 |
+| App | Expo SDK + React Native (New Architecture, Hermes, React Compiler) + TypeScript strict, Expo Router (`expo-router/js-tabs`) | Expo ~58.1, RN 0.88.1, expo-router ~58.0, TS ~6.0 | 0002 |
+| Icon | `@expo/vector-icons` (Ionicons) | ^15.1 | |
+| State | TanStack Query (dữ liệu), Zustand (UI), React Hook Form + Zod | _(dự kiến)_ | 0002 |
+| Lưu trữ local | expo-sqlite + Drizzle ORM; expo-secure-store cho token | _(dự kiến)_ | 0002 |
+| Backend | Supabase: Auth, Postgres, Storage, Edge Functions (Deno) | _(dự kiến)_ | 0002 |
 | Đồng bộ | Outbox + pull theo `updated_at` (hoặc PowerSync) | | _ADR riêng ở mốc đồng bộ_ |
-| i18n | i18next (vi, en) | | |
-| Test | Jest + React Native Testing Library; Maestro (E2E) | | |
-| Build và phát hành | EAS Build, EAS Submit → Google Play | | |
-| Theo dõi lỗi | Sentry (`@sentry/react-native`) | | |
+| i18n | i18next (vi, en) | _(dự kiến)_ | |
+| Test | Jest (`jest-expo`) + React Native Testing Library; Maestro (E2E, dự kiến) | Jest ~30.5, RNTL ^14.1 | |
+| Build và phát hành | pnpm 12 (corepack), Node 26 (`.nvmrc`); EAS Build (project `@kiv2012/gymai`, keystore trên server Expo); EAS Submit → Google Play _(dự kiến)_ | eas-cli ≥ 28.2 | |
+| Theo dõi lỗi | Sentry (`@sentry/react-native`) | _(dự kiến)_ | |
 
-## Cấu trúc thư mục (dự kiến, theo `docs/quy-trinh/tieu-chuan/react-native.md`)
+## Cấu trúc thư mục (theo `docs/quy-trinh/tieu-chuan/react-native.md`)
 
 ```
-app/                     # Expo Router: chỉ chứa route, mỏng
-  (auth)/  (tabs)/{index,workout,exercises,progress,profile}.tsx
-  exercise/[id].tsx  workout/session.tsx
+app/                     # Expo Router: chỉ re-export screen, mỏng
+  _layout.tsx            # ThemeProvider (theme navigator từ token), ErrorBoundary gốc
+  +not-found.tsx
+  (tabs)/_layout.tsx     # 5 tab, icon Ionicons
+  (tabs)/{index,workout,exercises,progress,profile}.tsx
+__tests__/app/           # test route (không đặt trong app/)
 src/
-  features/{auth,exercises,routines,workout,progress,profile}/
-  db/                    # schema Drizzle, migration, repository
-  sync/                  # outbox, pull, giải quyết xung đột
-  lib/                   # supabase client, logger, i18n
-  components/ui/  theme/
-assets/data/exercises.json   # thư viện bài tập tĩnh
-supabase/{migrations,functions}/
-scripts/                 # script nhập dữ liệu từ bản web cũ
+  features/{home,workout,exercises,progress,profile}/screens/   # đang là màn hình giữ chỗ
+  features/auth/  db/  sync/  lib/                               # thư mục giữ chỗ (.gitkeep)
+  components/ui/         # Screen, ThemedText, Button, MessageScreen, ComingSoon, ErrorFallback
+  theme/                 # tokens sáng/tối, useTheme, navigationTheme
+  test-utils/            # helper test (không tính độ phủ)
+assets/images/           # icon, splash (mặc định của template)
+eas.json  app.config.ts  eslint.config.js  jest.config.js
 ```
+
+Dự kiến thêm: `assets/data/exercises.json`, `supabase/{migrations,functions}/`, `scripts/`, các route `exercise/[id]`, `workout/session`.
 
 ## Các module chính
 
@@ -106,5 +111,7 @@ scripts/                 # script nhập dữ liệu từ bản web cũ
 
 ## Chỗ dễ hiểu nhầm
 
+- Test route nằm ở `__tests__/app/` vì Expo Router coi mọi `.tsx` trong `app/` là route.
+- `jest.setup.ts` mock `react-native/Libraries/Utilities/useColorScheme` (đường dẫn nội bộ RN): kiểm lại khi nâng React Native.
 - Bản web cũ không có server và lưu dữ liệu trong IndexedDB `fittrack`. App mới là online + offline-first, **không** chuyển nguyên mô hình cũ sang.
 - Khóa anon của Supabase được phép nằm trong app; dữ liệu được bảo vệ bằng RLS. Khóa `service_role` tuyệt đối không được đưa vào app.

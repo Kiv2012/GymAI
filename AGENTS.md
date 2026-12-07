@@ -12,12 +12,13 @@ Luật chung cho mọi AI và mọi người làm việc trong repo này. Trao �
 ## 2. Lệnh
 | Việc | Lệnh |
 |---|---|
-| Cài đặt | `npm ci` _(dự kiến; xác nhận ở Mốc 1)_ |
-| Chạy dev | `npx expo start` |
-| Build | `npx eas build -p android --profile preview` |
-| Lint, format | `npm run lint` · `npm run format:check` |
-| Typecheck | `npm run typecheck` |
-| Test, độ phủ | `npm test -- --coverage` (Jest `coverageThreshold` 80%) |
+| Cài đặt | `pnpm install --frozen-lockfile` (pnpm qua corepack, Node theo `.nvmrc`) |
+| Chạy dev | `pnpm start` (`expo start`); web để xem nhanh: `pnpm web` |
+| Build | `npx expo export --platform android` (bundle); APK: `npx eas-cli build -p android --profile preview` |
+| Lint, format | `pnpm lint` · `pnpm format:check` |
+| Typecheck | `pnpm typecheck` |
+| Test, độ phủ | `pnpm test:coverage` (Jest `coverageThreshold` 80%, thoát mã 1 khi dưới ngưỡng) |
+| Kiểm môi trường | `pnpm dlx expo-doctor` · `pnpm audit --audit-level high` |
 
 Lệnh test phải tự báo lỗi khi độ phủ dưới 80%. Monorepo: mỗi app có `AGENTS.md` riêng ghi lệnh của app đó.
 
@@ -99,7 +100,9 @@ Trong Codex, gọi lệnh bằng `$ten-lenh`. Nếu công cụ không có lệnh
 
 ## 9. Riêng dự án này
 <!-- Chỉ ghi điều AI không tự đọc ra được từ code. Mỗi dòng phải trả lời được: "Xóa dòng này thì AI có làm sai không?" -->
-- Chưa có code: các lệnh ở §2 là dự kiến. Mốc 1 "Khung dự án" phải chạy thử từng lệnh rồi sửa §2, `docs/cau-hinh.yaml` và bỏ comment bước "Kiểm tra dự án" trong `.github/workflows/kiem-tra.yml`.
+- Test của route đặt ở `__tests__/app/` (gốc repo), không đặt trong `app/`: Expo Router coi mọi file `.tsx` trong `app/` là route.
+- Ảnh bài tập của free-exercise-db không rõ bản quyền: không đưa vào app. Dùng ảnh tự vẽ hoặc đặt vẽ (xem `docs/lo-trinh.md`, Nợ kỹ thuật).
+- Hook `.claude/hooks/bao-ve.cjs` chặn mọi lệnh shell có chứa lệnh xoá đệ quy, kể cả khi nó chỉ nằm trong chuỗi văn bản: xuất file tạm ra scratchpad, sửa tài liệu bằng công cụ sửa file.
 - Offline-first: màn hình chỉ đọc và ghi SQLite local, không gọi Supabase trực tiếp. Đồng bộ chỉ đi qua `src/sync`.
 - Không bao giờ đưa khóa `service_role` hay API key của AI vào app. Những khóa này chỉ nằm trong secrets của Edge Functions.
 - Bản web cũ (fit-track-seven-theta.vercel.app) chỉ dùng làm nguồn dữ liệu và tham chiếu UI; mã nguồn của nó đã mất.

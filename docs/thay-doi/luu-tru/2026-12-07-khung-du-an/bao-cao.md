@@ -5,6 +5,19 @@
 ## Kiểm tra
 
 ```
+BÁO CÁO KIỂM TRA: 2026-12-08 01:42, nhánh feat/khung-du-an, commit e6606ea
+Build      : ĐẠT  (npx expo export --platform android: bundle Hermes 2.5 MB; EAS preview build bc8e1ba7 FINISHED, APK chạy trên Android thật)
+Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
+Lint       : ĐẠT  (pnpm lint, 0 lỗi, 0 cảnh báo; pnpm format:check đạt)
+Test       : ĐẠT  (33/33, độ phủ dòng 100%, nhánh 92,85%, hàm 100%; ngưỡng 80%)
+Bảo mật    : ĐẠT  (quet-nhanh: 0 vấn đề; quét mẫu khóa trên diff main...HEAD: 0 (1 khớp giả là URL Google Fonts); không có .env/.pem/.key/keystore bị theo dõi; gitleaks không có trên máy, CI chạy gitleaks xanh ở 98695c0; pnpm audit --audit-level high: 0 high/critical, 5 moderate trong glob/minimatch là phụ thuộc gián tiếp của công cụ dev)
+Sót debug  : ĐẠT  (0 chỗ)
+Diff       : 78 file, +12694/-22 (pnpm-lock.yaml chiếm phần lớn), trong phạm vi: có. Ngoài app/src: cấu hình dự án theo đề xuất; 5 file .claude/ và .env.example chỉ chuẩn hoá ký tự cuối file để CI pre-commit đạt; docs/thiet-ke/giao-dien-muc-tieu.html do chủ dự án duyệt commit
+KẾT LUẬN   : SẴN SÀNG
+Cần xử lý  : không. Theo dõi: 5 cảnh báo moderate của pnpm audit (glob, minimatch) khi nâng phụ thuộc.
+```
+
+```
 BÁO CÁO KIỂM TRA: 2026-12-08 00:00, nhánh feat/khung-du-an, commit a9d28e7
 Build      : ĐẠT  (expo export android: Hermes 2.5 MB; expo export web: đạt; EAS build chưa chạy, cần tài khoản Expo)
 Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)

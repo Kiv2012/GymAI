@@ -1,6 +1,6 @@
 # Đề xuất: Khung dự án (Mốc 1)
 
-- **Trạng thái:** Đã làm (2026-12-07). Đã kiểm YC-06 (CI xanh trên PR #1) và YC-07 (APK cài và chạy trên Android thật) ngày 2026-12-08.
+- **Trạng thái:** Xong (xác nhận 2026-12-08)
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa
