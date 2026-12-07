@@ -8,7 +8,7 @@
 
 Viết test trước, vì luật ranh giới import đã có. Test phải xanh ngay, và đỏ khi thử tắt luật.
 
-- [ ] **1. Khung test lint và 3 kịch bản ranh giới import**
+- [x] **1. Khung test lint và 3 kịch bản ranh giới import**
   - File: `__tests__/lint/eslint-config.test.ts`
   - Test (YC-05):
     - `src/features/workout/...` import `@/features/exercises/...` → `import/no-restricted-paths`;

@@ -8,7 +8,7 @@
 | Thay đổi | Thư mục | Trạng thái | Cập nhật |
 |---|---|---|---|
 | Khung dự án (Mốc 1) | [luu-tru/2026-12-07-khung-du-an](thay-doi/luu-tru/2026-12-07-khung-du-an/) | Xong | 2026-12-08 |
-| Cổng chất lượng (4 mục nợ kỹ thuật), làm trước Mốc 2 | [2026-12-08-cong-chat-luong](thay-doi/2026-12-08-cong-chat-luong/) | Đã duyệt | 2026-12-08 |
+| Cổng chất lượng (4 mục nợ kỹ thuật), làm trước Mốc 2 | [2026-12-08-cong-chat-luong](thay-doi/2026-12-08-cong-chat-luong/) | Đang làm | 2026-12-08 |
 
 ## Sắp làm (theo thứ tự ưu tiên)
 
