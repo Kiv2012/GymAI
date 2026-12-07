@@ -61,13 +61,13 @@
 
 ## Giai đoạn 4: CI và build
 
-- [ ] **8. Bật bước kiểm tra trên CI (YC-06)**
+- [x] **8. Bật bước kiểm tra trên CI (YC-06)**
   - File: `.github/workflows/kiem-tra.yml`: thêm `pnpm/action-setup` và `actions/setup-node` (ghim SHA, `node-version-file: .nvmrc`, cache pnpm), bỏ comment bước "Kiểm tra dự án" (`pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test:coverage`).
   - Test: chính workflow.
   - Kiểm tra: push nhánh `feat/khung-du-an` và mở PR (xin phép trước khi push). Mong đợi: job `kiem-tra` xanh.
   - Commit: `ci: chạy lint, typecheck, test có độ phủ trên GitHub Actions`
 
-- [ ] **9. Cấu hình EAS và build APK preview (YC-07)**
+- [x] **9. Cấu hình EAS và build APK preview (YC-07)**
   - File: `eas.json` (profile `development` với dev client, `preview` ra APK có `distribution: internal`, `production` ra AAB).
   - Cần chủ dự án: tạo tài khoản expo.dev và tự chạy `npx eas-cli login` (AI không nhập mật khẩu). Sau đó `npx eas-cli init` sẽ gắn `projectId` vào `app.config.ts`.
   - Test: kiểm thủ công trên máy thật.
@@ -76,7 +76,7 @@
 
 ## Giai đoạn cuối: Hoàn thiện
 
-- [ ] **10. Chạy kiểm tra toàn bộ và chốt lệnh**
+- [x] **10. Chạy kiểm tra toàn bộ và chốt lệnh**
   - Kiểm tra: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo-doctor`. Mong đợi: tất cả đạt.
   - Kiểm thủ công: `npx expo start` và mở bằng Expo Go, chuyển đủ 5 tab, đổi máy sang chế độ tối.
   - Tài liệu (AGENTS.md §2, `cau-hinh.yaml`, `kien-truc.md`, CHANGELOG) không cập nhật ở đây mà ở `/hoan-tat`, sau Cổng 2.
@@ -120,3 +120,7 @@
     - **Icon tab:** thêm `@expo/vector-icons` (Ionicons: home, barbell, list, stats-chart, person; dạng đặc khi đang chọn, outline khi không), chủ dự án đã đồng ý. Gói này cần `expo-font` làm peer (expo-doctor báo thiếu), nên đã cài lại `expo-font`.
     - **Khôi phục web:** chủ dự án kiểm trên bản web, nên khôi phục `react-dom`, `react-native-web`, khối `web` trong `app.config.ts` và `favicon.png`. Như vậy mục 17 chỉ còn bỏ `react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets`.
 19. **Duyệt thư viện phát sinh (2026-12-08):** chủ dự án duyệt 4 gói ngoài bảng thư viện của đề xuất: `@expo/vector-icons`, `expo-font`, `expo-system-ui`, `expo-splash-screen`. Ba mục review còn lại (lint `no-explicit-any`/`no-floating-promises`, test hồi quy YC-05, cấm import `src/test-utils` và comment mock RN) chuyển sang Nợ kỹ thuật trong `docs/lo-trinh.md`.
+20. **Kiểm chứng YC-06, YC-07 và thủ công (2026-12-08):**
+    - YC-06: PR #1 (https://github.com/Kiv2012/GymAI/pull/1). Lần chạy đầu đỏ ở bước pre-commit (`end-of-file-fixer` trên 10 file của bộ chuẩn và template); đã chuẩn hoá cuối file. Lần chạy 47880186264 xanh (1 phút 26 giây).
+    - YC-07: EAS build `bc8e1ba7-7081-422e-ad9b-36bfa8975149` (preview, APK 1.0.0, versionCode 1), project `@kiv2012/gymai`, keystore lưu trên server Expo. Chủ dự án cài lên điện thoại Android thật: app chạy ổn.
+    - Kiểm thủ công trên máy thật thay cho Expo Go: chủ dự án xác nhận app chạy ổn.
