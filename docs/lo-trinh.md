@@ -1,0 +1,37 @@
+# Lộ trình: GymAI
+
+> Mỗi thay đổi cỡ Vừa có thư mục riêng trong `docs/thay-doi/`. Trạng thái: Nháp → Đã duyệt → Đang làm → Đã làm → Xong.
+> AI chỉ được chuyển tới "Đã làm". Chỉ chủ dự án mới chuyển sang "Xong" (qua `/hoan-tat`).
+
+## Thay đổi
+
+| Thay đổi | Thư mục | Trạng thái | Cập nhật |
+|---|---|---|---|
+| | | | |
+
+## Sắp làm (theo thứ tự ưu tiên)
+
+Mỗi mốc là một thay đổi cỡ Vừa, đi qua `/de-xuat` → Cổng 1 → `/thuc-hien` → `/kiem-tra` → `/danh-gia` → `/hoan-tat`.
+
+| # | Mốc | Mục tiêu | Phụ thuộc |
+|---|---|---|---|
+| 1 | Khung dự án | Expo + TS strict + Expo Router; ESLint/Prettier, Jest (ngưỡng 80%); CI chạy lint/typecheck/test; EAS build ra APK; cấu trúc thư mục theo kiến trúc | — |
+| 2 | Dữ liệu bài tập | Script lấy `exercises.json` từ bản web, kiểm bằng Zod, đóng gói vào app; cache ảnh | 1 |
+| 3 | Thư viện bài tập | Danh sách, tìm kiếm, lọc, trang chi tiết | 2 |
+| 4 | Bản đồ cơ thể | Chọn nhóm cơ trên hình trước/sau, lọc theo nhóm cơ con | 3 |
+| 5 | Supabase + tài khoản | Schema Postgres + RLS; đăng ký và đăng nhập (email, Google); màn hình auth | 1 |
+| 6 | Lưu trữ local + đồng bộ | SQLite/Drizzle; outbox + pull; ADR về chiến lược đồng bộ và xử lý xung đột | 5 |
+| 7 | Routine & lịch tuần | Routine mẫu, CRUD routine, kế hoạch 7 ngày | 3, 6 |
+| 8 | Ghi buổi tập | Phiên tập, ghi set offline, đồng hồ nghỉ (âm thanh/rung), nhắc lịch | 7 |
+| 9 | Hồ sơ & mục tiêu | Hồ sơ, mục tiêu/kinh nghiệm, gợi ý set/rep, đơn vị, theme | 6 |
+| 10 | Tiến độ | Số đo, BMI, 1RM, thống kê, lịch hoạt động, biểu đồ | 8, 9 |
+| 11 | Ảnh tiến độ | Upload ảnh lên Storage private, xem qua signed URL | 6 |
+| 12 | Đa ngôn ngữ & dữ liệu | vi/en; xuất dữ liệu; xóa tài khoản | 9 |
+| 13 | Phát hành Google Play | Sentry, chính sách quyền riêng tư, Data safety, ký app, các track internal → production | tất cả |
+| — | Giai đoạn 2 | AI đánh giá form tập, AI ước tính calo từ ảnh, iOS | 13 |
+
+## Nợ kỹ thuật
+
+| Vấn đề | Ảnh hưởng | Ưu tiên |
+|---|---|---|
+| Supabase gói free tạm dừng project sau 7 ngày không hoạt động | App production mất backend | Xử lý trước mốc 13 |
