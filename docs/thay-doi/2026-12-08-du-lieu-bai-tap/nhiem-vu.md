@@ -1,0 +1,198 @@
+# Nhiệm vụ: Dữ liệu bài tập (Mốc 2)
+
+> Đề xuất: [de-xuat.md](de-xuat.md). Mỗi nhiệm vụ làm trong khoảng 15–60 phút, có test và lệnh kiểm tra riêng.
+> AI tick `[x]` khi đã làm xong và lệnh kiểm tra đã đạt. Chỉ chủ dự án mới đánh dấu cả thay đổi là "Xong".
+> Điều kiện bắt đầu: thay đổi `chore/cong-chat-luong` đã merge vào `main`.
+
+Bố cục file dự kiến:
+- `src/lib/exercise-catalog/`: `schema.ts` (Zod, chỉ import `zod`), `labels.ts` (nhãn en/vi cho mã), `index.ts` (API đọc), `__tests__/`.
+- `scripts/exercise-data/`:
+  - `build.ts` (điểm vào mỏng);
+  - `source.ts`, `classify.ts`, `recommend.ts`, `guidance.ts`, `curated.ts`, `extras.ts`, `translate.ts`, `catalog.ts`;
+  - `ban-dich/thuat-ngu.md`, `ban-dich/vi/lo-NN.json`;
+  - `__tests__/`.
+- `assets/data/exercises.json`: file sinh ra, có commit.
+
+## Giai đoạn 1: Chuẩn bị
+
+- [ ] **1. Nhánh, thư viện và cấu hình chạy script**
+  - File: `package.json` (thêm `zod`, script `data:exercises`), `tsconfig.json` (`allowImportingTsExtensions`), `jest.config.js` (`collectCoverageFrom` thêm `scripts/**/*.ts`, loại trừ `scripts/**/build.ts`), `pnpm-lock.yaml`
+  - Test: một file `.ts` nháp trong `scripts/exercise-data/` import `zod` bằng đường dẫn tương đối có đuôi `.ts`, chạy được bằng `node`; xoá file nháp sau khi thử
+  - Kiểm tra: `pnpm typecheck && pnpm lint && pnpm test`. Mong đợi: đều đạt, không có test nào bị ảnh hưởng
+  - Commit: `chore(du-lieu): thêm zod và cấu hình chạy script dữ liệu`
+
+- [ ] **2. Schema `ExerciseCatalog` và kiểu `Exercise`**
+  - File: `src/lib/exercise-catalog/schema.ts`, `src/lib/exercise-catalog/__tests__/schema.test.ts`
+  - Test (YC-02, YC-06, YC-07, YC-08):
+    - một bài mẫu đầy đủ thì qua;
+    - thiếu `safety` thì lỗi có đường dẫn trường;
+    - `vi` rỗng thì lỗi;
+    - số bước `vi` khác số bước `en` thì lỗi;
+    - `illustration` là URL `http` thì lỗi;
+    - thiếu `source.license` thì lỗi.
+  - Kiểm tra: `pnpm test src/lib/exercise-catalog`. Mong đợi: tất cả passed
+  - Commit: `feat(du-lieu): schema Zod cho danh mục bài tập`
+
+## Giai đoạn 2: Nguồn dữ liệu
+
+- [ ] **3. Tải nguồn và kiểm SHA-256**
+  - File: `scripts/exercise-data/source.ts`, `scripts/exercise-data/__tests__/source.test.ts`
+  - Test (YC-01): hàm nhận `fetch` qua tham số;
+    - khi hash khớp thì trả về dữ liệu thô đã qua schema thô;
+    - khi hash lệch thì ném lỗi "SHA-256 không khớp";
+    - khi HTTP khác 200 thì ném lỗi;
+    - khi dữ liệu thô sai cấu trúc thì ném lỗi kèm id.
+  - Kiểm tra: `pnpm test scripts/exercise-data`. Mong đợi: passed
+  - Commit: `feat(du-lieu): tải free-exercise-db ghim commit, kiểm SHA-256`
+
+## Giai đoạn 3: Chuyển quy tắc và nội dung FitTrack
+
+Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ đọc, không chép nguyên code minify. Bắt đầu giai đoạn này trước khi dịch, vì bundle có thể mất.
+
+- [ ] **4. Nhãn và phân loại (`kind`, `groups`, `equipment`, `level`, `mechanic`)**
+  - File: `src/lib/exercise-catalog/labels.ts`, `scripts/exercise-data/classify.ts`, `src/lib/exercise-catalog/__tests__/labels.test.ts`, `scripts/exercise-data/__tests__/classify.test.ts`
+  - Test (YC-04, YC-06):
+    - stretching → mobility; cardio → cardio; powerlifting → strength;
+    - luật Core (abdominals kèm static hoặc tên plank/hold…);
+    - luật Full Body (olympic/strongman, hoặc compound có cả nhóm trên và nhóm dưới, ≥ 5 nhóm);
+    - ánh xạ dụng cụ và độ khó;
+    - mọi mã đều có nhãn `vi`.
+  - Kiểm tra: `pnpm test classify labels`. Mong đợi: passed
+  - Commit: `feat(du-lieu): phân loại và nhóm cơ theo quy tắc FitTrack`
+
+- [ ] **5. Nhóm cơ con (`subGroups`)**
+  - File: `scripts/exercise-data/classify.ts`, `scripts/exercise-data/__tests__/classify.test.ts`
+  - Test (YC-04): rear/side/front delts theo tên; Lats với pull-up/pulldown; bài không phải strength thì không có `subGroups`
+  - Kiểm tra: `pnpm test classify`. Mong đợi: passed
+  - Commit: `feat(du-lieu): nhóm cơ con cho bài strength`
+
+- [ ] **6. Gợi ý set/rep/nghỉ và mô tả sinh theo mẫu**
+  - File: `scripts/exercise-data/recommend.ts`, `scripts/exercise-data/guidance.ts`, test tương ứng
+  - Test (YC-05, YC-06):
+    - mobility "2–3 × 30–60 s"/30 s; cardio "10–30 min";
+    - powerlifting/olympic/strongman; compound; isolation;
+    - mô tả `en`/`vi` cho strength, mobility, cardio, ghép danh sách bằng "and"/"và".
+  - Kiểm tra: `pnpm test recommend guidance`. Mong đợi: passed
+  - Commit: `feat(du-lieu): gợi ý set/rep và mô tả bài tập`
+
+- [ ] **7. Lỗi thường gặp, an toàn, cách thở**
+  - File: `scripts/exercise-data/guidance.ts`, `scripts/exercise-data/__tests__/guidance.test.ts`
+  - Test (YC-05, YC-06): mỗi nhánh quy tắc (mobility, cardio, theo `force`, theo dụng cụ barbell/dumbbell/…) cho đúng câu `en` và `vi`; strength và mobility có `breathing`, cardio thì không
+  - Kiểm tra: `pnpm test guidance`. Mong đợi: passed
+  - Commit: `feat(du-lieu): lỗi thường gặp, an toàn, cách thở`
+
+- [ ] **8. Bài viết tay, cardio và mobility riêng**
+  - File: `scripts/exercise-data/curated.ts` (41 bài `en`, 29 bản `vi`), `scripts/exercise-data/extras.ts` (10 cardio, 3 mobility, kèm bản `vi` từ `w6`), test tương ứng
+  - Test (YC-03, YC-05):
+    - bench press ghi đè tên, bước có tiêu đề, `equipment`;
+    - 10 id `cardio:*` và 3 id `ft-*`;
+    - id của bài viết tay đều tồn tại trong nguồn thô.
+  - Kiểm tra: `pnpm test curated extras`. Mong đợi: passed
+  - Commit: `feat(du-lieu): bài viết tay, hoạt động cardio và mobility của FitTrack`
+
+- [ ] **9. Ghép danh mục (`buildCatalog`) và serialize ổn định**
+  - File: `scripts/exercise-data/catalog.ts`, `scripts/exercise-data/__tests__/catalog.test.ts`
+  - Test (YC-02, YC-03, YC-07, YC-08, YC-10):
+    - với dữ liệu thô mẫu, kết quả qua schema;
+    - sắp theo tên, id duy nhất;
+    - không có khoá `images`;
+    - có `source` đầy đủ;
+    - gọi hai lần cho chuỗi giống hệt;
+    - bài sai schema thì báo id và trường.
+  - Kiểm tra: `pnpm test catalog`. Mong đợi: passed
+  - Commit: `feat(du-lieu): ghép danh mục và serialize ổn định`
+
+- [ ] **10. Đối chiếu với bản web**
+  - File: script đối chiếu đặt trong scratchpad (ngoài repo, vì chạy code của bundle), kết quả ghi vào "Lệch kế hoạch" và sau này vào `bao-cao.md`
+  - Cách làm: tách các hàm làm giàu và bảng hằng của bundle, chạy trong Node với `tn` = false rồi = true. Sinh kết quả tham chiếu cho 889 bài, so từng trường với `buildCatalog` (phần `vi` chỉ so ở chỗ bundle đã có bản Việt). Nếu không tách chạy được: đối chiếu tay 20 bài đại diện trên bản web, đủ mọi nhánh quy tắc
+  - Test (YC-04, YC-05): số bài lệch = 0. Mỗi chỗ lệch phải sửa, kèm một test hồi quy trong nhiệm vụ tương ứng
+  - Kiểm tra: chạy script đối chiếu. Mong đợi: "0 bài lệch / 889"
+  - Commit: không có, trừ các commit sửa lệch `fix(du-lieu): ...`
+
+## Giai đoạn 4: Dịch tiếng Việt
+
+- [ ] **11. Bảng thuật ngữ, cơ chế ghép bản dịch, lô mẫu**
+  - File: `scripts/exercise-data/ban-dich/thuat-ngu.md`, `scripts/exercise-data/translate.ts`, `scripts/exercise-data/__tests__/translate.test.ts`, `scripts/exercise-data/ban-dich/vi/lo-01.json` (khoảng 50 bài, đủ các loại)
+  - Test (YC-06):
+    - ghép bản dịch theo id;
+    - lệch số bước thì báo id và số bước;
+    - id trong bản dịch không có trong nguồn thì báo lỗi;
+    - bài viết tay đã có `vi` thì không bị ghi đè.
+  - Kiểm tra: `pnpm test translate`. Mong đợi: passed
+  - **Điểm dừng: chủ dự án đọc `lo-01.json` và bảng thuật ngữ, duyệt hoặc góp ý trước khi làm nhiệm vụ 12**
+  - Commit: `feat(du-lieu): bảng thuật ngữ và lô dịch mẫu`
+
+- [ ] **12. Dịch các lô còn lại**
+  - File: `scripts/exercise-data/ban-dich/vi/lo-02.json` … `lo-NN.json` (khoảng 100 bài mỗi lô), cùng bản `vi` cho 12 bài viết tay còn thiếu
+  - Test (YC-06): sau mỗi lô thì chạy test ghép; đến lô cuối thì test "mọi bài có đủ `vi`" chuyển xanh
+  - Kiểm tra: `pnpm test translate`. Mong đợi: passed; số bài thiếu bản dịch giảm theo từng lô, về 0 ở lô cuối
+  - Mỗi lô một commit: `feat(du-lieu): dịch lô NN`
+  - Các lô:
+    - [ ] lô 02
+    - [ ] lô 03
+    - [ ] lô 04
+    - [ ] lô 05
+    - [ ] lô 06
+    - [ ] lô 07
+    - [ ] lô 08
+    - [ ] lô 09
+    - [ ] lô 10 và 12 bài viết tay
+  - Nếu một lô làm quá 60 phút thì chia nhỏ lô; `/ban-giao` giữa các phiên
+
+## Giai đoạn 5: Sinh dữ liệu và API đọc
+
+- [ ] **13. Điểm vào script và sinh file dữ liệu**
+  - File: `scripts/exercise-data/build.ts`, `assets/data/exercises.json`
+  - Test (YC-01, YC-10):
+    - `pnpm data:exercises` chạy thật;
+    - chạy lần hai thì `git diff --stat assets/data` trống;
+    - thử sửa hash ghim thành sai thì thoát mã khác 0 và file không đổi (thử tay rồi trả lại).
+  - Kiểm tra: `pnpm data:exercises; git diff --exit-code assets/data`. Mong đợi: thoát 0
+  - Commit: `feat(du-lieu): sinh assets/data/exercises.json`
+
+- [ ] **14. Test cho file dữ liệu đã commit**
+  - File: `src/lib/exercise-catalog/__tests__/asset.test.ts`
+  - Test (YC-02, YC-03, YC-06, YC-07, YC-08):
+    - file qua schema;
+    - đúng 889 bài, gồm 876 + 10 + 3;
+    - không trường `vi` nào rỗng;
+    - không có chuỗi `raw.githubusercontent`, `.jpg`;
+    - `source` đủ, `license` là `Unlicense`;
+    - mọi mã có nhãn `vi`.
+  - Kiểm tra: `pnpm test asset`. Mong đợi: passed
+  - Commit: `test(du-lieu): kiểm file danh mục đã commit`
+
+- [ ] **15. API `getExercises`, `getExerciseById`**
+  - File: `src/lib/exercise-catalog/index.ts`, `src/lib/exercise-catalog/__tests__/index.test.ts`
+  - Test (YC-09):
+    - danh sách có 889 bài;
+    - id có thì trả bài, tên "Barbell Bench Press";
+    - id không có thì trả `undefined`;
+    - module không import `zod` lúc chạy (chỉ `import type`), không gọi `fetch`.
+  - Kiểm tra: `pnpm test src/lib/exercise-catalog`. Mong đợi: passed
+  - Commit: `feat(du-lieu): API đọc danh mục bài tập`
+
+## Giai đoạn cuối: Hoàn thiện
+
+- [ ] **16. Chạy kiểm tra toàn bộ và đo bundle**
+  - Kiểm tra: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo export --platform android`. Mong đợi: tất cả ĐẠT, độ phủ ≥ 80%. Ghi kích thước bundle Android trước và sau vào "Lệch kế hoạch"
+  - Tài liệu (đặc tả mới `thu-vien-bai-tap`, kiến trúc, `san-pham.md` 739 → 889, CHANGELOG) không cập nhật ở đây mà ở `/hoan-tat`, sau Cổng 2.
+
+## Bảng đối chiếu
+
+| Mã yêu cầu / kịch bản (`YC-xx`) | Nhiệm vụ | Test |
+|---|---|---|
+| `YC-01` nguồn ghim, SHA-256 | 3, 13 | `scripts/exercise-data/__tests__/source.test.ts`; chạy thật ở nhiệm vụ 13 |
+| `YC-02` qua schema | 2, 9, 14 | `src/lib/exercise-catalog/__tests__/schema.test.ts`, `scripts/exercise-data/__tests__/catalog.test.ts`, `src/lib/exercise-catalog/__tests__/asset.test.ts` |
+| `YC-03` 889 bài, id duy nhất, sắp theo tên | 8, 9, 14 | `scripts/exercise-data/__tests__/{curated,extras,catalog}.test.ts`, `asset.test.ts` |
+| `YC-04` phân loại, nhóm cơ, khớp bản web | 4, 5, 10 | `scripts/exercise-data/__tests__/classify.test.ts`; đối chiếu ở nhiệm vụ 10 |
+| `YC-05` nội dung hướng dẫn, bài viết tay | 6, 7, 8, 10 | `scripts/exercise-data/__tests__/{recommend,guidance,curated}.test.ts`; đối chiếu ở nhiệm vụ 10 |
+| `YC-06` song ngữ, nhãn mã | 2, 4, 6, 7, 11, 12, 14 | `schema.test.ts`, `labels.test.ts`, `translate.test.ts`, `asset.test.ts` |
+| `YC-07` không ảnh bên thứ ba | 2, 9, 14 | `schema.test.ts`, `catalog.test.ts`, `asset.test.ts` |
+| `YC-08` ghi nguồn | 2, 9, 14 | `schema.test.ts`, `catalog.test.ts`, `asset.test.ts` |
+| `YC-09` API đọc | 15 | `src/lib/exercise-catalog/__tests__/index.test.ts` |
+| `YC-10` sinh lại giống hệt | 9, 13 | `catalog.test.ts`; `git diff --exit-code` ở nhiệm vụ 13 |
+
+## Lệch kế hoạch
+
+<!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->

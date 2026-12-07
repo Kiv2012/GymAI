@@ -8,6 +8,8 @@
 | Thay đổi | Thư mục | Trạng thái | Cập nhật |
 |---|---|---|---|
 | Khung dự án (Mốc 1) | [luu-tru/2026-12-07-khung-du-an](thay-doi/luu-tru/2026-12-07-khung-du-an/) | Xong | 2026-12-08 |
+| Cổng chất lượng (4 mục nợ kỹ thuật "Làm trong Mốc 2"), làm trước Mốc 2 | _chưa có đề xuất_ | Nháp | 2026-12-08 |
+| Dữ liệu bài tập (Mốc 2) | [2026-12-08-du-lieu-bai-tap](thay-doi/2026-12-08-du-lieu-bai-tap/) | Đã duyệt | 2026-12-08 |
 
 ## Sắp làm (theo thứ tự ưu tiên)
 
@@ -16,7 +18,7 @@ Mỗi mốc là một thay đổi cỡ Vừa, đi qua `/de-xuat` → Cổng 1 �
 | # | Mốc | Mục tiêu | Phụ thuộc |
 |---|---|---|---|
 | 1 | Khung dự án | Expo + TS strict + Expo Router; ESLint/Prettier, Jest (ngưỡng 80%); CI chạy lint/typecheck/test; EAS build ra APK; cấu trúc thư mục theo kiến trúc | — |
-| 2 | Dữ liệu bài tập | Script lấy `exercises.json` từ bản web, kiểm bằng Zod, đóng gói vào app; cache ảnh | 1 |
+| 2 | Dữ liệu bài tập | Script lấy free-exercise-db (ghim commit), chuyển quy tắc và nội dung FitTrack sang TS, song ngữ en/vi, kiểm bằng Zod, đóng gói vào app; không dùng ảnh | 1, Cổng chất lượng |
 | 3 | Thư viện bài tập | Danh sách, tìm kiếm, lọc, trang chi tiết | 2 |
 | 4 | Bản đồ cơ thể | Chọn nhóm cơ trên hình trước/sau, lọc theo nhóm cơ con | 3 |
 | 5 | Supabase + tài khoản | Schema Postgres + RLS; đăng ký và đăng nhập (email, Google); màn hình auth | 1 |
@@ -35,7 +37,7 @@ Mỗi mốc là một thay đổi cỡ Vừa, đi qua `/de-xuat` → Cổng 1 �
 | Vấn đề | Ảnh hưởng | Ưu tiên |
 |---|---|---|
 | Supabase gói free tạm dừng project sau 7 ngày không hoạt động | App production mất backend | Xử lý trước mốc 13 |
-| Lint chưa bật `@typescript-eslint/no-explicit-any` và `no-floating-promises` (typed linting); RNTL v14 có API async nên test quên `await` có thể xanh giả | Test xanh giả, `any` lọt vào code | Làm trong Mốc 2 |
-| YC-05 (chặn import chéo feature, ngưỡng độ phủ) mới kiểm tay một lần, chưa có test hồi quy (`new ESLint().lintText(...)`) | Sửa `eslint.config.js` làm luật mất tác dụng mà CI vẫn xanh | Làm trong Mốc 2 |
-| Chưa cấm code sản phẩm import `src/test-utils`; `jest.setup.ts` mock đường dẫn nội bộ `react-native/Libraries/Utilities/useColorScheme` chưa có comment ghi lý do và rủi ro khi nâng RN | Code test lọt vào bundle; test sập khi nâng RN | Làm trong Mốc 2 |
-| Ảnh bài tập của free-exercise-db không rõ bản quyền (maintainer: "dùng thì tự chịu rủi ro", yuhonas/free-exercise-db#2). Chủ dự án chốt 2026-12-08: **không dùng ảnh này, tự vẽ hoặc đặt vẽ minh hoạ**. Phần JSON (Unlicense) vẫn dùng được | Rủi ro khiếu nại bản quyền khi lên Google Play | Chốt cách xử lý ảnh trong đề xuất Mốc 2; bản đồ cơ dự kiến dùng `react-native-body-highlighter` (MIT) ở Mốc 4 |
+| Lint chưa bật `@typescript-eslint/no-explicit-any` và `no-floating-promises` (typed linting); RNTL v14 có API async nên test quên `await` có thể xanh giả | Test xanh giả, `any` lọt vào code | Làm trong thay đổi "Cổng chất lượng", trước Mốc 2 |
+| YC-05 (chặn import chéo feature, ngưỡng độ phủ) mới kiểm tay một lần, chưa có test hồi quy (`new ESLint().lintText(...)`) | Sửa `eslint.config.js` làm luật mất tác dụng mà CI vẫn xanh | Làm trong thay đổi "Cổng chất lượng", trước Mốc 2 |
+| Chưa cấm code sản phẩm import `src/test-utils`; `jest.setup.ts` mock đường dẫn nội bộ `react-native/Libraries/Utilities/useColorScheme` chưa có comment ghi lý do và rủi ro khi nâng RN | Code test lọt vào bundle; test sập khi nâng RN | Làm trong thay đổi "Cổng chất lượng", trước Mốc 2 |
+| Ảnh bài tập của free-exercise-db không rõ bản quyền (maintainer: "dùng thì tự chịu rủi ro", yuhonas/free-exercise-db#2). Chủ dự án chốt 2026-12-08: **không dùng ảnh này, tự vẽ hoặc đặt vẽ minh hoạ**. Phần JSON (Unlicense) vẫn dùng được | Rủi ro khiếu nại bản quyền khi lên Google Play | Đã chốt ở đề xuất Mốc 2: dữ liệu không chứa ảnh, chừa trường `illustration`; còn việc đặt vẽ minh hoạ. Bản đồ cơ dự kiến dùng `react-native-body-highlighter` (MIT) ở Mốc 4 |
