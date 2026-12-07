@@ -17,7 +17,7 @@ export const colors: Record<ColorScheme, ColorTokens> = {
     surface: '#F2F3F5',
     text: '#111318',
     textMuted: '#5B616E',
-    primary: '#E4572E',
+    primary: '#B8401C',
     onPrimary: '#FFFFFF',
     border: '#D9DCE1',
     danger: '#C62828',
