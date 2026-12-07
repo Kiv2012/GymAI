@@ -50,4 +50,3 @@ fi
 if [ "$loi" -eq 0 ]; then echo "KET-QUA-DIEU-KIEN: DAT"; exit 0; fi
 echo "KET-QUA-DIEU-KIEN: KHONG-DAT ($loi van de)"
 exit 1
-

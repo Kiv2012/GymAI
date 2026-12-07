@@ -30,4 +30,3 @@ else
 fi
 
 echo "HIEN-TAI: $ver -> DE-XUAT: $maj.$min.$pat ($ly_do)"
-
