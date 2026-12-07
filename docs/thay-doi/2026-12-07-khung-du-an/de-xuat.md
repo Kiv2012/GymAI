@@ -1,6 +1,6 @@
 # Đề xuất: Khung dự án (Mốc 1)
 
-- **Trạng thái:** Đang làm (2026-12-07)
+- **Trạng thái:** Đã làm (2026-12-07)
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa
