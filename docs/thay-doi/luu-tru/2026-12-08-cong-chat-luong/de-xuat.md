@@ -1,12 +1,12 @@
 # Đề xuất: Cổng chất lượng (trả nợ kỹ thuật trước Mốc 2)
 
-- **Trạng thái:** Đã làm
+- **Trạng thái:** Xong (xác nhận 2026-12-08)
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** thay đổi
 - **Mức:** Vừa (sửa cấu hình lint áp cho toàn repo, đụng YC-05 của đặc tả)
 - **Miền đặc tả:** `docs/dac-ta/khung-ung-dung/dac-ta.md`
 - **Người đề xuất:** AI (Claude), ngày 2026-12-08
-- **Liên quan:** [lo-trinh.md](../../lo-trinh.md) mục Nợ kỹ thuật (3 dòng "Làm trong thay đổi Cổng chất lượng"); [Mốc 1, Lệch kế hoạch #11, #19](../luu-tru/2026-12-07-khung-du-an/nhiem-vu.md); [đề xuất Mốc 2](../2026-12-08-du-lieu-bai-tap/de-xuat.md), mốc này phải xong trước
+- **Liên quan:** [lo-trinh.md](../../../lo-trinh.md) mục Nợ kỹ thuật (3 dòng "Làm trong thay đổi Cổng chất lượng"); [Mốc 1, Lệch kế hoạch #11, #19](../2026-12-07-khung-du-an/nhiem-vu.md); [đề xuất Mốc 2](../../2026-12-08-du-lieu-bai-tap/de-xuat.md), mốc này phải xong trước
 
 ## Vì sao
 

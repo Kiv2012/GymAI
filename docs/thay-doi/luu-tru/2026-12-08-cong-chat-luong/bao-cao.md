@@ -5,6 +5,22 @@
 ## Kiểm tra
 
 ```
+BÁO CÁO KIỂM TRA: 2026-12-08 02:28, nhánh chore/cong-chat-luong, commit 07d9e50
+Build      : ĐẠT  (npx expo export --platform android; entry .hbc 2.5MB, Exported)
+Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
+Lint       : ĐẠT  (eslint .: 0 lỗi, 0 cảnh báo; pnpm format:check đạt)
+Test       : ĐẠT  (53/53, 11 suite; độ phủ dòng 100%, nhánh 92,85%, hàm 100%, câu lệnh 100%; ngưỡng 80%)
+Bảo mật    : ĐẠT  (0 vấn đề: quét mẫu khoá/token/JWT/chuỗi kết nối trên diff main...HEAD (9 file): 0 kết quả;
+                   không có .env/.pem/.key được git theo dõi; pre-commit (detect-private-key, detect-secrets) đạt ở 2 commit mới;
+                   pnpm audit --audit-level high thoát 0, còn 5 lỗ hổng moderate có từ trước;
+                   gitleaks không có trên máy, BỎ QUA, CI có chạy)
+Sót debug  : ĐẠT  (0 chỗ console.log/debugger được thêm trong diff; quet-nhanh.sh: bao_mat=0 sot_debug=0)
+Diff       : 9 file, +522/-3, trong phạm vi: có (thêm 1eeeb4b: comment eslint.config.js + làm chặt 1 ca test lint, theo đánh giá)
+KẾT LUẬN   : SẴN SÀNG
+Cần xử lý  : không có
+```
+
+```
 BÁO CÁO KIỂM TRA: 2026-12-08 02:25, nhánh chore/cong-chat-luong, commit 26f16d7
 Build      : ĐẠT  (npx expo export --platform android; entry .hbc 2.5MB, Exported)
 Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
