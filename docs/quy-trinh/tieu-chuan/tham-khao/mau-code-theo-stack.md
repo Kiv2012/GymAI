@@ -161,4 +161,3 @@ const { data: order, status, error } = await useFetch(() => `/api/orders/${props
   <OrderSummary v-else-if="order" :order="order" @cancel="emit('cancel', props.orderId)" />
 </template>
 ```
-

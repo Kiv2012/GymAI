@@ -5,3 +5,25 @@
 *.key
 *.bak
 *.local.md
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+coverage/
+*.tsbuildinfo
+.metro-health-check*
+npm-debug.*
+
+# Native (sinh bởi CNG, không commit)
+/ios
+/android
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store

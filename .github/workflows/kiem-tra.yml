@@ -29,10 +29,23 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gitleaks/gitleaks.tgz" -C "$RUNNER_TEMP/gitleaks" gitleaks
           "$RUNNER_TEMP/gitleaks/gitleaks" git --redact --verbose .
 
-      # - name: Kiểm tra dự án (cài đặt, lint, typecheck, test có ngưỡng độ phủ 80%)
-      #   run: |
-      #     npm ci
-      #     npm run lint
-      #     npm run typecheck
-      #     npm test -- --coverage
-      # (Bỏ comment ở Mốc 1, khi đã có package.json. Cần thêm bước actions/setup-node ghim SHA.)
+      # Phiên bản pnpm lấy từ trường packageManager trong package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Kiểm tra dự án (cài đặt, format, lint, typecheck, test có ngưỡng độ phủ 80%)
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm format:check
+          pnpm lint
+          pnpm typecheck
+          pnpm test:coverage
+
+      - name: Kiểm môi trường Expo và lỗ hổng phụ thuộc (mức high trở lên)
+        run: |
+          pnpm dlx expo-doctor
+          pnpm audit --audit-level high

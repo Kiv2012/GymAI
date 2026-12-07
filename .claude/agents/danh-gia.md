@@ -13,4 +13,3 @@ Bạn không chạy được `git`. Phiên chính phải đưa vào prompt danh 
 2. Soi theo đúng 7 tiêu chí: Đúng yêu cầu (truy vết từng mã `YC-xx`), Thiết kế, Tính đúng, Bảo mật, Test, Dễ hiểu, Tài liệu.
 3. Với mỗi phát hiện NGHIÊM TRỌNG hoặc CAO, tự phản biện lại trong code để loại bỏ cảnh báo giả.
 4. Trả nguyên khối báo cáo `ĐÁNH GIÁ:` đúng định dạng trong `SKILL.md` về cho phiên chính.
-

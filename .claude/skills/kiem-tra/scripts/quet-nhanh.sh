@@ -44,4 +44,3 @@ EOF
 echo "TONG-KET: bao_mat=$bao_mat sot_debug=$debug file_quet=$so_file"
 [ "$bao_mat" -eq 0 ] || exit 1
 exit 0
-

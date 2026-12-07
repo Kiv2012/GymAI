@@ -110,4 +110,3 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
 ```
-

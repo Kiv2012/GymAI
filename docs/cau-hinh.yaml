@@ -14,11 +14,10 @@ tieu_chuan:
   - docs/quy-trinh/tieu-chuan/co-so-du-lieu.md
 
 lenh:
-  # Dự kiến, xác nhận ở Mốc 1 "Khung dự án"
-  cai_dat: "npm ci"
-  dev: "npx expo start"
-  build: "npx eas build -p android --profile preview"
-  lint: "npm run lint"
-  typecheck: "npm run typecheck"
-  test: "npm test -- --coverage"
-
+  # Đã chạy thật ở Mốc 1 (2026-12-08)
+  cai_dat: "pnpm install --frozen-lockfile"
+  dev: "pnpm start"
+  build: "npx expo export --platform android"
+  lint: "pnpm lint && pnpm format:check"
+  typecheck: "pnpm typecheck"
+  test: "pnpm test:coverage"
