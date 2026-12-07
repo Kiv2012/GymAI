@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymAI · Giao diện mục tiêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #0E0F12; --surface: #17191E; --surface-2: #20232A; --line: #262A32;
+    --text: #F2F3F5; --muted: #9BA1AD; --accent: #FF7A50; --accent-ink: #1A0F0A;
+    --accent-soft: #3A2117; --ok: #5BE49B; --ok-soft: #13261C; --info: #8FB4FF; --info-soft: #1E2433;
+    --display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #08090B; color: var(--text); font-family: Inter, system-ui, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .page { max-width: 1480px; margin: 0 auto; padding: 48px 32px 80px; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-bottom: 48px; }
+  .intro h1 { font-family: var(--display); font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+  .intro p { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: 620px; }
+  .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+  .principle { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .principle b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .principle span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .tokens { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .swatch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .swatch i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid #333842; display: inline-block; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(390px, 1fr)); gap: 40px 32px; justify-items: center; }
+  .screen-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .screen-label { font-size: 14px; color: var(--muted); }
+  .screen-label b { color: var(--text); }
+
+  /* Khung điện thoại */
+  .phone { width: 390px; height: 844px; background: var(--bg); border-radius: 36px; border: 8px solid #1C1E23; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .content { flex: 1 1 auto; padding: 20px 18px 0; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stack { display: flex; flex-direction: column; gap: 4px; }
+  .h1 { font-family: var(--display); font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
+  .h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .s13 { font-size: 13px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--accent); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.off { background: #2B2414; color: #F5C65B; }
+  .chip { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); font-size: 13px; color: #D5D8DE; white-space: nowrap; }
+  .chip.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .tag { padding: 4px 9px; border-radius: 8px; background: var(--surface-2); font-size: 12px; color: #D5D8DE; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 700; border: 0; font-family: inherit; }
+  .btn.ghost { background: var(--surface-2); color: var(--text); }
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--text); display: inline-flex; align-items: center; justify-content: center; }
+  .stat { background: var(--surface); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .stat b { font-family: var(--display); font-size: 21px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .thumb { width: 60px; height: 60px; flex: 0 0 60px; border-radius: 14px; background: repeating-linear-gradient(45deg, #1D2026 0 6px, #22252C 6px 12px); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); }
+  .list-item { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: var(--surface); }
+  .search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+  /* Thanh tab */
+  .tabbar { flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 6px 16px; background: #121418; border-top: 1px solid #23262D; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 16px; }
+  .tab .ic { width: 56px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+  .tab.on { color: var(--accent); font-weight: 700; }
+  .tab.on .ic { background: var(--accent-soft); }
+
+  /* Buổi tập */
+  .set-table { display: grid; grid-template-columns: 34px minmax(0, 1fr) 62px 52px 44px; gap: 8px 6px; align-items: center; font-size: 14px; }
+  .set-table .hd { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .cell { height: 40px; border-radius: 10px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .check { height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted); }
+  .check.done { background: var(--ok); color: #06210F; }
+  .row-done .cell { background: #16261D; }
+  .rest { margin: 0 12px 12px; border-radius: 20px; background: #1B1D22; border: 1px solid #2D313A; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .bar { height: 6px; border-radius: 999px; background: #2A2E36; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+  /* Lịch */
+  .day { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--surface); }
+  .day .d { width: 44px; flex: 0 0 44px; text-align: center; }
+  .day .d b { display: block; font-size: 18px; font-family: var(--display); }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+  .heat { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .heat i { aspect-ratio: 1; border-radius: 5px; background: #1D2026; display: block; }
+  .heat i.a { background: #7A3A22; } .heat i.b { background: #C2573A; } .heat i.c { background: var(--accent); }
+
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .principles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="intro">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 10px">GymAI · bản phác giao diện</p>
+      <h1>Giao diện mục tiêu cho app Android</h1>
+      <p>Viết lại toàn bộ tính năng của bản web FitTrack thành app di động, thêm tài khoản và đồng bộ. Đây là hướng giao diện các mốc 3–12 sẽ bám theo. Đây không phải mã nguồn: số liệu trong màn hình là dữ liệu mẫu.</p>
+      <p>Mặc định là chế độ tối, vì người dùng nhìn màn hình giữa các set trong phòng tập. Chế độ sáng dùng cùng bố cục, chỉ đổi token màu.</p>
+      <div class="tokens">
+        <span class="swatch"><i style="background:#0E0F12"></i>Nền #0E0F12</span>
+        <span class="swatch"><i style="background:#17191E"></i>Thẻ #17191E</span>
+        <span class="swatch"><i style="background:#FF7A50"></i>Nhấn (tối) #FF7A50</span>
+        <span class="swatch"><i style="background:#C2410C"></i>Nhấn (sáng) #C2410C</span>
+        <span class="swatch"><i style="background:#5BE49B"></i>Hoàn thành #5BE49B</span>
+        <span class="swatch"><i style="background:#8FB4FF"></i>Cardio/AI #8FB4FF</span>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle"><b>Ghi một set trong ≤ 3 chạm</b><span>Ô kg/lần điền sẵn từ lần trước; chạm ✓ là xong, đồng hồ nghỉ tự chạy.</span></div>
+      <div class="principle"><b>Offline là chuyện bình thường</b><span>Luôn ghi được. Một nhãn nhỏ báo "Ngoại tuyến · sẽ đồng bộ" thay vì hộp thoại lỗi.</span></div>
+      <div class="principle"><b>Một màu nhấn, tương phản ≥ 4,5:1</b><span>Cam cho hành động chính; xanh lá chỉ cho "đã xong". Tab đang chọn có cả nền viên thuốc lẫn icon đặc, không chỉ đổi màu.</span></div>
+      <div class="principle"><b>Vùng chạm ≥ 48 dp</b><span>Nút lớn, dễ bấm khi tay đang cầm tạ hay đổ mồ hôi; chữ tối thiểu 12 px.</span></div>
+      <div class="principle"><b>Chữ số rõ ràng</b><span>Space Grotesk cho tiêu đề và con số; Inter cho chữ thường, hỗ trợ đầy đủ tiếng Việt.</span></div>
+      <div class="principle"><b>Chừa chỗ cho AI</b><span>Thẻ "Sắp có" ở Trang chủ, nút camera ở màn Đang tập cho giai đoạn 2.</span></div>
+    </div>
+  </section>
+
+  <section class="screens">
+
+    <!-- 1. Trang chủ -->
+    <div class="screen-wrap">
+      <div class="phone" role="img" aria-label="Màn hình Trang chủ">
+        <div class="content">
+          <div class="row">
+            <div class="stack"><span class="s13 muted">Thứ Hai, 7 tháng 12</span><p class="h1">Chào buổi sáng</p></div>
+            <span class="pill ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Đã đồng bộ</span>
+          </div>
+          <div class="card">
+            <div class="row"><span class="eyebrow">Hôm nay</span><span class="small muted">6 bài · 59 phút</span></div>
+            <div class="stack"><span style="font-family:var(--display);font-size:24px;font-weight:700">Push Day</span><span class="s13 muted">Ngực · Vai · Tay sau</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">Bench Press 4×6–10</span><span class="tag">Overhead Press 4×6–10</span><span class="tag">+4 bài</span></div>
+            <a class="btn" href="#s5"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Bắt đầu buổi tập</a>
+          </div>
+          <div class="row"><p class="h2">Tuần này</p><span class="s13" style="color:var(--accent);font-weight:600">Xem lịch</span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:var(--surface-2);border:1px solid var(--accent)"><div class="small muted">T2</div><b>7</b><div style="width:8px;height:8px;border-radius:9px;background:var(--accent);margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">T3</div><b>8</b><div style="width:8px;height:8px;border-radius:9px;background:var(--accent);margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">T4</div><b>9</b><div style="width:8px;height:8px;border-radius:9px;background:#3A3F49;margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">T5</div><b>10</b><div style="width:8px;height:8px;border-radius:9px;background:var(--accent);margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">T6</div><b>11</b><div style="width:8px;height:8px;border-radius:9px;background:var(--accent);margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">T7</div><b>12</b><div style="width:8px;height:8px;border-radius:9px;background:var(--info);margin:6px auto 0"></div></div>
+            <div style="text-align:center;padding:10px 0;border-radius:12px;background:#15171B"><div class="small muted">CN</div><b>13</b><div style="width:8px;height:8px;border-radius:9px;background:#3A3F49;margin:6px auto 0"></div></div>
+          </div>
+          <div class="grid3">
+            <div class="stat"><b>2/4</b><span class="small muted">buổi tuần này</span></div>
+            <div class="stat"><b>12,4 t</b><span class="small muted">khối lượng</span></div>
+            <div class="stat"><b>5 ngày</b><span class="small muted">chuỗi liên tiếp</span></div>
+          </div>
+          <div style="border:1px dashed #3A3F49;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center">
+            <span style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--info-soft);color:var(--info);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg></span>
+            <div class="stack"><span style="font-size:14px;font-weight:600">Sắp có: AI chấm form tập</span><span class="small muted">Quay một set, nhận góp ý tư thế.</span></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Điều hướng chính">
+          <span class="tab on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg></span>Trang chủ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Lịch tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>Bài tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Tiến độ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Hồ sơ</span>
+        </nav>
+      </div>
+      <span class="screen-label"><b>1 · Trang chủ</b>: buổi hôm nay, tuần này, trạng thái đồng bộ</span>
+    </div>
+
+    <!-- 2. Thư viện bài tập -->
+    <div class="screen-wrap">
+      <div class="phone" role="img" aria-label="Màn hình Thư viện bài tập">
+        <div class="content">
+          <p class="h1">Bài tập</p>
+          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm trong 739 bài tập</div>
+          <div style="display:flex;gap:8px"><span class="chip on">Sức mạnh</span><span class="chip">Cardio</span><span class="chip">Giãn cơ</span></div>
+          <div class="card" style="flex-direction:row;align-items:center;gap:14px;padding:12px">
+            <svg width="92" height="132" viewBox="0 0 92 132" aria-hidden="true">
+              <circle cx="46" cy="14" r="11" fill="#2A2E36"/>
+              <rect x="26" y="28" width="40" height="22" rx="8" fill="#FF7A50"/>
+              <rect x="12" y="30" width="12" height="40" rx="6" fill="#2A2E36"/><rect x="68" y="30" width="12" height="40" rx="6" fill="#2A2E36"/>
+              <rect x="28" y="52" width="36" height="26" rx="6" fill="#2A2E36"/>
+              <rect x="28" y="80" width="16" height="48" rx="7" fill="#2A2E36"/><rect x="48" y="80" width="16" height="48" rx="7" fill="#2A2E36"/>
+            </svg>
+            <div class="stack" style="gap:8px">
+              <span class="small muted">Bản đồ cơ thể · Trước / Sau</span>
+              <span style="font-family:var(--display);font-size:22px;font-weight:700">Ngực</span>
+              <span class="s13 muted">79 bài · chạm vào cơ để lọc</span>
+              <div style="display:flex;gap:6px"><span class="tag" style="background:var(--accent-soft);color:var(--accent)">Toàn bộ</span><span class="tag">Ngực trên</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;overflow:hidden"><span class="chip">Dụng cụ ▾</span><span class="chip">Độ khó ▾</span><span class="chip">Compound</span></div>
+          <div class="stack" style="gap:8px">
+            <div class="list-item"><span class="thumb">ảnh</span><div class="stack" style="flex:1"><b style="font-size:15px">Barbell Bench Press</b><span class="small muted">Tạ đòn, ghế · Cơ bản</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BA1AD" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div>
+            <div class="list-item"><span class="thumb">ảnh</span><div class="stack" style="flex:1"><b style="font-size:15px">Incline Dumbbell Press</b><span class="small muted">Tạ đơn, ghế · Cơ bản</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BA1AD" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div>
+            <div class="list-item"><span class="thumb">ảnh</span><div class="stack" style="flex:1"><b style="font-size:15px">Push-up</b><span class="small muted">Trọng lượng cơ thể · Cơ bản</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BA1AD" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Điều hướng chính">
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg></span>Trang chủ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Lịch tập</span>
+          <span class="tab on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>Bài tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Tiến độ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Hồ sơ</span>
+        </nav>
+      </div>
+      <span class="screen-label"><b>2 · Thư viện bài tập</b>: tìm kiếm, bản đồ cơ, bộ lọc</span>
+    </div>
+
+    <!-- 3. Chi tiết bài tập -->
+    <div class="screen-wrap">
+      <div class="phone" role="img" aria-label="Màn hình Chi tiết bài tập">
+        <div style="height:250px;flex:0 0 250px;position:relative;background:repeating-linear-gradient(45deg,#1A1D22 0 10px,#1F2228 10px 20px);display:flex;align-items:center;justify-content:center">
+          <span class="muted s13">Ảnh minh hoạ 2 khung · bắt đầu / kết thúc</span>
+          <span class="icon-btn" style="position:absolute;top:16px;left:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span>
+          <span style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px"><i style="width:18px;height:6px;border-radius:9px;background:var(--accent)"></i><i style="width:6px;height:6px;border-radius:9px;background:#5A5F69"></i></span>
+        </div>
+        <div class="content" style="padding-top:18px">
+          <div class="stack" style="gap:8px">
+            <p class="h1" style="font-size:24px">Barbell Bench Press</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag" style="background:var(--accent-soft);color:var(--accent)">Ngực</span><span class="tag">Compound</span><span class="tag">Cơ bản</span><span class="tag">Tạ đòn, ghế</span></div>
+          </div>
+          <div class="grid2">
+            <div class="stat"><span class="small muted">Theo mục tiêu của bạn</span><b>4 × 6–10</b></div>
+            <div class="stat"><span class="small muted">Nghỉ giữa set</span><b>2 phút</b></div>
+          </div>
+          <div class="stack" style="gap:10px">
+            <p class="h2">Cách thực hiện</p>
+            <div style="display:flex;gap:10px"><b style="width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px">1</b><span class="s13" style="line-height:1.5">Nằm mắt ngay dưới thanh, bàn chân đặt chắc, khép bả vai.</span></div>
+            <div style="display:flex;gap:10px"><b style="width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px">2</b><span class="s13" style="line-height:1.5">Hạ thanh về giữa ngực trong 2–3 giây, khuỷu tay khoảng 45°.</span></div>
+            <div style="display:flex;gap:10px"><b style="width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px">3</b><span class="s13" style="line-height:1.5">Đạp chân, đẩy thanh lên và hơi về sau tới khi duỗi thẳng tay.</span></div>
+          </div>
+          <div style="background:#2B1A16;border-radius:14px;padding:12px;display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9B79" stroke-width="2" aria-hidden="true" style="flex:0 0 18px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span class="s13" style="color:#FFC4B0;line-height:1.5">Lỗi hay gặp: nảy thanh trên ngực, khuỷu tay mở 90°, nhấc hông khỏi ghế.</span></div>
+        </div>
+        <div style="padding:12px 18px 18px;display:flex;gap:10px"><span class="btn ghost" style="flex:1">Lịch sử</span><span class="btn" style="flex:2">Thêm vào routine</span></div>
+      </div>
+      <span class="screen-label"><b>3 · Chi tiết bài tập</b>: gợi ý set/rep theo mục tiêu, hướng dẫn</span>
+    </div>
+
+    <!-- 4. Lịch tuần -->
+    <div class="screen-wrap">
+      <div class="phone" role="img" aria-label="Màn hình Lịch tuần">
+        <div class="content">
+          <div class="row"><p class="h1">Lịch tập</p><span class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+          <div class="row"><span class="s13 muted">7 – 13 tháng 12</span><span class="s13"><b>1</b>/5 buổi đã xong</span></div>
+          <div class="bar"><i style="width:20%"></i></div>
+          <div class="stack" style="gap:8px">
+            <div class="day" style="border:1px solid var(--accent)"><div class="d"><span class="small muted">T2</span><b>7</b></div><div class="stack" style="flex:1"><b style="font-size:15px">Push Day</b><span class="small muted">Ngực · Vai · Tay sau · 59 phút</span></div><span class="badge" style="background:var(--accent);color:var(--accent-ink)">HÔM NAY</span></div>
+            <div class="day"><div class="d"><span class="small muted">T3</span><b>8</b></div><div class="stack" style="flex:1"><b style="font-size:15px">Pull Day</b><span class="small muted">Lưng · Tay trước · 60 phút</span></div><span class="badge" style="background:var(--surface-2);color:var(--muted)">KẾ HOẠCH</span></div>
+            <div class="day" style="background:#121418"><div class="d"><span class="small muted">T4</span><b>9</b></div><div class="stack" style="flex:1"><b style="font-size:15px;color:var(--muted)">Nghỉ</b><span class="small muted">Hồi phục · giãn cơ tuỳ chọn</span></div></div>
+            <div class="day"><div class="d"><span class="small muted">T5</span><b>10</b></div><div class="stack" style="flex:1"><b style="font-size:15px">Leg Day</b><span class="small muted">Đùi · Mông · Bắp chân · 57 phút</span></div><span class="badge" style="background:var(--surface-2);color:var(--muted)">KẾ HOẠCH</span></div>
+            <div class="day"><div class="d"><span class="small muted">T6</span><b>11</b></div><div class="stack" style="flex:1"><b style="font-size:15px">Upper Power</b><span class="small muted">Ngực · Lưng · Vai · 72 phút</span></div><span class="badge" style="background:var(--surface-2);color:var(--muted)">KẾ HOẠCH</span></div>
+            <div class="day"><div class="d"><span class="small muted">T7</span><b>12</b></div><div class="stack" style="flex:1"><b style="font-size:15px">Zone 2 Cardio</b><span class="small muted">Cardio · 40 phút</span></div><span class="badge" style="background:var(--info-soft);color:var(--info)">CARDIO</span></div>
+          </div>
+          <span class="small muted" style="text-align:center">Giữ và kéo để đổi ngày · vuốt để đặt ngày nghỉ</span>
+        </div>
+        <nav class="tabbar" aria-label="Điều hướng chính">
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg></span>Trang chủ</span>
+          <span class="tab on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM5 5h2V3h2v2h6V3h2v2h2a2 2 0 0 1 2 2H3a2 2 0 0 1 2-2z"/></svg></span>Lịch tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>Bài tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Tiến độ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Hồ sơ</span>
+        </nav>
+      </div>
+      <span class="screen-label"><b>4 · Lịch tuần</b>: routine theo ngày, đổi ngày, ngày nghỉ</span>
+    </div>
+
+    <!-- 5. Đang tập -->
+    <div class="screen-wrap" id="s5">
+      <div class="phone" role="img" aria-label="Màn hình Đang tập">
+        <div class="content">
+          <div class="row">
+            <div class="stack"><span class="small muted">Push Day · bài 1/6</span><span style="font-family:var(--display);font-size:30px;font-weight:700">32:15</span></div>
+            <span class="pill off"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.6-1.8M12 20h.01"/></svg>Ngoại tuyến · sẽ đồng bộ</span>
+          </div>
+          <div class="card" style="gap:14px">
+            <div class="row">
+              <div class="stack"><b style="font-size:17px">Barbell Bench Press</b><span class="small muted">Mục tiêu 4 × 6–10 · nghỉ 2:00</span></div>
+              <span class="icon-btn" aria-label="Quay video để AI chấm form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB4FF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></span>
+            </div>
+            <div class="set-table">
+              <span class="hd">Set</span><span class="hd">Lần trước</span><span class="hd" style="text-align:center">kg</span><span class="hd" style="text-align:center">Lần</span><span></span>
+              <span class="cell" style="background:none">1</span><span class="s13 muted">60 × 10</span><span class="cell" style="background:#16261D">62,5</span><span class="cell" style="background:#16261D">10</span><span class="check done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="cell" style="background:none">2</span><span class="s13 muted">60 × 9</span><span class="cell" style="background:#16261D">62,5</span><span class="cell" style="background:#16261D">9</span><span class="check done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="cell" style="background:none;color:var(--accent)">3</span><span class="s13 muted">60 × 8</span><span class="cell" style="border:1.5px solid var(--accent)">62,5</span><span class="cell">8</span><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="cell" style="background:none">4</span><span class="s13 muted">57,5 × 8</span><span class="cell">62,5</span><span class="cell">8</span><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </div>
+            <span class="s13" style="color:var(--accent);font-weight:600">+ Thêm set</span>
+          </div>
+          <div class="stack" style="gap:8px">
+            <span class="small muted" style="text-transform:uppercase;letter-spacing:.6px">Tiếp theo</span>
+            <div class="list-item"><span class="thumb">ảnh</span><div class="stack" style="flex:1"><b style="font-size:15px">Overhead Press</b><span class="small muted">4 × 6–10 · Tạ đòn</span></div></div>
+          </div>
+        </div>
+        <div class="rest">
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="row"><span class="s13 muted">Nghỉ</span><b style="font-family:var(--display);font-size:22px">1:24</b></div>
+            <div class="bar"><i style="width:30%"></i></div>
+          </div>
+          <span class="icon-btn" style="font-size:13px;font-weight:700">−15</span>
+          <span class="icon-btn" style="font-size:13px;font-weight:700">+15</span>
+        </div>
+      </div>
+      <span class="screen-label"><b>5 · Đang tập</b>: ghi set offline, đồng hồ nghỉ, AI camera (sau)</span>
+    </div>
+
+    <!-- 6. Tiến độ -->
+    <div class="screen-wrap">
+      <div class="phone" role="img" aria-label="Màn hình Tiến độ">
+        <div class="content">
+          <div class="row"><p class="h1">Tiến độ</p><span class="chip on" style="font-size:12px">+ Ghi số đo</span></div>
+          <div style="display:flex;gap:6px"><span class="chip" style="font-size:12px">7N</span><span class="chip" style="font-size:12px">30N</span><span class="chip on" style="font-size:12px">3T</span><span class="chip" style="font-size:12px">6T</span><span class="chip" style="font-size:12px">1N</span></div>
+          <div class="card" style="gap:8px">
+            <div class="row"><span class="s13 muted">Cân nặng</span><span class="small" style="color:var(--ok);font-weight:600">−2,1 kg · đúng hướng mục tiêu</span></div>
+            <b style="font-family:var(--display);font-size:28px">72,4 <span class="muted" style="font-size:16px">kg</span></b>
+            <svg viewBox="0 0 320 110" width="100%" height="110" role="img" aria-label="Biểu đồ cân nặng giảm dần từ 74,5 xuống 72,4 kg trong 3 tháng">
+              <path d="M0 100H320M0 55H320M0 10H320" stroke="#23262D" stroke-width="1"/>
+              <path d="M0 22 L35 28 L70 26 L105 40 L140 44 L175 52 L210 50 L245 66 L280 72 L320 80" fill="none" stroke="#FF7A50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M0 30 L320 70" stroke="#9BA1AD" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <circle cx="320" cy="80" r="5" fill="#FF7A50"/>
+            </svg>
+            <div class="row small muted"><span>Th9</span><span>Th10</span><span>Th11</span><span>Th12</span></div>
+          </div>
+          <div class="grid3">
+            <div class="stat"><b>18,2%</b><span class="small muted">mỡ cơ thể</span></div>
+            <div class="stat"><b>33,1</b><span class="small muted">kg cơ</span></div>
+            <div class="stat"><b>23,4</b><span class="small muted">BMI</span></div>
+          </div>
+          <div class="card" style="gap:10px">
+            <div class="row"><span class="s13 muted">1RM ước tính</span><span class="small muted">6 tháng</span></div>
+            <div class="row"><span style="font-size:14px">Bench Press</span><b>82,5 kg <span style="color:var(--ok);font-size:12px">+7,5</span></b></div>
+            <div class="row"><span style="font-size:14px">Back Squat</span><b>110 kg <span style="color:var(--ok);font-size:12px">+12,5</span></b></div>
+          </div>
+          <div class="card" style="gap:10px">
+            <div class="row"><span class="s13 muted">Tháng 12 · 5 ngày tập</span><span class="small muted">mục tiêu 4/tuần</span></div>
+            <div class="heat"><i class="b"></i><i class="c"></i><i></i><i class="a"></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Điều hướng chính">
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg></span>Trang chủ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Lịch tập</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>Bài tập</span>
+          <span class="tab on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Tiến độ</span>
+          <span class="tab"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Hồ sơ</span>
+        </nav>
+      </div>
+      <span class="screen-label"><b>6 · Tiến độ</b>: cân nặng, số đo, 1RM, lịch hoạt động</span>
+    </div>
+
+  </section>
+</main>
+</body>
+</html>
