@@ -43,7 +43,7 @@
   - Kiểm tra: `pnpm test:coverage`. Mong đợi: pass, ≥ 80%.
   - Commit: `feat(theme): token sáng/tối và thành phần UI dùng chung`
 
-- [ ] **6. Điều hướng 5 tab + màn hình giữ chỗ (YC-01)**
+- [x] **6. Điều hướng 5 tab + màn hình giữ chỗ (YC-01)**
   - File:
     - `app/_layout.tsx`, `app/(tabs)/_layout.tsx`;
     - `app/(tabs)/{index,workout,exercises,progress,profile}.tsx` (route mỏng);
@@ -109,3 +109,4 @@
 9. **NV4, kiểm YC-05 độ phủ thấp:** trước khi có smoke test, độ phủ là 60% và `pnpm test:coverage` thoát mã 1 với thông báo "Coverage for lines (60%) does not meet global threshold (80%)".
 10. **NV3, kiểm YC-05 import chéo:** file thử trong `src/features/workout` import `src/features/exercises` (cả đường tương đối và alias `@/`), cùng một file trong `src/components/ui` import feature, đều bị `import/no-restricted-paths` báo lỗi; lint thoát mã 1. Đã xóa file thử.
 11. **NV5, mock chế độ màu:** `useColorScheme` của RN 0.88 đọc thẳng `getColorScheme` nên không spy được qua `Appearance`. `jest.setup.ts` mock module `react-native/Libraries/Utilities/useColorScheme` (mặc định `light`); test đổi bằng helper `src/test-utils/colorScheme.ts` (loại khỏi độ phủ). RNTL v14 có `render`/`renderHook` dạng async nên test dùng `await`.
+12. **NV6, điều hướng:** dùng `Tabs` từ `expo-router/js-tabs` (bản export từ `expo-router` đã deprecated) thay cho `NativeTabs` của template, để test được bằng RNTL. Tab chưa có icon (cần `@expo/vector-icons` hoặc asset riêng, ngoài phạm vi), chỉ có nhãn. Thêm `src/components/ui/ComingSoon.tsx` dùng chung cho 5 màn hình giữ chỗ. Test tab dùng `it.each` để mở đủ 5 tab.
