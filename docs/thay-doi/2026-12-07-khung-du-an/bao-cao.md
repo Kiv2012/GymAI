@@ -31,41 +31,41 @@ Cần xử lý  : 1. eslint.config.js:8 `__dirname` bị no-undef khi chạy `es
 [TRUNG BÌNH] de-xuat.md:3, nhiem-vu.md (NV8, 9, 10): trạng thái "Đã làm" nhưng YC-06 (CI trên PR), YC-07 (APK EAS) và phần kiểm Expo Go chưa có bằng chứng.
   Tình huống gây lỗi: /hoan-tat chốt Xong dựa trên "Đã làm" → hai yêu cầu bị coi là đạt dù chưa kiểm.
   Đề xuất: ghi rõ "chưa kiểm" cho YC-06/YC-07; chỉ chốt Xong khi CI xanh và có link APK (hoặc chủ dự án tách YC-07).
-  Đã xử lý: chưa
+  Đã xử lý: rồi: ghi "Chưa kiểm" trong de-xuat.md (commit cuối)
 
 [TRUNG BÌNH] src/theme/tokens.ts:20-21: chữ trắng trên light.primary #E4572E chỉ đạt 3.68:1 (đã đo lại), dưới 4.5:1 mà react-native.md §2 yêu cầu; nút và nhãn tab đang chọn ở chế độ sáng bị ảnh hưởng. Bộ dark đạt khoảng 7.2:1.
   Tình huống gây lỗi: chế độ sáng, màn lỗi hoặc không tìm thấy → nút không đạt WCAG AA.
   Đề xuất: đổi light.primary sang #B8401C (5.54:1), thêm test tương phản cho các cặp token chính.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 515ca60)
 
 [TRUNG BÌNH] package.json, app.config.ts: còn giữ các gói của template không dùng và không có trong bảng thư viện: react-native-gesture-handler, react-native-reanimated, react-native-worklets, react-dom, react-native-web, expo-font, expo-system-ui; experiments.reactCompiler.
   Tình huống gây lỗi: APK mang module native không dùng, thư viện chưa được duyệt.
   Đề xuất: bỏ gói không cần (kiểm expo-system-ui bằng doctor), gói nào giữ lại thì ghi vào Lệch kế hoạch.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 5f69ffd); giữ expo-system-ui, expo-splash-screen, chờ duyệt
 
 [TRUNG BÌNH] eslint.config.js:8: `__dirname` bị no-undef khi chạy `eslint .` trực tiếp, còn `expo lint` không báo.
   Tình huống gây lỗi: editor hoặc lint-staged báo lỗi ở file cấu hình.
   Đề xuất: khai báo globals node cho `*.config.js`.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit d058ffd)
 
 [THẤP] .github/workflows/kiem-tra.yml:40-46: thiếu `expo-doctor` và `pnpm audit --audit-level high` mà react-native.md §5 khuyến nghị chạy trong CI.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 4bc9233)
 
 [THẤP] app/(tabs)/_layout.tsx:29: nhãn "Tab X" lặp với vai trò "tab" mà TalkBack tự đọc.
   Đề xuất: bỏ tabBarAccessibilityLabel, test tìm bằng getByRole('tab', { name }).
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 1e252df)
 
 [THẤP] app/_layout.tsx:13: theme navigation dùng DarkTheme/DefaultTheme, không dựng từ token, nên nền navigator khác nền Screen.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 1e252df)
 
 [THẤP] src/components/ui/ErrorFallback.tsx:9: `error` bị bỏ qua, chưa có chỗ móc logger/Sentry (sẽ làm ở mốc Sentry).
-  Đã xử lý: chưa
+  Đã xử lý: chưa (để mốc Sentry)
 
 [THẤP] tsconfig.json:10: `types: ["jest"]` biến global của jest thành hợp lệ cả trong code app.
-  Đã xử lý: chưa
+  Đã xử lý: chưa (chấp nhận ở mốc này)
 
 [THẤP] docs/kien-truc.md: chưa có feature `home` và chưa ghi quy ước test route đặt ở `__tests__/app/`; cập nhật ở /hoan-tat.
-  Đã xử lý: chưa
+  Đã xử lý: chưa (làm ở /hoan-tat)
 ```
 
 ### Điểm làm tốt
