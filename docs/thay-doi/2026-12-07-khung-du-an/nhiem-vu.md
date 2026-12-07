@@ -29,7 +29,7 @@
   - Kiểm tra: `pnpm lint` và `pnpm format:check`. Mong đợi: 0 lỗi (sau khi xóa file thử).
   - Commit: `chore(lint): ESLint, Prettier và ranh giới import giữa feature`
 
-- [ ] **4. Jest + RNTL với ngưỡng độ phủ 80%**
+- [x] **4. Jest + RNTL với ngưỡng độ phủ 80%**
   - File: `jest.config.js` (preset `jest-expo`, `coverageThreshold.global` lines/branches/functions/statements 80, `collectCoverageFrom` gồm `src/**/*.{ts,tsx}` và `app/**/*.{ts,tsx}`), `jest.setup.ts`, script `typecheck`, `test`, `test:coverage`.
   - Test: `src/theme/__tests__/tokens.test.ts`: bộ `light` và `dark` có cùng khóa token.
   - Kiểm tra: `pnpm typecheck` và `pnpm test:coverage`. Mong đợi: pass. Thử hạ độ phủ (tạm bỏ test) thì lệnh thoát với mã khác 0.
@@ -97,3 +97,14 @@
 ## Lệch kế hoạch
 
 <!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
+
+1. **NV1, corepack:** Node 26 không còn kèm corepack. Đã cài `npm i -g corepack` rồi `corepack use pnpm@latest` (pnpm 12.26.0). `.nvmrc` ghim `26` vì Node 26 đã là LTS và Expo SDK 58 hỗ trợ (`^26.0.0`).
+2. **NV1, vị trí route:** template SDK 58 đặt route ở `src/app/`; đã chuyển về `app/` ở gốc theo kế hoạch và tiêu chuẩn.
+3. **NV2, web:** đổi `web.output` từ `server` sang `static` để không cần `expo-server`. Bỏ các gói chỉ code mẫu dùng: `@expo/ui`, `expo-device`, `expo-glass-effect`, `expo-image`, `expo-symbols`, `expo-web-browser`.
+4. **NV3, phiên bản ESLint:** `expo install` kéo `eslint` 10 nhưng `eslint-plugin-import`/`eslint-plugin-react` chỉ hỗ trợ tới 9; đã ghim `eslint@^9`.
+5. **NV3, Prettier:** `.prettierignore` bỏ qua `docs/`, `*.md`, `.github/`, `.pre-commit-config.yaml`, `assets/` vì đây là file của bộ chuẩn hoặc asset, không định dạng lại.
+6. **NV4, pnpm 12 chặn build script:** `pnpm install` lỗi `ERR_PNPM_IGNORED_BUILDS` với `@parcel/watcher`. Đã từ chối build script của gói này (`allowBuilds` trong `pnpm-workspace.yaml`, gói dùng binary dựng sẵn).
+7. **NV4, test route:** Expo Router coi mọi file `.tsx` trong `app/` là route, nên test route đặt ở `__tests__/app/` (gốc repo) thay vì `app/__tests__/`. Thêm smoke test `__tests__/app/root.test.tsx` để route gốc có độ phủ; NV6 thay bằng test tab.
+8. **NV4, tsconfig:** TypeScript 6 không tự nạp `@types/jest`; thêm `"types": ["jest"]`. Thêm `noUncheckedIndexedAccess` theo mẫu `tham-khao/cau-hinh-linter-mau.md`.
+9. **NV4, kiểm YC-05 độ phủ thấp:** trước khi có smoke test, độ phủ là 60% và `pnpm test:coverage` thoát mã 1 với thông báo "Coverage for lines (60%) does not meet global threshold (80%)".
+10. **NV3, kiểm YC-05 import chéo:** file thử trong `src/features/workout` import `src/features/exercises` (cả đường tương đối và alias `@/`), cùng một file trong `src/components/ui` import feature, đều bị `import/no-restricted-paths` báo lỗi; lint thoát mã 1. Đã xóa file thử.
