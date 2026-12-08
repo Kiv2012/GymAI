@@ -5,6 +5,25 @@
 ## Kiểm tra
 
 ```
+BÁO CÁO KIỂM TRA: 2026-12-08 14:13, nhánh feat/du-lieu-bai-tap, commit fdf88bc (chạy lại sau khi sửa theo đánh giá)
+Build      : ĐẠT  (npx expo export --platform android, thoát 0; bundle Hermes 2,53 MB)
+Typecheck  : ĐẠT  (pnpm typecheck, thoát 0, 0 lỗi)
+Lint       : ĐẠT  (pnpm lint thoát 0: 0 lỗi, 0 cảnh báo; pnpm format:check thoát 0)
+Test       : ĐẠT  (pnpm test:coverage thoát 0: 26/26 bộ, 220/220 test; độ phủ 99,75% dòng, 95,8% nhánh, 100% hàm.
+             Jest in cảnh báo "worker process failed to exit gracefully", có từ trước các sửa đổi này)
+Bảo mật    : ĐẠT  (0 vấn đề do nhánh này. Không có gitleaks: quét mẫu khoá trên các file của diff, không thấy bí mật;
+             không có .env/*.pem/*.key bị theo dõi. pnpm audit --audit-level high thoát 0; còn 5 moderate
+             glob/minimatch qua jest, có từ trước)
+Sót debug  : ĐẠT  (0 chỗ; console.log ở scripts/exercise-data/build.ts:14 là thông báo có chủ đích của script)
+Diff       : 51 file, +99803/-5 so với main, trong phạm vi: có. Ngoài thư mục chính chỉ có .gitignore (*.tmp, theo
+             đánh giá), jest.config.js, package.json, pnpm-lock.yaml, tsconfig.json (đã có trong đề xuất/Lệch kế
+             hoạch). Không có file nhị phân
+KẾT LUẬN   : SẴN SÀNG
+Cần xử lý  : không có mục chặn. Còn mở: mục 16 Lệch kế hoạch (chủ dự án chốt nội dung dịch), 5 bài tự viết
+             trong curated.ts, 2 mục THẤP của đánh giá để sau
+```
+
+```
 BÁO CÁO KIỂM TRA: 2026-12-08 13:54, nhánh feat/du-lieu-bai-tap, commit 6503484
 Build      : ĐẠT  (npx expo export --platform android, thoát 0; bundle Hermes 2,53 MB, chưa màn hình nào import danh mục)
 Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
