@@ -52,6 +52,48 @@ Cần xử lý  : không có mục chặn. Ghi chú:
 
 ## Đánh giá
 
+ĐÁNH GIÁ: 2026-12-08, commit 7bfb095, người review: subagent danh-gia (Claude, chỉ đọc, phiên độc lập, đánh giá lại sau khi sửa)
+
+**Kết luận:** ĐẠT (0 NGHIÊM TRỌNG, 0 CAO, 0 TRUNG BÌNH; 5 THẤP mới)
+
+Phiên chính chạy lại trên 7bfb095: format, lint, typecheck đạt; test 220/220 (26 bộ), độ phủ 99,75% dòng, 95,8% nhánh.
+
+- **Xác minh lượt 4076f7b:** cả 4 mục TRUNG BÌNH và 4 mục THẤP ghi "rồi" đều sửa đúng, mỗi chỗ có test sẽ đỏ nếu sửa sai.
+- **Chỉ đạo NV11:** đã làm cả hai. Câu "ba thế đứng" đã đổi ở lo-01.json (3 bài), exercises.json và thuat-ngu.md. Ở translate.ts:57-61, thông báo khi `en` lệch nay in số bước `en` và có test riêng (translate.test.ts:61-68).
+- **Spec-Verify:** YC-01..10 đều có code và test. Các mục Lệch kế hoạch hợp lý và không vượt phạm vi. App chưa import danh mục; `index.ts` chỉ đọc JSON tĩnh; zod không vào bundle.
+- **Phạm vi người review đã đọc:** `src/lib/exercise-catalog/*`, `scripts/exercise-data/*.ts` cùng test, tài liệu thay đổi, `package.json`, `jest.config.js`, `.gitignore`. Dữ liệu lớn chỉ được kiểm bằng test và lấy mẫu.
+
+### Phát hiện mới
+
+```
+[THẤP] scripts/exercise-data/__tests__/asset-sync.test.ts:38-71: không phát hiện file sinh cũ khi đổi quy tắc
+  (classify/guidance/describe/recommend) hoặc recommendation viết tay; chỉ kiểm chiều lô → danh mục
+  Tình huống gây lỗi: sửa quy tắc mà quên `pnpm data:exercises`, hoặc xoá một bài khỏi lô → test vẫn xanh
+  Đề xuất: so recommendation của bài viết tay; thêm kiểm chiều ngược (mọi bài không viết tay phải có trong một lô);
+    phần quy tắc thì ghi chú giới hạn ở đầu test
+  Đã xử lý: chưa
+[THẤP] scripts/exercise-data/__tests__/translate.test.ts:155-162: bỏ xử lý ký tự thoát ở translate.ts:94 mà test vẫn xanh
+  Đề xuất: thêm ca khoá cấp 1 chứa \" và ca chuỗi chứa "{"/"}"
+  Đã xử lý: chưa
+[THẤP] scripts/exercise-data/generate.ts:26-29: bài nguồn có 0 bước (không viết tay) bị báo "chưa có bản dịch"
+  thay vì "cần viết bước trong curated.ts"
+  Tình huống gây lỗi: đổi commit ghim, nguồn mới có bài rỗng bước → thông báo dẫn người sửa đi dịch
+  Đề xuất: tách riêng các bài này trong missingTranslations, gợi ý curated.ts
+  Đã xử lý: chưa
+[THẤP] scripts/exercise-data/curated.ts:3: comment ghi "41 bài", CURATED có 45 mục
+  Đề xuất: ghi "45 mục: 41 bài của FitTrack + 4 bài chỉ có bước viết bổ sung"
+  Đã xử lý: chưa
+[THẤP] src/lib/exercise-catalog/__tests__/index.test.ts:50-52: kiểm "không gọi mạng" bằng regex trên mã nguồn
+  Đề xuất: theo hành vi: global.fetch = jest.fn(), nạp module, gọi hai API, kỳ vọng fetch không được gọi
+  Đã xử lý: chưa
+```
+
+Còn mở từ lượt trước: source.ts:106-107 (SHA tính trên chuỗi, fetch không có timeout); mục 16 Lệch kế hoạch và `Leverage_Deadlift` chờ chủ dự án chốt; tài liệu cập nhật ở `/hoan-tat`.
+
+**Điểm làm tốt:** mọi sửa đổi theo đánh giá đều có test sẽ đỏ khi sửa sai, và `nhiem-vu.md` mục 21 nói rõ chỗ test không bắt được. `generate.ts` kiểm hết rồi mới ghi, không nuốt lỗi. Ranh giới module sạch, bản dịch được khoá bằng cách so bản `en` với nguồn.
+
+---
+
 ĐÁNH GIÁ: 2026-12-08 14:08, commit 4076f7b, người review: subagent danh-gia (Claude, chỉ đọc, phiên độc lập)
 
 **Kết luận:** ĐẠT (0 NGHIÊM TRỌNG, 0 CAO; 4 TRUNG BÌNH, 7 THẤP)
