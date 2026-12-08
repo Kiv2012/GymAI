@@ -1,6 +1,6 @@
 # Đề xuất: Thư viện bài tập (Mốc 3)
 
-- **Trạng thái:** Đang làm
+- **Trạng thái:** Đã làm
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa. Có thêm một thư viện ngoài (`@shopify/flash-list`), là dấu hiệu của mức Lớn. Đề nghị giữ mức Vừa vì thư viện này nằm trong danh sách chính thức của Expo SDK 58, chỉ là JS (không thêm module native), và chỉ đụng một feature. Chủ dự án xác nhận ở Cổng 1.
