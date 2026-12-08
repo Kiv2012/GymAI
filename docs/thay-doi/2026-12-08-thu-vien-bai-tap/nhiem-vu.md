@@ -35,7 +35,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test src/features/exercises/logic`. Mong đợi: passed
   - Commit: `feat(thu-vien): chuẩn hoá chữ, tên hiển thị, bảng nhóm cơ con`
 
-- [ ] **3. Chỉ mục tìm kiếm và hàm lọc**
+- [x] **3. Chỉ mục tìm kiếm và hàm lọc**
   - File: `logic/search.ts`, `logic/filter.ts`, test tương ứng
   - Test (YC-12, YC-13, YC-17):
     - "nguc" chỉ còn bài nhóm Ngực, có "Barbell Bench Press";
