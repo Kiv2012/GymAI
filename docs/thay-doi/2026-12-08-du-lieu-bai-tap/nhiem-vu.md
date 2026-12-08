@@ -75,7 +75,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test recommend guidance`. Mong đợi: passed
   - Commit: `feat(du-lieu): gợi ý set/rep và mô tả bài tập`
 
-- [ ] **7. Lỗi thường gặp, an toàn, cách thở**
+- [x] **7. Lỗi thường gặp, an toàn, cách thở**
   - File: `scripts/exercise-data/guidance.ts`, `scripts/exercise-data/__tests__/guidance.test.ts`
   - Test (YC-05, YC-06): mỗi nhánh quy tắc (mobility, cardio, theo `force`, theo dụng cụ barbell/dumbbell/…) cho đúng câu `en` và `vi`; strength và mobility có `breathing`, cardio thì không
   - Kiểm tra: `pnpm test guidance`. Mong đợi: passed
@@ -200,3 +200,11 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 1. **Trước NV1, điều kiện bắt đầu:** PR #2 (Cổng chất lượng) đã squash-merge vào `main` (`c6e2eec`), chủ dự án đồng ý ngày 2026-12-08. Merge `main` vào nhánh này thì xung đột `docs/lo-trinh.md` (đã dự kiến): giữ dòng Cổng chất lượng của `main`, bỏ 3 dòng nợ đã trả, giữ dòng ảnh theo bản của Mốc 2.
 2. **NV1, chạy script:** Node 26 chạy được `.ts` import `.ts` và `zod`, nhưng in cảnh báo `MODULE_TYPELESS_PACKAGE_JSON`. Script `data:exercises` dùng `--disable-warning=MODULE_TYPELESS_PACKAGE_JSON` thay vì đặt `"type": "module"` (để không ảnh hưởng Metro/Jest). `zod` 4.6.7.
 3. **NV2, dụng cụ tách hai trường:** đề xuất ghi `equipment` là văn bản song ngữ. Thực tế bài viết tay ghi đè dụng cụ bằng chữ tự do ("Barbell, bench"), không lọc được. Schema tách thành `equipment` (mã chuẩn, 13 giá trị, để lọc) và `equipmentLabel` (song ngữ, tuỳ chọn, chỉ bài viết tay). Hiển thị lấy `equipmentLabel` nếu có, không thì lấy nhãn của mã, nên kết quả giống bản web. `recommendation.reps` cũng là văn bản song ngữ, vì có đơn vị ("45 s", "10 min").
+4. **NV4–7, công cụ đối chiếu làm sớm (NV10 kéo lên trước):** dựng ngay trong scratchpad, ngoài repo, gồm 3 bước:
+   - chạy nguyên đoạn code làm giàu của bundle (`const Sh={` … `let kr=null`) trong `vm` của Node, kèm hàm dịch `i()` và từ điển gộp (976 mục từ 10 module i18n);
+   - sinh `ref-en.json`/`ref-vi.json` cho 889 bài;
+   - so từng module ngay khi chuyển xong.
+
+   Kết quả: NV4 (phân loại, nhóm cơ), NV5 (nhóm cơ con), NV6 (mô tả en/vi, gợi ý), NV7 (lỗi thường gặp, an toàn, cách thở): 0 bài lệch / 876.
+5. **NV6, file mô tả:** mô tả sinh theo mẫu câu đặt ở `scripts/exercise-data/describe.ts` thay vì `guidance.ts` (kế hoạch), cho mỗi file một việc. Giữ nguyên chỗ bản web viết "A intermediate cardio exercise…" để khớp (chỉ ảnh hưởng bài cardio mức intermediate/advanced).
+6. **NV6, `reps` tiếng Việt:** bản web không đổi đơn vị của `defaultReps` ("45 s" ở cả hai ngôn ngữ). Ở đây `recommendation.reps.vi` đổi đơn vị như `text` và `rest` ("45 giây"). Đối chiếu so `reps.en`.
