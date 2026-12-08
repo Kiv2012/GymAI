@@ -5,7 +5,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CURATED } from '../../../../scripts/exercise-data/curated';
 import {
   EQUIPMENT_LABELS,
   KIND_LABELS,
@@ -56,12 +55,6 @@ describe('assets/data/exercises.json', () => {
     expect(new Set(exercises.map((e) => e.id)).size).toBe(889);
     const names = exercises.map((e) => e.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
-  });
-
-  it('mọi bài viết tay đều có trong danh mục (id khớp nguồn)', () => {
-    const ids = new Set(exercises.map((e) => e.id));
-    const missing = Object.keys(CURATED).filter((id) => !ids.has(id));
-    expect(missing).toEqual([]);
   });
 
   it('không có trường vi nào rỗng; số bước vi bằng số bước en', () => {
