@@ -1,4 +1,5 @@
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { StyleSheet, type Insets, type ViewStyle } from 'react-native';
 
 import {
   EMPTY_FILTERS,
@@ -216,5 +217,81 @@ describe('thư viện bài tập: bảng lọc dụng cụ và độ khó (YC-13
 
     expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Bộ lọc' })).toBeOnTheScreen();
+  });
+});
+
+describe('sửa theo review', () => {
+  it('mỗi dòng có ảnh nhỏ giữ chỗ, dụng cụ và độ khó (YC-11)', async () => {
+    await openLibrary();
+
+    const row = screen.getAllByRole('button', { name: /^3\/4 Sit-Up,/ })[0]!;
+    expect(row).toHaveAccessibleName('3/4 Sit-Up, Trọng lượng cơ thể · Người mới');
+    expect(
+      within(row).getByTestId('exercise-row-thumb', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+  });
+
+  it('hàng nhóm con chỉ tính bài thuộc loại đang chọn', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Giãn cơ'));
+    await fireEvent.press(chip('Ngực'));
+
+    expect(screen.queryByRole('button', { name: 'Ngực trên' })).toBeNull();
+
+    await fireEvent.press(chip('Sức mạnh'));
+
+    expect(chip('Ngực trên')).toBeOnTheScreen();
+  });
+
+  it('đổi loại bài làm nhóm con đang chọn không còn bài thì nhóm con về "Toàn bộ"', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Ngực'));
+    await fireEvent.press(chip('Ngực trên'));
+
+    await fireEvent.press(chip('Giãn cơ'));
+
+    expect(
+      screen.getByText(`${countFor({ kind: 'mobility', group: 'Chest' })} bài`),
+    ).toBeOnTheScreen();
+  });
+
+  it('"Xoá lọc" là nút hành động, không có trạng thái chọn', async () => {
+    await openLibrary();
+    await fireEvent.changeText(searchBox(), 'bench');
+
+    expect(chip('Xoá lọc').props.accessibilityState?.selected).toBeUndefined();
+  });
+
+  it('chip có vùng chạm tối thiểu 48dp (gồm hitSlop)', async () => {
+    await openLibrary();
+
+    const button = chip('Ngực');
+    const style = StyleSheet.flatten(button.props.style) as ViewStyle;
+    const slop = button.props.hitSlop as Insets;
+    expect(Number(style.minHeight) + (slop.top ?? 0) + (slop.bottom ?? 0)).toBeGreaterThanOrEqual(
+      48,
+    );
+  });
+
+  it('chạm vùng tối ngoài bảng lọc thì đóng mà không áp dụng', async () => {
+    await openLibrary();
+    await fireEvent.press(screen.getByRole('button', { name: /^Bộ lọc/ }));
+    await fireEvent.press(chip('Tạ đơn'));
+
+    await fireEvent.press(screen.getByTestId('filter-backdrop'));
+
+    expect(screen.queryByRole('button', { name: 'Áp dụng' })).toBeNull();
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+  });
+
+  it('bấm bài có id chứa ":" thì mở đúng trang chi tiết', async () => {
+    const router = await openLibrary();
+    await fireEvent.changeText(searchBox(), 'chay bo');
+
+    await fireEvent.press(screen.getByRole('button', { name: /^Chạy bộ,/ }));
+
+    expect(router.getPathname()).toBe('/exercise/cardio:run');
+    expect(await screen.findByRole('header', { name: 'Chạy bộ' })).toBeOnTheScreen();
   });
 });

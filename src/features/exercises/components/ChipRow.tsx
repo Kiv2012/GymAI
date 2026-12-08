@@ -5,33 +5,36 @@ import { spacing, useTheme } from '@/theme';
 
 export type ChipProps = {
   label: string;
-  selected: boolean;
+  /** Bỏ trống với chip hành động (ví dụ "Xoá lọc"): khi đó không báo trạng thái chọn. */
+  selected?: boolean;
   onPress: () => void;
 };
 
-/** Chip chọn: trạng thái chọn báo cho trình đọc màn hình và có viền, không chỉ đổi màu. */
+/** Chip chọn: trạng thái chọn báo cho trình đọc màn hình và có viền, không chỉ đổi màu.
+ * Vùng chạm 40 + hitSlop 4×2 = 48dp theo tiêu chuẩn Android. */
 export function Chip({ label, selected, onPress }: ChipProps) {
+  const active = selected === true;
   const { colors } = useTheme();
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      accessibilityState={selected === undefined ? undefined : { selected }}
       onPress={onPress}
-      hitSlop={{ top: 6, bottom: 6 }}
+      hitSlop={{ top: HIT_SLOP, bottom: HIT_SLOP }}
       style={({ pressed }) => [
         styles.chip,
         {
-          backgroundColor: selected ? colors.primary : colors.surface,
-          borderColor: selected ? colors.primary : colors.border,
+          backgroundColor: active ? colors.primary : colors.surface,
+          borderColor: active ? colors.primary : colors.border,
           opacity: pressed ? 0.8 : 1,
         },
       ]}
     >
       <ThemedText
         variant="caption"
-        style={[styles.label, { color: selected ? colors.onPrimary : colors.text }]}
+        style={[styles.label, { color: active ? colors.onPrimary : colors.text }]}
       >
         {label}
       </ThemedText>
@@ -75,13 +78,16 @@ export function ChipRow<K extends string>({
   );
 }
 
+const HIT_SLOP = 4;
+
 const styles = StyleSheet.create({
   row: {
     gap: spacing.sm,
-    paddingVertical: spacing.xs,
+    // Đủ chỗ cho hitSlop: trên Android vùng chạm ngoài view cha không nhận chạm.
+    paddingVertical: HIT_SLOP,
   },
   chip: {
-    minHeight: 32,
+    minHeight: 40,
     paddingHorizontal: spacing.md,
     borderRadius: 16,
     borderWidth: 1,

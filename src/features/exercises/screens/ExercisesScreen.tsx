@@ -44,6 +44,12 @@ const kindOptions: ChipOption<ExerciseKind | typeof ALL>[] = [
 ];
 const groupOptions = MUSCLE_GROUPS.map((g) => ({ key: g, label: MUSCLE_GROUP_LABELS[g].vi }));
 
+/** Nhóm con có bài, trong phạm vi loại bài đang chọn (tránh chip dẫn tới 0 bài). */
+function availableSubGroups(group: MuscleGroup | null, kind: ExerciseKind | null): SubGroup[] {
+  if (group === null) return [];
+  return subGroupsFor(group, kind === null ? exercises : exercises.filter((e) => e.kind === kind));
+}
+
 export function ExercisesScreen() {
   const router = useRouter();
   const [filters, setFilters] = useState<ExerciseFilters>(EMPTY_FILTERS);
@@ -51,7 +57,7 @@ export function ExercisesScreen() {
   const update = (patch: Partial<ExerciseFilters>) => setFilters((f) => ({ ...f, ...patch }));
 
   const results = filterExercises(exercises, searchIndex, filters);
-  const subGroups = filters.group ? subGroupsFor(filters.group, exercises) : [];
+  const subGroups = availableSubGroups(filters.group, filters.kind);
   const subGroupOptions: ChipOption<SubGroup | typeof ALL>[] = [
     { key: ALL, label: strings.allSubGroups },
     ...subGroups.map((s) => ({ key: s, label: SUB_GROUP_LABELS[s].vi })),
@@ -71,11 +77,7 @@ export function ExercisesScreen() {
             {strings.count(results.length)}
           </ThemedText>
           {hasActiveFilters(filters) && (
-            <Chip
-              label={strings.clearFilters}
-              selected={false}
-              onPress={() => setFilters(EMPTY_FILTERS)}
-            />
+            <Chip label={strings.clearFilters} onPress={() => setFilters(EMPTY_FILTERS)} />
           )}
         </View>
         <SearchBar
@@ -88,7 +90,14 @@ export function ExercisesScreen() {
           label={strings.kindRow}
           options={kindOptions}
           isSelected={(k) => (filters.kind ?? ALL) === k}
-          onSelect={(k) => update({ kind: k === ALL ? null : k })}
+          onSelect={(k) => {
+            const kind = k === ALL ? null : k;
+            // Nhóm con đang chọn không còn bài ở loại mới thì về "Toàn bộ".
+            const keep =
+              filters.subGroup !== null &&
+              availableSubGroups(filters.group, kind).includes(filters.subGroup);
+            update({ kind, subGroup: keep ? filters.subGroup : null });
+          }}
         />
         <ChipRow
           label={strings.groupRow}

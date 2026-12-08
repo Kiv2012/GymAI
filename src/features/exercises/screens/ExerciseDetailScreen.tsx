@@ -113,6 +113,7 @@ function ExerciseDetail({
         </Section>
       )}
       <Section title={strings.steps}>
+        {/* Key theo vị trí: danh sách tĩnh, không thêm, xoá hay đổi thứ tự (ngoại lệ có chủ đích của react-native.md §8). */}
         {e.steps.map((step, i) => (
           <View key={i} style={styles.step}>
             {step.title ? (

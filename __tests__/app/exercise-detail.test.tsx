@@ -43,6 +43,8 @@ describe('trang chi tiết bài tập (YC-14)', () => {
     expect(screen.queryByRole('header', { name: 'Cơ phụ' })).toBeNull();
     expect(screen.queryByText('Compound')).toBeNull();
     expect(screen.getByText('30 phút')).toBeOnTheScreen();
+    // Dữ liệu ghi rest là "—": không hiện "Nghỉ —".
+    expect(screen.queryByText(/^Nghỉ/)).toBeNull();
   });
 
   it('nút quay lại đưa về danh sách', async () => {

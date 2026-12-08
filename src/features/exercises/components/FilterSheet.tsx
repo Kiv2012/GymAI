@@ -47,6 +47,14 @@ function SheetContent({ initial, onApply, onClose }: Omit<FilterSheetProps, 'vis
 
   return (
     <View style={styles.backdrop}>
+      {/* Chạm vùng tối thì đóng như nút "Đóng". Ẩn với trình đọc màn hình: đã có nút "Đóng". */}
+      <Pressable
+        testID="filter-backdrop"
+        accessible={false}
+        importantForAccessibility="no"
+        onPress={onClose}
+        style={StyleSheet.absoluteFill}
+      />
       <View
         style={[
           styles.sheet,
