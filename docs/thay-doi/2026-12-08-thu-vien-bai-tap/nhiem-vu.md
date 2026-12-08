@@ -70,7 +70,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test __tests__/app`. Mong đợi: passed, kể cả `tabs.test.tsx`
   - Commit: `feat(thu-vien): danh sách bài tập`
 
-- [ ] **6. Ô tìm kiếm, chip loại, nhóm cơ, nhóm con, Compound, xoá lọc**
+- [x] **6. Ô tìm kiếm, chip loại, nhóm cơ, nhóm con, Compound, xoá lọc**
   - File: `screens/ExercisesScreen.tsx`, `components/ChipRow.tsx`, `components/SearchBar.tsx`, `__tests__/app/exercises.test.tsx`
   - Test (YC-12, YC-13):
     - gõ "nguc" thì số đếm giảm và còn bench press;
@@ -145,3 +145,7 @@ Bố cục file dự kiến:
    - `tabs.test.tsx` đổi tiêu đề mong đợi của tab Exercises thành "Bài tập" (cột `header` mới). Lý do: YC-11 Việt hoá tiêu đề màn hình, còn nhãn tab vẫn là "Exercises".
    - Trong dữ liệu thật, bench press không có `nameVi` và đứng giữa danh sách, nên FlashList ảo hoá không render nó trong Jest. Vì vậy test mở chi tiết dùng bài đầu tiên "3/4 Sit-Up". Kịch bản bench press được kiểm ở NV6 (sau khi tìm "nguc") và NV8.
    - `app/exercise/[id].tsx` có từ NV5, với màn tạm `ComingSoon`. `.expo/types/router.d.ts` (bị gitignore) phải sinh lại bằng `expo start` thì typecheck trên máy mới nhận route mới. CI không có file này nên không bị ảnh hưởng.
+5. **NV6:**
+   - Test giao diện kiểm số đếm của "nguc" so với hàm lọc. Riêng việc "còn bench press" thì dùng "nguc bench", vì bench press nằm ngoài vùng FlashList render trong Jest. Test logic `search.test.ts` đã kiểm trên toàn bộ kết quả.
+   - Lỗi phát hiện trong lúc làm: màn hình import giá trị `KINDS`/`MUSCLE_GROUPS` từ `schema.ts`, nên zod bị kéo vào bundle app. Đã thêm test hồi quy `bundle.test.ts` (đỏ trước khi sửa), rồi sửa bằng cách lấy khoá từ bảng nhãn trong `labels.ts`. Test cũ chỉ canh module `exercise-catalog`.
+   - Chip "Xoá lọc" đặt cạnh dòng đếm.

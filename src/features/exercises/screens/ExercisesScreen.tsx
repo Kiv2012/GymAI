@@ -1,18 +1,60 @@
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen, ThemedText } from '@/components/ui';
-import { getExercises, type Exercise } from '@/lib/exercise-catalog';
+import {
+  getExercises,
+  KIND_LABELS,
+  MUSCLE_GROUP_LABELS,
+  SUB_GROUP_LABELS,
+  type Exercise,
+} from '@/lib/exercise-catalog';
+import type { ExerciseKind, MuscleGroup, SubGroup } from '@/lib/exercise-catalog/schema';
 import { spacing } from '@/theme';
 
+import { Chip, ChipRow, type ChipOption } from '../components/ChipRow';
 import { ExerciseRow } from '../components/ExerciseRow';
+import { SearchBar } from '../components/SearchBar';
+import {
+  EMPTY_FILTERS,
+  filterExercises,
+  hasActiveFilters,
+  type ExerciseFilters,
+} from '../logic/filter';
+import { buildSearchIndex } from '../logic/search';
+import { subGroupsFor } from '../logic/subGroups';
 import { strings } from '../strings';
 
+// Dữ liệu tĩnh: chỉ mục tìm kiếm tính một lần khi nạp màn hình (YC-17).
 const exercises = getExercises();
+const searchIndex = buildSearchIndex(exercises);
+
+// Lấy khoá từ bảng nhãn (cùng thứ tự với schema), không import giá trị từ schema.ts để zod
+// không lọt vào bundle app.
+const KINDS = Object.keys(KIND_LABELS) as ExerciseKind[];
+const MUSCLE_GROUPS = Object.keys(MUSCLE_GROUP_LABELS) as MuscleGroup[];
+
+const ALL = 'all' as const;
+const kindOptions: ChipOption<ExerciseKind | typeof ALL>[] = [
+  { key: ALL, label: strings.allKinds },
+  ...KINDS.map((k) => ({ key: k, label: KIND_LABELS[k].vi })),
+];
+const groupOptions = MUSCLE_GROUPS.map((g) => ({ key: g, label: MUSCLE_GROUP_LABELS[g].vi }));
 
 export function ExercisesScreen() {
   const router = useRouter();
+  const [filters, setFilters] = useState<ExerciseFilters>(EMPTY_FILTERS);
+  const update = (patch: Partial<ExerciseFilters>) => setFilters((f) => ({ ...f, ...patch }));
+
+  const results = filterExercises(exercises, searchIndex, filters);
+  const subGroups = filters.group ? subGroupsFor(filters.group, exercises) : [];
+  const subGroupOptions: ChipOption<SubGroup | typeof ALL>[] = [
+    { key: ALL, label: strings.allSubGroups },
+    ...subGroups.map((s) => ({ key: s, label: SUB_GROUP_LABELS[s].vi })),
+  ];
+
   const openExercise = (exercise: Exercise) =>
     router.push({ pathname: '/exercise/[id]', params: { id: exercise.id } });
 
@@ -22,12 +64,63 @@ export function ExercisesScreen() {
         <ThemedText variant="title" accessibilityRole="header">
           {strings.title}
         </ThemedText>
-        <ThemedText muted>{strings.count(exercises.length)}</ThemedText>
+        <View style={styles.countRow}>
+          <ThemedText muted accessibilityLiveRegion="polite">
+            {strings.count(results.length)}
+          </ThemedText>
+          {hasActiveFilters(filters) && (
+            <Chip
+              label={strings.clearFilters}
+              selected={false}
+              onPress={() => setFilters(EMPTY_FILTERS)}
+            />
+          )}
+        </View>
+        <SearchBar
+          label={strings.searchLabel}
+          placeholder={strings.searchPlaceholder}
+          value={filters.query}
+          onChangeText={(query) => update({ query })}
+        />
+        <ChipRow
+          label={strings.kindRow}
+          options={kindOptions}
+          isSelected={(k) => (filters.kind ?? ALL) === k}
+          onSelect={(k) => update({ kind: k === ALL ? null : k })}
+        />
+        <ChipRow
+          label={strings.groupRow}
+          options={groupOptions}
+          isSelected={(g) => filters.group === g}
+          // Đổi nhóm (hay bỏ chọn) thì nhóm con về "Toàn bộ".
+          onSelect={(g) => update({ group: filters.group === g ? null : g, subGroup: null })}
+        />
+        {subGroups.length > 0 && (
+          <ChipRow
+            label={strings.subGroupRow}
+            options={subGroupOptions}
+            isSelected={(s) => (filters.subGroup ?? ALL) === s}
+            onSelect={(s) => update({ subGroup: s === ALL ? null : s })}
+          />
+        )}
+        <View style={styles.toggles}>
+          <Chip
+            label={strings.compound}
+            selected={filters.compoundOnly}
+            onPress={() => update({ compoundOnly: !filters.compoundOnly })}
+          />
+        </View>
       </View>
       <FlashList
-        data={exercises}
+        data={results}
         keyExtractor={(e) => e.id}
+        keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => <ExerciseRow exercise={item} onPress={openExercise} />}
+        ListEmptyComponent={
+          <ThemedText muted style={styles.empty}>
+            {strings.empty}
+          </ThemedText>
+        }
       />
     </Screen>
   );
@@ -37,6 +130,20 @@ const styles = StyleSheet.create({
   header: {
     paddingTop: spacing.lg,
     paddingBottom: spacing.sm,
-    gap: spacing.xs,
+    gap: spacing.sm,
+  },
+  countRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 32,
+  },
+  toggles: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  empty: {
+    paddingVertical: spacing.lg,
+    textAlign: 'center',
   },
 });

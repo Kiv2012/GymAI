@@ -1,8 +1,21 @@
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
+import {
+  EMPTY_FILTERS,
+  filterExercises,
+  type ExerciseFilters,
+} from '@/features/exercises/logic/filter';
+import { buildSearchIndex } from '@/features/exercises/logic/search';
 import { getExercises } from '@/lib/exercise-catalog';
 
-const TOTAL = getExercises().length;
+const ALL = getExercises();
+const TOTAL = ALL.length;
+const INDEX = buildSearchIndex(ALL);
+const countFor = (filters: Partial<ExerciseFilters>) =>
+  filterExercises(ALL, INDEX, { ...EMPTY_FILTERS, ...filters }).length;
+
+const chip = (name: string) => screen.getByRole('button', { name });
+const searchBox = () => screen.getByLabelText('Tìm bài tập');
 
 async function openLibrary() {
   return renderRouter('./app', { initialUrl: '/exercises' });
@@ -29,5 +42,106 @@ describe('thư viện bài tập: danh sách (YC-11)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^3\/4 Sit-Up/ }));
 
     expect(router.getPathname()).toBe('/exercise/3_4_Sit-Up');
+  });
+});
+
+describe('thư viện bài tập: tìm kiếm và chip lọc (YC-12, YC-13)', () => {
+  it('mặc định chip "Tất cả" được chọn và không có nút "Xoá lọc"', async () => {
+    await openLibrary();
+
+    expect(chip('Tất cả')).toBeSelected();
+    expect(screen.queryByRole('button', { name: 'Xoá lọc' })).toBeNull();
+  });
+
+  it('gõ "nguc" thì số đếm giảm theo kết quả tìm và còn bài bench press', async () => {
+    await openLibrary();
+
+    await fireEvent.changeText(searchBox(), 'nguc');
+
+    const expected = countFor({ query: 'nguc' });
+    expect(expected).toBeLessThan(TOTAL);
+    expect(screen.getByText(`${expected} bài`)).toBeOnTheScreen();
+    await fireEvent.changeText(searchBox(), 'nguc bench');
+    expect(screen.getByRole('button', { name: /^Barbell Bench Press,/ })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Xoá lọc' })).toBeOnTheScreen();
+  });
+
+  it('chọn loại bài thì chỉ chip đó được chọn và số đếm theo loại', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Giãn cơ'));
+
+    expect(chip('Giãn cơ')).toBeSelected();
+    expect(chip('Tất cả')).not.toBeSelected();
+    expect(screen.getByText(`${countFor({ kind: 'mobility' })} bài`)).toBeOnTheScreen();
+  });
+
+  it('chọn nhóm Ngực thì hiện "Toàn bộ" và "Ngực trên"; đổi sang Tay trước thì hàng nhóm con ẩn', async () => {
+    await openLibrary();
+    expect(screen.queryByRole('button', { name: 'Toàn bộ' })).toBeNull();
+
+    await fireEvent.press(chip('Ngực'));
+
+    expect(chip('Ngực')).toBeSelected();
+    expect(chip('Toàn bộ')).toBeSelected();
+    expect(chip('Ngực trên')).toBeOnTheScreen();
+    expect(screen.getByText(`${countFor({ group: 'Chest' })} bài`)).toBeOnTheScreen();
+
+    await fireEvent.press(chip('Tay trước'));
+
+    expect(chip('Ngực')).not.toBeSelected();
+    expect(screen.queryByRole('button', { name: 'Toàn bộ' })).toBeNull();
+  });
+
+  it('chạm lại nhóm đang chọn thì bỏ chọn', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Ngực'));
+    await fireEvent.press(chip('Ngực'));
+
+    expect(chip('Ngực')).not.toBeSelected();
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+  });
+
+  it('chọn nhóm con rồi đổi nhóm thì nhóm con về "Toàn bộ"', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Vai'));
+    await fireEvent.press(chip('Vai sau'));
+    expect(chip('Vai sau')).toBeSelected();
+    expect(
+      screen.getByText(`${countFor({ group: 'Shoulders', subGroup: 'Rear delts' })} bài`),
+    ).toBeOnTheScreen();
+
+    await fireEvent.press(chip('Lưng'));
+
+    expect(chip('Toàn bộ')).toBeSelected();
+    expect(screen.getByText(`${countFor({ group: 'Back' })} bài`)).toBeOnTheScreen();
+  });
+
+  it('bật Compound thì chip được chọn và số đếm chỉ tính bài Compound', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Compound'));
+
+    expect(chip('Compound')).toBeSelected();
+    expect(screen.getByText(`${countFor({ compoundOnly: true })} bài`)).toBeOnTheScreen();
+  });
+
+  it('không khớp bài nào thì báo "Không có bài phù hợp"; "Xoá lọc" trả về đủ danh sách', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Ngực'));
+    await fireEvent.changeText(searchBox(), 'zzzz khong co');
+
+    expect(screen.getByText('Không có bài phù hợp')).toBeOnTheScreen();
+    expect(screen.getByText('0 bài')).toBeOnTheScreen();
+
+    await fireEvent.press(chip('Xoá lọc'));
+
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+    expect(searchBox()).toHaveDisplayValue('');
+    expect(chip('Ngực')).not.toBeSelected();
+    expect(screen.queryByRole('button', { name: 'Xoá lọc' })).toBeNull();
   });
 });
