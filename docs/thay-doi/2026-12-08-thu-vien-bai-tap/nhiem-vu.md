@@ -16,7 +16,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 1: Chuẩn bị
 
-- [ ] **1. Cài FlashList và dựng thử trong Jest**
+- [x] **1. Cài FlashList và dựng thử trong Jest**
   - File: `package.json`, `pnpm-lock.yaml` (`npx expo install @shopify/flash-list`), một test nháp
   - Test: render `FlashList` 889 dòng trong Jest thì thấy được ít nhất dòng đầu. Nếu không thấy, tìm cách chính thức của thư viện (mock hoặc kích thước giả) và ghi vào Lệch kế hoạch. Xoá test nháp sau khi chốt cách làm
   - Kiểm tra: `pnpm typecheck && pnpm lint && pnpm test`. Mong đợi: đều đạt, `pnpm dlx expo-doctor` không báo lệch phiên bản
@@ -133,3 +133,10 @@ Bố cục file dự kiến:
 ## Lệch kế hoạch
 
 <!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
+
+1. **NV1, FlashList trong Jest:** `npx expo install` cài `@shopify/flash-list` ~2.3.3. Thư viện phát hành dạng ESM, và Jest báo "Must use import to load ES Module". Nguyên nhân: đường dẫn thật có hai đoạn `/node_modules/` (`.pnpm/...` rồi `@shopify/flash-list`), mà mẫu `transformIgnorePatterns` của jest-expo không cho phép đoạn sau. Đã xử lý trong `jest.config.js`:
+   - chép mẫu của jest-expo và thêm `@shopify/flash-list`;
+   - nạp `@shopify/flash-list/jestSetup` (file chính thức, giả kích thước layout) qua `setupFiles`. Jest gộp danh sách này với `setupFiles` của preset.
+
+   Test nháp: render 889 bài thì thấy dòng đầu, không thấy dòng cuối (đúng hành vi ảo hoá). Đã xoá test nháp. Toàn bộ 228 test cũ vẫn xanh; `expo-doctor` qua 20/20.
+2. **Phát hiện ngoài phạm vi (ghi lại, không sửa):** `.npmrc` có `node-linker=hoisted`, nhưng `node_modules` thực tế là kiểu isolated: các dependency trực tiếp là symlink vào `.pnpm`, kể cả `zod` từ Mốc 2. pnpm 12 có vẻ không còn đọc cài đặt này từ `.npmrc`. Cần kiểm và chuyển sang `pnpm-workspace.yaml`, hoặc bỏ dòng này, trong một thay đổi riêng. Hiện app, test và build đều chạy bình thường.
