@@ -92,7 +92,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 4: Màn chi tiết
 
-- [ ] **8. Route chi tiết và nội dung**
+- [x] **8. Route chi tiết và nội dung**
   - File: `app/exercise/[id].tsx`, `screens/ExerciseDetailScreen.tsx`, `components/detail/*`, `__tests__/app/exercise-detail.test.tsx`
   - Test (YC-14):
     - bench press: tên, chip "Thanh đòn, ghế", "Compound", gợi ý và nghỉ, bước 1 tiêu đề "Chuẩn bị", cơ chính và cơ phụ tiếng Việt, mục An toàn, khung ảnh có nhãn "Chưa có ảnh minh hoạ";
@@ -154,3 +154,7 @@ Bố cục file dự kiến:
    - Nút mở bảng là chip "Bộ lọc", có thêm "(n)" khi đang chọn n giá trị dụng cụ hoặc độ khó.
    - Bảng có thêm nút "Đóng" (và nút Back của Android) để đóng mà không áp dụng.
    - Nội dung bảng chỉ dựng khi mở, nên bản nháp luôn bắt đầu từ bộ lọc đang áp dụng.
+7. **NV8:**
+   - Dữ liệu cardio có `recommendation.rest.vi` là "—", nên dòng "Nghỉ" bị ẩn khi giá trị là "—" để không hiện "Nghỉ —". Đây là chi tiết hiển thị, không đổi yêu cầu. Chủ dự án xem lại ở review.
+   - Mục "Cơ chính" và "Cơ phụ" ẩn khi danh sách rỗng (cardio:run không có cơ phụ).
+   - Mở thẳng bằng đường dẫn thì không có lịch sử, nên "Quay lại" dùng `router.replace('/exercises')`. Có test riêng cho trường hợp này.
