@@ -141,7 +141,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 
 ## Giai đoạn 5: Sinh dữ liệu và API đọc
 
-- [ ] **13. Điểm vào script và sinh file dữ liệu**
+- [x] **13. Điểm vào script và sinh file dữ liệu**
   - File: `scripts/exercise-data/build.ts`, `assets/data/exercises.json`
   - Test (YC-01, YC-10):
     - `pnpm data:exercises` chạy thật;
@@ -237,3 +237,4 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
       - "36 inch" (khoảng 90 cm) giữa hai tay ở `Push-Ups_With_Feet_Elevated` và `Push-Ups_With_Feet_On_An_Exercise_Ball`;
       - bước "đổi tay lần nữa" có vẻ thừa ở `One_Arm_Supinated_Dumbbell_Triceps_Extension` b7.
     - `Leverage_Deadlift`: nguồn thiếu bước kéo tạ lên. Có thể viết bổ sung trong `curated.ts` như 5 bài ở mục 12.
+17. **NV13, tách `generate.ts`:** logic sinh file nằm ở `scripts/exercise-data/generate.ts` (`generateCatalogFile`, có test ở `__tests__/generate.test.ts`); `build.ts` chỉ gọi hàm này và đặt mã thoát, vẫn nằm ngoài độ phủ như cấu hình Jest. Mọi bước kiểm chạy trước khi ghi; file ghi ra `.tmp` rồi đổi tên. Kiểm thật ngày 2026-12-08: `pnpm data:exercises` ghi 889 bài, thoát 0; gọi `generateCatalogFile` với hash sai trên nguồn thật thì báo "SHA-256 không khớp", thoát 1, file cũ giữ nguyên (so `sha256sum`), không để lại file `.tmp`. Thay cho bước "sửa tay hash ghim rồi trả lại" của kế hoạch, để không phải động vào `source.ts`. File `assets/data/exercises.json` nặng 3,28 MB (chưa nén); đo bundle ở NV16.
