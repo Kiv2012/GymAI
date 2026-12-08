@@ -15,7 +15,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 1: Chuẩn bị
 
-- [ ] **1. Nhánh, thư viện và cấu hình chạy script**
+- [x] **1. Nhánh, thư viện và cấu hình chạy script**
   - File: `package.json` (thêm `zod`, script `data:exercises`), `tsconfig.json` (`allowImportingTsExtensions`), `jest.config.js` (`collectCoverageFrom` thêm `scripts/**/*.ts`, loại trừ `scripts/**/build.ts`), `pnpm-lock.yaml`
   - Test: một file `.ts` nháp trong `scripts/exercise-data/` import `zod` bằng đường dẫn tương đối có đuôi `.ts`, chạy được bằng `node`; xoá file nháp sau khi thử
   - Kiểm tra: `pnpm typecheck && pnpm lint && pnpm test`. Mong đợi: đều đạt, không có test nào bị ảnh hưởng
