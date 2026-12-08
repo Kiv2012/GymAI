@@ -162,7 +162,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test asset`. Mong đợi: passed
   - Commit: `test(du-lieu): kiểm file danh mục đã commit`
 
-- [ ] **15. API `getExercises`, `getExerciseById`**
+- [x] **15. API `getExercises`, `getExerciseById`**
   - File: `src/lib/exercise-catalog/index.ts`, `src/lib/exercise-catalog/__tests__/index.test.ts`
   - Test (YC-09):
     - danh sách có 889 bài;
