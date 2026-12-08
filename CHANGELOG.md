@@ -16,3 +16,5 @@ Theo [Keep a Changelog](https://keepachangelog.com) và [SemVer](https://semver.
 - Lint có kiểm kiểu cho `.ts`/`.tsx`: chặn `any`, promise bị bỏ quên (kể cả test quên `await`), hàm async truyền vào chỗ chờ hàm thường, và `await` giá trị không phải promise.
 - Lint chặn code sản phẩm import `src/test-utils`.
 - Test hồi quy cho cấu hình lint (ranh giới import, luật kiểm kiểu) và ngưỡng độ phủ 80%.
+- Danh mục 889 bài tập song ngữ Anh–Việt (`assets/data/exercises.json`), đọc offline qua `getExercises()` và `getExerciseById()`. Mỗi bài có phân loại, nhóm cơ, gợi ý set/rep/nghỉ, các bước, lỗi thường gặp, an toàn, cách thở; không kèm ảnh bên thứ ba.
+- Script `pnpm data:exercises` sinh danh mục từ free-exercise-db (ghim commit, kiểm SHA-256), quy tắc và bài viết tay của FitTrack, và bản dịch đã duyệt.
