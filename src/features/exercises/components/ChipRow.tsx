@@ -11,7 +11,8 @@ export type ChipProps = {
 };
 
 /** Chip chọn: trạng thái chọn báo cho trình đọc màn hình và có viền, không chỉ đổi màu.
- * Vùng chạm 40 + hitSlop 4×2 = 48dp theo tiêu chuẩn Android. */
+ * Tự cao 48dp (tiêu chuẩn Android), không dùng hitSlop: trên Android vùng chạm ngoài view cha
+ * không nhận chạm, nên hitSlop phụ thuộc vào nơi đặt chip. */
 export function Chip({ label, selected, onPress }: ChipProps) {
   const active = selected === true;
   const { colors } = useTheme();
@@ -22,7 +23,6 @@ export function Chip({ label, selected, onPress }: ChipProps) {
       accessibilityLabel={label}
       accessibilityState={selected === undefined ? undefined : { selected }}
       onPress={onPress}
-      hitSlop={{ top: HIT_SLOP, bottom: HIT_SLOP }}
       style={({ pressed }) => [
         styles.chip,
         {
@@ -78,18 +78,14 @@ export function ChipRow<K extends string>({
   );
 }
 
-const HIT_SLOP = 4;
-
 const styles = StyleSheet.create({
   row: {
     gap: spacing.sm,
-    // Đủ chỗ cho hitSlop: trên Android vùng chạm ngoài view cha không nhận chạm.
-    paddingVertical: HIT_SLOP,
   },
   chip: {
-    minHeight: 40,
+    minHeight: 48,
     paddingHorizontal: spacing.md,
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 1,
     justifyContent: 'center',
   },

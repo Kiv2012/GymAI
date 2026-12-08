@@ -1,5 +1,5 @@
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
-import { StyleSheet, type Insets, type ViewStyle } from 'react-native';
+import { StyleSheet, type ViewStyle } from 'react-native';
 
 import {
   EMPTY_FILTERS,
@@ -229,6 +229,8 @@ describe('sửa theo review', () => {
     expect(
       within(row).getByTestId('exercise-row-thumb', { includeHiddenElements: true }),
     ).toBeOnTheScreen();
+    // Ô ảnh ẩn với trình đọc màn hình: nhãn đã nằm trên cả dòng.
+    expect(within(row).queryByTestId('exercise-row-thumb')).toBeNull();
   });
 
   it('hàng nhóm con chỉ tính bài thuộc loại đang chọn', async () => {
@@ -248,6 +250,8 @@ describe('sửa theo review', () => {
     await openLibrary();
     await fireEvent.press(chip('Ngực'));
     await fireEvent.press(chip('Ngực trên'));
+    // Điều kiện để test có nghĩa: nếu không reset nhóm con thì sẽ ra 0 bài, khác số mong đợi.
+    expect(countFor({ kind: 'mobility', group: 'Chest' })).toBeGreaterThan(0);
 
     await fireEvent.press(chip('Giãn cơ'));
 
@@ -263,15 +267,17 @@ describe('sửa theo review', () => {
     expect(chip('Xoá lọc').props.accessibilityState?.selected).toBeUndefined();
   });
 
-  it('chip có vùng chạm tối thiểu 48dp (gồm hitSlop)', async () => {
+  it('mọi chip (cả ngoài hàng chip và trong bảng lọc) tự cao tối thiểu 48dp, không dựa vào hitSlop', async () => {
     await openLibrary();
+    await fireEvent.changeText(searchBox(), 'bench');
+    const names = ['Ngực', 'Compound', 'Bộ lọc', 'Xoá lọc'];
+    await fireEvent.press(screen.getByRole('button', { name: /^Bộ lọc/ }));
+    names.push('Tạ đơn', 'Người mới');
 
-    const button = chip('Ngực');
-    const style = StyleSheet.flatten(button.props.style) as ViewStyle;
-    const slop = button.props.hitSlop as Insets;
-    expect(Number(style.minHeight) + (slop.top ?? 0) + (slop.bottom ?? 0)).toBeGreaterThanOrEqual(
-      48,
-    );
+    for (const name of names) {
+      const style = StyleSheet.flatten(chip(name).props.style) as ViewStyle;
+      expect({ name, minHeight: Number(style.minHeight) >= 48 }).toEqual({ name, minHeight: true });
+    }
   });
 
   it('chạm vùng tối ngoài bảng lọc thì đóng mà không áp dụng', async () => {

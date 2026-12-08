@@ -161,7 +161,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 32,
+    // Bằng chiều cao chip "Xoá lọc", để header không giật khi chip hiện hay ẩn.
+    minHeight: 48,
   },
   toggles: {
     flexDirection: 'row',
