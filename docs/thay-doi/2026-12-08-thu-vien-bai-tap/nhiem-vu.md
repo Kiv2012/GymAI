@@ -24,7 +24,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 2: Logic thuần (TDD)
 
-- [ ] **2. Chuẩn hoá chữ, tên hiển thị và bảng nhóm cơ con**
+- [x] **2. Chuẩn hoá chữ, tên hiển thị và bảng nhóm cơ con**
   - File: `logic/normalize.ts`, `logic/display.ts`, `logic/subGroups.ts`, `strings.ts`, test tương ứng
   - Test (YC-11, YC-12, YC-13):
     - "Ngực" → "nguc", "Đạp xe" → "dap xe", khoảng trắng thừa bị gộp;
@@ -140,3 +140,4 @@ Bố cục file dự kiến:
 
    Test nháp: render 889 bài thì thấy dòng đầu, không thấy dòng cuối (đúng hành vi ảo hoá). Đã xoá test nháp. Toàn bộ 228 test cũ vẫn xanh; `expo-doctor` qua 20/20.
 2. **Phát hiện ngoài phạm vi (ghi lại, không sửa):** `.npmrc` có `node-linker=hoisted`, nhưng `node_modules` thực tế là kiểu isolated: các dependency trực tiếp là symlink vào `.pnpm`, kể cả `zod` từ Mốc 2. pnpm 12 có vẻ không còn đọc cài đặt này từ `.npmrc`. Cần kiểm và chuyển sang `pnpm-workspace.yaml`, hoặc bỏ dòng này, trong một thay đổi riêng. Hiện app, test và build đều chạy bình thường.
+3. **NV2:** `strings.ts` chưa tạo, vì logic thuần không có chuỗi giao diện nào. Tạo ở NV5, cùng màn hình đầu tiên. Trên dữ liệu thật, mọi nhóm con trong bảng cố định đều có ít nhất một bài (test `subGroups.test.ts`), nên kịch bản "Ngực → Ngực trên" của YC-13 giữ nguyên.
