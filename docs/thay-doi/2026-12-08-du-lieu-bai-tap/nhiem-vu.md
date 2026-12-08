@@ -174,7 +174,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 
 ## Giai đoạn cuối: Hoàn thiện
 
-- [ ] **16. Chạy kiểm tra toàn bộ và đo bundle**
+- [x] **16. Chạy kiểm tra toàn bộ và đo bundle**
   - Kiểm tra: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo export --platform android`. Mong đợi: tất cả ĐẠT, độ phủ ≥ 80%. Ghi kích thước bundle Android trước và sau vào "Lệch kế hoạch"
   - Tài liệu (đặc tả mới `thu-vien-bai-tap`, kiến trúc, `san-pham.md` 739 → 889, CHANGELOG) không cập nhật ở đây mà ở `/hoan-tat`, sau Cổng 2.
 
@@ -239,3 +239,5 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
     - `Leverage_Deadlift`: nguồn thiếu bước kéo tạ lên. Có thể viết bổ sung trong `curated.ts` như 5 bài ở mục 12.
 17. **NV13, tách `generate.ts`:** logic sinh file nằm ở `scripts/exercise-data/generate.ts` (`generateCatalogFile`, có test ở `__tests__/generate.test.ts`); `build.ts` chỉ gọi hàm này và đặt mã thoát, vẫn nằm ngoài độ phủ như cấu hình Jest. Mọi bước kiểm chạy trước khi ghi; file ghi ra `.tmp` rồi đổi tên. Kiểm thật ngày 2026-12-08: `pnpm data:exercises` ghi 889 bài, thoát 0; gọi `generateCatalogFile` với hash sai trên nguồn thật thì báo "SHA-256 không khớp", thoát 1, file cũ giữ nguyên (so `sha256sum`), không để lại file `.tmp`. Thay cho bước "sửa tay hash ghim rồi trả lại" của kế hoạch, để không phải động vào `source.ts`. File `assets/data/exercises.json` nặng 3,28 MB (chưa nén); đo bundle ở NV16.
 18. **NV14:** thêm kiểm "mọi id trong `CURATED` có trong danh mục" (mục 10). Test đọc file đã commit nên xanh ngay; đã kiểm chứng test bắt lỗi bằng cách làm hỏng file tạm thời rồi trả lại: chuỗi `vi` rỗng làm schema báo lỗi khi parse; bỏ bài `Plank` và chèn `images/x.jpg` thì 3 test đỏ (số bài, bài viết tay, URL ảnh).
+19. **NV16, kiểm tra toàn bộ (2026-12-08):** `pnpm format:check`, `pnpm lint`, `pnpm typecheck` đạt; `pnpm test:coverage`: 25 bộ, 213 test đạt, độ phủ toàn repo 99,72% dòng, 95,7% nhánh, 100% hàm (`scripts/exercise-data` 99,59% dòng, `src/lib/exercise-catalog` 100%).
+20. **NV16, kích thước bundle Android** (`npx expo export --platform android`, file Hermes `.hbc`): chưa màn hình nào import `src/lib/exercise-catalog` nên bundle hiện tại chưa chứa dữ liệu: **2,53 MB**. Đo thêm bằng cách tạm thêm import `getExercises` vào `app/_layout.tsx` (đã trả lại, `git diff` trống): **4,21 MB, tăng 1,68 MB**; nén gzip 1,10 → 1,45 MB (tăng 0,35 MB). Dưới ngưỡng 5 MB của đề xuất, không ghi nợ kỹ thuật. Dữ liệu sẽ vào bundle khi Mốc 3 dùng API.
