@@ -136,7 +136,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
     - [ ] lô 07
     - [ ] lô 08
     - [ ] lô 09
-    - [ ] lô 10 và 12 bài viết tay
+    - [x] lô 10 (12 bài viết tay không cần dịch, xem mục 9)
   - Nếu một lô làm quá 60 phút thì chia nhỏ lô; `/ban-giao` giữa các phiên
 
 ## Giai đoạn 5: Sinh dữ liệu và API đọc

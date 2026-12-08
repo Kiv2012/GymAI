@@ -142,3 +142,9 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 05 | Incline_Push-Up | 2 | "edge of box or platform": bước 1 dùng ghế, không phải hộp | "mép ghế hoặc bục" |
 | 05 | Internal_Rotation_with_Band | 2 | "We recommend" (người viết nói về mình) | "Nên" |
 | 05 | Incline_Push-Up_Depth_Jump, Internal_Rotation_with_Band, Hurdle_Hops, JM_Press, Jogging_Treadmill, Keg_Load | — | Đơn vị Anh | Đổi sang hệ mét |
+| 10 | Standing_Palm-In_One-Arm_Dumbbell_Press, Standing_Palms-In_Dumbbell_Press | 3, 1 | "This the starting position." (thiếu "is") | "Đây là tư thế bắt đầu." |
+| 10 | Straight-Arm_Dumbbell_Pullover | 3 | Ký tự xuống dòng giữa câu | Gộp một dòng |
+| 10 | Wind_Sprints | 2 | Thừa số "3" ở cuối câu | Bỏ |
+| 10 | Wrist_Circles, Wide_Stance_Stiff_Legs, Weighted_Pull_Ups | — | Lỗi gõ, dấu ngoặc lỗi | Dịch theo ý đúng |
+| 10 | Zercher_Squats | 3 | "any of the three stances discussed in the foot stances section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
+| 10 | Step_Mill, Trail_Running_Walking, Walking_Treadmill, Straight-Arm_Pulldown, Suspended_Reverse_Crunch, Suspended_Split_Squat, Two-Arm_Kettlebell_Jerk, Weighted_Crunches, Wide-Grip_Barbell_Bench_Press, Wide-Grip_Decline_Barbell_Bench_Press, Yoke_Walk | — | Đơn vị Anh | Đổi sang hệ mét |
