@@ -35,7 +35,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 2: Nguồn dữ liệu
 
-- [ ] **3. Tải nguồn và kiểm SHA-256**
+- [x] **3. Tải nguồn và kiểm SHA-256**
   - File: `scripts/exercise-data/source.ts`, `scripts/exercise-data/__tests__/source.test.ts`
   - Test (YC-01): hàm nhận `fetch` qua tham số;
     - khi hash khớp thì trả về dữ liệu thô đã qua schema thô;
