@@ -1,0 +1,135 @@
+# Bảng thuật ngữ dịch bước thực hiện (en → vi)
+
+Dùng cho mọi lô trong `ban-dich/vi/`. Nhãn của mã (nhóm cơ, dụng cụ, độ khó) lấy từ `src/lib/exercise-catalog/labels.ts`. Cách viết theo nội dung viết tay của FitTrack trong `curated.ts`. Thêm thuật ngữ mới vào bảng này trước, rồi mới dùng trong lô.
+
+## Quy tắc chung
+
+1. **Dịch ý, giữ đủ nội dung.** Không thêm hay bớt hướng dẫn. Mỗi bước tiếng Anh ứng với đúng một bước tiếng Việt, cùng thứ tự.
+2. **Giọng văn:** câu mệnh lệnh ngắn, gọi người tập là "bạn" khi cần. Không dùng "anh/chị". Bỏ các chỗ người viết nói về mình ("my preference"): ghi thành "nên dùng" hoặc bỏ đi nếu không đổi ý.
+3. **"Tip:" → "Mẹo:"**, **"Note:" → "Lưu ý:"**. Các câu "Breathe in/out", "Inhale/Exhale" luôn dịch là "hít vào" / "thở ra".
+4. **Đơn vị đo:** đổi sang hệ mét, làm tròn hợp lý: 1 foot ≈ 30 cm, 1 inch ≈ 2,5 cm, 150 lb ≈ 68 kg, 8 mph ≈ 13 km/h. Số thập phân dùng dấu phẩy. Khoảng số dùng gạch ngang dài: "10–20 giây".
+5. **Lỗi rõ ràng của nguồn** (gõ sai, mảnh HTML như `li>`, chú thích sai hiển nhiên) thì sửa ở bản Việt và ghi vào mục "Chỗ sửa so với nguồn" bên dưới. Bản `en` giữ nguyên như nguồn, vì script so `en` với nguồn từng ký tự.
+6. **Tên bài và tên riêng** ("Superman", "Arnold") giữ tiếng Anh. Tên bài khác khi nhắc tới trong bước (ví dụ "dumbbell curl", "power squat") thì dịch nếu đã có trong bảng, không thì giữ tiếng Anh viết thường.
+7. Câu kết chung "Repeat for the recommended amount of repetitions." luôn dịch là **"Lặp lại theo số rep khuyến nghị."**
+
+## Thuật ngữ
+
+### Dụng cụ
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| barbell, bar | thanh đòn (gọi tắt "thanh" khi đã rõ) |
+| dumbbell | tạ đơn |
+| kettlebell | tạ ấm |
+| E-Z bar, E-Z curl bar | thanh EZ |
+| cable, pulley (high/low) | cáp, ròng rọc (cao/thấp) |
+| rope attachment | tay cầm dây thừng |
+| machine, Smith machine | máy, máy Smith |
+| flat / incline / decline bench | ghế phẳng / ghế dốc lên / ghế dốc xuống |
+| preacher bench | ghế preacher |
+| hyperextension bench | ghế gập lưng (hyperextension) |
+| rack, squat rack, power rack | giá đỡ, khung squat, khung power rack |
+| pins (của rack) | thanh chặn |
+| landmine | đế landmine |
+| pad, footpad, lever pad | đệm, đệm chân, đệm đòn bẩy |
+| handle | tay cầm |
+| plate, weight plate | bánh tạ |
+| collar (của thanh đòn) | khoá tạ |
+| bands, chains | dây kháng lực, xích |
+| medicine ball | bóng tạ |
+| exercise ball, stability ball | bóng tập |
+| foam roll | con lăn |
+| box | hộp |
+| sled | xe trượt |
+| tire | lốp xe |
+| wrist wraps, straps | băng cổ tay, dây kéo |
+| treadmill, elliptical, rower | máy chạy bộ, máy elliptical, máy chèo thuyền |
+| mat | thảm |
+
+### Tư thế và cách cầm
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| starting position | tư thế bắt đầu |
+| "This will be your starting position." | "Đây là tư thế bắt đầu." |
+| overhand / pronated grip | nắm sấp |
+| underhand / supinated grip | nắm ngửa |
+| neutral grip | nắm trung lập (hai lòng bàn tay đối nhau) |
+| mixed grip | nắm so le |
+| hook grip | nắm móc (hook grip) |
+| shoulder-width (grip, stance) | rộng bằng vai |
+| stance | thế đứng |
+| lock out, lockout | khoá khớp (duỗi thẳng hoàn toàn) |
+| contracted position | vị trí co cơ tối đa |
+| arch (lưng) | giữ độ cong tự nhiên / ưỡn (theo ngữ cảnh) |
+| round the back | cong lưng (gù) |
+| all fours | tư thế bò (chống tay và gối) |
+| prone / supine | nằm sấp / nằm ngửa |
+| quarter squat, half squat | squat một phần tư, squat nửa |
+| parallel (to the floor) | song song (với sàn) |
+| perpendicular | vuông góc |
+
+### Chuyển động
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| curl | cuốn (tạ) |
+| press, push | đẩy |
+| pull, row | kéo |
+| raise, lift | nâng |
+| lower | hạ |
+| extend / flex | duỗi / gập |
+| contract, squeeze | co, siết |
+| stretch (danh từ: cảm giác) | cảm giác căng |
+| shrug | nhún vai |
+| hinge, bend at the hips | gập hông |
+| drive through the heels | đạp qua gót chân |
+| explode, explosive | bật mạnh, bùng nổ |
+| rebound | bật lại |
+| countermovement | chuyển động ngược chuẩn bị |
+| hold for a second | giữ một giây |
+| pause | dừng một chút |
+| repetitions, reps | rep |
+| set | hiệp (set) |
+| switch sides | đổi bên |
+
+### Cơ và bộ phận
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| biceps / triceps | cơ tay trước / cơ tay sau |
+| forearm / upper arm | cẳng tay / bắp tay trên |
+| deltoids, delts | cơ vai |
+| rotator cuff | cơ chóp xoay |
+| shoulder blades | bả vai |
+| lats | cơ xô |
+| traps | cơ cầu vai |
+| chest, pecs | ngực, cơ ngực |
+| abs, abdominals | cơ bụng |
+| core | core |
+| lower back | lưng dưới |
+| hips, hip flexors | hông, cơ gập hông |
+| glutes | cơ mông |
+| hamstrings | cơ đùi sau |
+| quads, quadriceps | cơ đùi trước |
+| adductors | cơ đùi trong |
+| calves | bắp chân |
+| posterior chain | chuỗi cơ sau |
+| torso | thân người |
+| shins | ống chân |
+| ball of the foot | phần mũi bàn chân |
+
+## Chỗ sửa so với nguồn
+
+Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
+
+| Lô | Bài | Bước | Nguồn | Bản Việt |
+|---|---|---|---|---|
+| 01 | Barbell_Lunge | 3 | Thừa mảnh HTML `li>` ở cuối | Bỏ |
+| 01 | Inchworm | 5 | "by hour hands" (gõ sai) | "sát hai tay" |
+| 01 | Overhead_Squat | 2 | "pronated grip (palms facing you)": nắm sấp thì lòng bàn tay úp xuống, không hướng về người | "nắm sấp (lòng bàn tay úp xuống)" |
+| 01 | Front_Box_Jump | 1 | "should width" (gõ sai) | "rộng bằng vai" |
+| 01 | Knee_Tuck_Jump | 3 | "ensure a good land be re-extending… through be allowing" (câu sai ngữ pháp) | Dịch theo ý: tiếp đất bằng cách duỗi chân rồi để gối gập lại hấp thụ lực |
+| 01 | Seated_Calf_Raise | 1 | "as per the beginning of this chapter" (nhắc tới sách gốc, app không có chương này) | Bỏ phần nhắc |
+| 01 | Front_Barbell_Squat, Smith_Machine_Squat, Barbell_Squat_To_A_Bench | 3–4 | "any of the three stances described in the foot positioning section" (nhắc tới sách gốc) | "bất kỳ thế đứng nào trong ba thế đứng" |
+| 01 | Running_Treadmill, Rope_Jumping, Front_Box_Jump, Inchworm, Calf_Stretch_Hands_Against_Wall | — | Đơn vị Anh (feet, inch, lb, mph) | Đổi sang hệ mét |
