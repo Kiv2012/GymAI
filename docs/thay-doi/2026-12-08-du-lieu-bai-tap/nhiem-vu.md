@@ -49,7 +49,7 @@ Bố cục file dự kiến:
 
 Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ đọc, không chép nguyên code minify. Bắt đầu giai đoạn này trước khi dịch, vì bundle có thể mất.
 
-- [ ] **4. Nhãn và phân loại (`kind`, `groups`, `equipment`, `level`, `mechanic`)**
+- [x] **4. Nhãn và phân loại (`kind`, `groups`, `equipment`, `level`, `mechanic`)**
   - File: `src/lib/exercise-catalog/labels.ts`, `scripts/exercise-data/classify.ts`, `src/lib/exercise-catalog/__tests__/labels.test.ts`, `scripts/exercise-data/__tests__/classify.test.ts`
   - Test (YC-04, YC-06):
     - stretching → mobility; cardio → cardio; powerlifting → strength;
