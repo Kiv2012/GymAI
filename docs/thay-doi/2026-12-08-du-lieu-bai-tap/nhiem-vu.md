@@ -250,3 +250,29 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
     - Test "không nạp zod" chuyển sang kiểm theo hành vi (`jest.isolateModules` + `jest.doMock('zod')`).
     - Đã kiểm chứng các test mới đỏ bằng cách làm hỏng tạm thời rồi trả lại. Riêng đổi `import type` sang `import` trong `labels.ts` thì test không đỏ, vì Babel bỏ các import chỉ dùng làm kiểu và `zod` thật sự không bị nạp. Export giá trị từ `./schema` thì test đỏ.
     - `index.ts` giữ đường dẫn tương đối: đổi sang `@/assets/...` thì Jest không giải được, vì alias `@/assets` chỉ khai trong tsconfig.
+22. **Chủ dự án chốt mục 16 (2026-12-08): nhận các chỗ đã sửa, và sửa luôn các chỗ đáng ngờ.**
+    - Quy tắc 8 trong `thuat-ngu.md` có thêm ngoại lệ: nguồn tự mâu thuẫn hoặc sai rõ ràng (cách thở ngược pha, động tác ngược tên bài, bước thừa, số đo vô lý) thì sửa ở bản Việt và ghi vào bảng "Chỗ sửa so với nguồn". Các dòng "chờ chủ dự án chốt" đổi thành "chủ dự án duyệt".
+    - Đã sửa bản Việt (bản `en` giữ nguyên nguồn):
+      - cách thở ở `Stiff-Legged_Dumbbell_Deadlift`, `Smith_Machine_Stiff-Legged_Deadlift`, `Reverse_Crunch`;
+      - `Suspended_Row` (khép bả vai), `Cross-Body_Crunch` (gối trái về phía vai phải);
+      - `Band_Hip_Adductions` (khép chân), `Dumbbell_Lying_Pronation` (xoay trong);
+      - `Barbell_Shoulder_Press`, `Seated_Barbell_Military_Press` (giữ thanh trên đầu);
+      - hai bài push-up "36 inch" thành "rộng hơn vai một chút";
+      - bước thừa ở `One_Arm_Supinated_Dumbbell_Triceps_Extension`.
+    - `Leverage_Deadlift`: bỏ khỏi `lo-06.json`, viết bổ sung 4 bước song ngữ trong `curated.ts` (`CURATED` có 46 mục).
+    - Danh mục sinh lại; sinh lần hai cho file giống hệt.
+    - Commit `0aac386`.
+23. **Sửa 5 mục THẤP của lượt đánh giá lại (chủ dự án chọn, 2026-12-08)** (commit `69820e9`, `a08b613`; comment `curated.ts` ở `0aac386`):
+    - `missingSteps` tách riêng bài nguồn không có bước nào, để `generate.ts` báo "cần viết bước trong curated.ts" thay vì "chưa có bản dịch".
+    - Thêm test ký tự thoát khi đếm id.
+    - `asset-sync.test.ts` có thêm 2 kiểm:
+      - chiều ngược: mọi bài không viết tay phải có trong một lô;
+      - gợi ý set/rep viết tay phải khớp danh mục.
+      Đầu file ghi rõ giới hạn: đổi quy tắc làm giàu thì test không bắt được.
+    - Test "không gọi mạng" chuyển sang kiểm theo hành vi: thay `fetch` bằng hàm giả.
+    - Comment đầu `curated.ts` ghi đúng 46 mục.
+    - Đã kiểm bằng đột biến:
+      - bỏ xử lý ký tự thoát thì test đỏ;
+      - xoá một bài khỏi lô thì test chiều ngược đỏ;
+      - gọi `fetch` trong `getExercises` thì test đỏ.
+    - Chạy lại: format, lint, typecheck đạt; test 228/228, độ phủ 99,75% dòng, 95,89% nhánh.

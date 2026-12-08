@@ -71,24 +71,24 @@ Phiên chính chạy lại trên 7bfb095: format, lint, typecheck đạt; test 2
   Tình huống gây lỗi: sửa quy tắc mà quên `pnpm data:exercises`, hoặc xoá một bài khỏi lô → test vẫn xanh
   Đề xuất: so recommendation của bài viết tay; thêm kiểm chiều ngược (mọi bài không viết tay phải có trong một lô);
     phần quy tắc thì ghi chú giới hạn ở đầu test
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit a08b613)
 [THẤP] scripts/exercise-data/__tests__/translate.test.ts:155-162: bỏ xử lý ký tự thoát ở translate.ts:94 mà test vẫn xanh
   Đề xuất: thêm ca khoá cấp 1 chứa \" và ca chuỗi chứa "{"/"}"
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 69820e9)
 [THẤP] scripts/exercise-data/generate.ts:26-29: bài nguồn có 0 bước (không viết tay) bị báo "chưa có bản dịch"
   thay vì "cần viết bước trong curated.ts"
   Tình huống gây lỗi: đổi commit ghim, nguồn mới có bài rỗng bước → thông báo dẫn người sửa đi dịch
   Đề xuất: tách riêng các bài này trong missingTranslations, gợi ý curated.ts
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 69820e9)
 [THẤP] scripts/exercise-data/curated.ts:3: comment ghi "41 bài", CURATED có 45 mục
   Đề xuất: ghi "45 mục: 41 bài của FitTrack + 4 bài chỉ có bước viết bổ sung"
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 0aac386)
 [THẤP] src/lib/exercise-catalog/__tests__/index.test.ts:50-52: kiểm "không gọi mạng" bằng regex trên mã nguồn
   Đề xuất: theo hành vi: global.fetch = jest.fn(), nạp module, gọi hai API, kỳ vọng fetch không được gọi
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit a08b613)
 ```
 
-Còn mở từ lượt trước: source.ts:106-107 (SHA tính trên chuỗi, fetch không có timeout); mục 16 Lệch kế hoạch và `Leverage_Deadlift` chờ chủ dự án chốt; tài liệu cập nhật ở `/hoan-tat`.
+Còn mở từ lượt trước: source.ts:106-107 (SHA tính trên chuỗi, fetch không có timeout); mục 16 Lệch kế hoạch và `Leverage_Deadlift` đã xử lý (commit 0aac386, xem Lệch kế hoạch 22); tài liệu cập nhật ở `/hoan-tat`.
 
 **Điểm làm tốt:** mọi sửa đổi theo đánh giá đều có test sẽ đỏ khi sửa sai, và `nhiem-vu.md` mục 21 nói rõ chỗ test không bắt được. `generate.ts` kiểm hết rồi mới ghi, không nuốt lỗi. Ranh giới module sạch, bản dịch được khoá bằng cách so bản `en` với nguồn.
 
