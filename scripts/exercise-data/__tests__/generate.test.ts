@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -74,11 +74,21 @@ describe('generateCatalogFile', () => {
     expect(readFileSync(paths.outFile, 'utf8')).toBe('cũ');
   });
 
-  it('bài nguồn chưa có bản dịch thì báo lỗi', async () => {
+  it('bài nguồn chưa có bản dịch thì báo toàn bộ danh sách bài thiếu', async () => {
     const paths = setup();
     writeFileSync(join(paths.translationsDir, 'lo-01.json'), '{}');
     await expect(generateCatalogFile({ fetch, expectedSha256: sha256, ...paths })).rejects.toThrow(
-      'Bài Zottman_Curl chưa có bản dịch các bước.',
+      '1 bài chưa có bản dịch các bước: Zottman_Curl',
     );
+  });
+
+  it('đổi tên file lỗi thì không bỏ lại file .tmp', async () => {
+    const paths = setup();
+    // outFile là một thư mục: ghi file tạm được nhưng đổi tên đè lên thư mục thì lỗi.
+    mkdirSync(paths.outFile);
+    await expect(
+      generateCatalogFile({ fetch, expectedSha256: sha256, ...paths }),
+    ).rejects.toThrow();
+    expect(existsSync(`${paths.outFile}.tmp`)).toBe(false);
   });
 });

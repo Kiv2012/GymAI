@@ -4,6 +4,7 @@
 *.pem
 *.key
 *.bak
+*.tmp
 *.local.md
 
 # Node / Expo
