@@ -5,6 +5,22 @@
 ## Kiểm tra
 
 ```
+BÁO CÁO KIỂM TRA: 2026-12-08 14:26, nhánh feat/du-lieu-bai-tap, commit 17404fc (sau khi sửa mục 16 và 5 THẤP của đánh giá lại)
+Build      : ĐẠT  (npx expo export --platform android, thoát 0; bundle Hermes 2,5 MB)
+Typecheck  : ĐẠT  (pnpm typecheck, 0 lỗi)
+Lint       : ĐẠT  (pnpm lint: 0 lỗi, 0 cảnh báo; pnpm format:check đạt)
+Test       : ĐẠT  (pnpm test:coverage: 228/228, 26 bộ; độ phủ 99,75% dòng, 95,89% nhánh, 100% hàm; ngưỡng 80%)
+Bảo mật    : ĐẠT  (0 vấn đề: quét mẫu khoá/token/JWT/chuỗi kết nối trên diff main...HEAD (trừ file dữ liệu): 0 kết quả;
+                   không có .env/*.pem/*.key bị git theo dõi; pre-commit đạt ở các commit mới;
+                   pnpm audit --audit-level high thoát 0; gitleaks không có trên máy, CI có chạy)
+Sót debug  : ĐẠT  (console.log duy nhất ở scripts/exercise-data/build.ts là thông báo có chủ đích của script)
+Diff       : 51 file, +100067/-5 so với main, trong phạm vi: có. Không có file nhị phân.
+             Sinh dữ liệu lần hai cho file giống hệt (YC-10)
+KẾT LUẬN   : SẴN SÀNG
+Cần xử lý  : không có. Còn để sau: source.ts:106-107 (THẤP, lượt đánh giá đầu)
+```
+
+```
 BÁO CÁO KIỂM TRA: 2026-12-08 14:13, nhánh feat/du-lieu-bai-tap, commit fdf88bc (chạy lại sau khi sửa theo đánh giá)
 Build      : ĐẠT  (npx expo export --platform android, thoát 0; bundle Hermes 2,53 MB)
 Typecheck  : ĐẠT  (pnpm typecheck, thoát 0, 0 lỗi)
