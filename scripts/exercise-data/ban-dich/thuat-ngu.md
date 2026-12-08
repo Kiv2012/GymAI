@@ -168,3 +168,14 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 09 | Speed_Band_Overhead_Triceps | 1 | "We used an incline bench…" (người viết nói về mình) | "Có thể dùng một ghế dốc…" |
 | 09 | Speed_Band_Overhead_Triceps, Smith_Machine_Hang_Power_Clean, Split_Jerk, Squat_Jerk, Split_Squat_with_Dumbbells, Split_Squats, Standing_Hamstring_and_Calf_Stretch, Snatch_Shrug, Standing_Long_Jump | — | Lỗi gõ, thiếu chữ | Dịch theo ý đúng |
 | 09 | Skating, Stairmaster, Sledgehammer_Swings, Smith_Machine_Bent_Over_Row, Smith_Machine_Leg_Press, Smith_Machine_Pistol_Squat, Smith_Single-Leg_Split_Squat, Squat_with_Plate_Movers, Standing_Cable_Chest_Press, Standing_Dumbbell_Calf_Raise, Standing_Elevated_Quad_Stretch, Standing_Leg_Curl | — | Đơn vị Anh | Đổi sang hệ mét |
+| 04 | Deficit_Deadlift, Donkey_Calf_Raises, Double_Kettlebell_Snatch, Dumbbell_Alternate_Bicep_Curl, Dumbbell_Clean, Dumbbell_Scaption, Dumbbell_Step_Ups, Front_Cable_Raise, Front_Dumbbell_Raise, Front_Raise_And_Pullover | — | Lỗi gõ, thiếu chữ | Dịch theo ý đúng |
+| 04 | Drag_Curl | 2 | "As you can see" (nhắc hình minh hoạ của nguồn) | Bỏ |
+| 04 | Dumbbell_Lying_Rear_Lateral_Raise | 5 | "…then switch to the other arm" (bài tập hai tay cùng lúc) | "Lặp lại theo số rep khuyến nghị." (chờ chủ dự án chốt) |
+| 04 | Dumbbell_One-Arm_Shoulder_Press, Dumbbell_One-Arm_Triceps_Extension | 1 | "dumbbells" số nhiều, bài một tạ | Số ít |
+| 04 | Dumbbell_One-Arm_Upright_Row | 1–2 | "This will be your starting position." ở cả hai bước; bước 2 sai ngữ pháp | Chỉ giữ ở bước 2, dịch theo ý |
+| 04 | Dumbbell_Prone_Incline_Curl | 1 | "(my preferred way)" | "(nên dùng)" |
+| 04 | Dumbbell_Rear_Lunge | 2 | "As in the other exercises" (nhắc bài khác của sách gốc) | Bỏ |
+| 04 | Dumbbell_Squat, Dumbbell_Squat_To_A_Bench, Front_Barbell_Squat_To_A_Bench | 2–3 | "any of the three stances discussed in the foot stances section" (nhắc sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
+| 04 | Dumbbell_Squat_To_A_Bench | 4 | "raise the bar" (bài dùng tạ đơn) | "đứng lên" |
+| 04 | External_Rotation_with_Cable | 1 | "to the band" (bài dùng cáp) | "về phía cáp" |
+| 04 | Decline_Push-Up, Deficit_Deadlift, Depth_Jump_Leap, Double_Kettlebell_Push_Press, Drop_Push, Dumbbell_Rear_Lunge, Dumbbell_Seated_Box_Jump, Dumbbell_Seated_One-Leg_Calf_Raise, Elevated_Cable_Rows, External_Rotation_with_Band, External_Rotation_with_Cable, Frog_Hops, Front_Cone_Hops_or_hurdle_hops, Front_Incline_Dumbbell_Raise, Front_Raise_And_Pullover | — | Đơn vị Anh | Đổi sang hệ mét |

@@ -130,7 +130,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Các lô:
     - [ ] lô 02
     - [x] lô 03
-    - [ ] lô 04
+    - [x] lô 04
     - [x] lô 05
     - [ ] lô 06
     - [x] lô 07
