@@ -122,7 +122,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - **Điểm dừng: chủ dự án đọc `lo-01.json` và bảng thuật ngữ, duyệt hoặc góp ý trước khi làm nhiệm vụ 12**
   - Commit: `feat(du-lieu): bảng thuật ngữ và lô dịch mẫu`
 
-- [ ] **12. Dịch các lô còn lại**
+- [x] **12. Dịch các lô còn lại**
   - File: `scripts/exercise-data/ban-dich/vi/lo-02.json` … `lo-NN.json` (khoảng 100 bài mỗi lô), cùng bản `vi` cho 12 bài viết tay còn thiếu
   - Test (YC-06): sau mỗi lô thì chạy test ghép; đến lô cuối thì test "mọi bài có đủ `vi`" chuyển xanh
   - Kiểm tra: `pnpm test translate`. Mong đợi: passed; số bài thiếu bản dịch giảm theo từng lô, về 0 ở lô cuối
@@ -221,3 +221,19 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
     - câu "bất kỳ thế đứng nào trong ba thế đứng" ở `Front_Barbell_Squat`, `Smith_Machine_Squat`, `Barbell_Squat_To_A_Bench` đổi thành "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" (app không mô tả "ba thế đứng"); cập nhật dòng tương ứng trong `thuat-ngu.md`;
     - `translate.ts`: khi bản `en` trong lô lệch số bước so với nguồn, thông báo cũ in số bước `vi`. Tách thành hai thông báo ("bản en trong lô có … bước, nguồn có …" và "bản dịch có … bước, bản gốc có …"), thêm test cho trường hợp `en` lệch;
     - nội dung nguồn về "gối không vượt mũi chân" giữ nguyên (chủ dự án chọn không sửa); ghi thành quy tắc 8 của `thuat-ngu.md` để các lô sau theo.
+15. **NV12, cách dịch và kết quả (2026-12-08):** 791 bài còn lại chia theo thứ tự id thành 9 lô (lô 02–10, 87–88 bài mỗi lô). Mỗi lô giao cho một subagent dịch song song, đầu vào là `thuat-ngu.md`, `lo-01.json` đã duyệt và các bước tiếng Anh của lô. Subagent chỉ ghi bản `vi` vào scratchpad; phiên chính ghép thành `lo-XX.json`, kiểm bằng `mergeTranslations` với nguồn thật, đọc lấy mẫu, rồi commit mỗi lô một lần. Mỗi lô có một bước kiểm tự động trước khi ghép: thiếu bài, lệch số bước, bước rỗng, nghi còn tiếng Anh hay đơn vị Anh. Kết quả: **842/842 bài có bản Việt, còn thiếu 0.** Sau khi đủ 9 lô, thống nhất thuật ngữ mà các lô tự chọn khác nhau (19 chỗ, ví dụ "cột tạ" → "chồng tạ", "Cẩn thận:" → "Lưu ý:"), bổ sung vào `thuat-ngu.md`. Lô 01 không đổi.
+16. **NV12, cần chủ dự án chốt** (chi tiết trong `thuat-ngu.md`, mục "Chỗ sửa so với nguồn"):
+    - Các chỗ subagent đã **sửa** nội dung chuyên môn vì nguồn tự mâu thuẫn, hơi vượt quy tắc 8:
+      - cách thở: hạ tạ là hít vào ở `Decline_Dumbbell_Bench_Press` b4, `Squats_-_With_Bands` b3, `Russian_Twist` b4 (nguồn ghi thở ra hai pha liền);
+      - bỏ câu chép nhầm: "rồi đổi tay" ở `Dumbbell_Lying_Rear_Lateral_Raise` b5 và `Lying_Rear_Delt_Raise` b5; "tay kia đặt lên gối" ở `Bent_Over_Two-Arm_Long_Bar_Row` b3;
+      - `Cuban_Press` b2 bỏ "180 độ"; `Cable_Hip_Adduction` b5 "abduct" → "khép hông"; `Rocking_Standing_Calf_Raise` b6 "mặt trước bắp chân" → "mặt trước ống chân"; `Narrow_Stance_Squats` b3 bỏ cả ghi chú thế đứng.
+    - Các chỗ nguồn đáng ngờ nhưng **giữ nguyên** theo quy tắc 8:
+      - thở ra khi hạ, hít vào khi lên ở `Stiff-Legged_Dumbbell_Deadlift`, `Smith_Machine_Stiff-Legged_Deadlift`, `Reverse_Crunch`;
+      - `Suspended_Row` b2 "đưa bả vai ra trước";
+      - `Cross-Body_Crunch` b3 "gối trái về phía vai trái";
+      - `Band_Hip_Adductions` mô tả dạng chân, tên bài là khép;
+      - `Dumbbell_Lying_Pronation` mô tả xoay ngoài;
+      - "giữ ngang vai" sau khi đã khoá khớp trên đầu ở `Barbell_Shoulder_Press` b2 và `Seated_Barbell_Military_Press` b2;
+      - "36 inch" (khoảng 90 cm) giữa hai tay ở `Push-Ups_With_Feet_Elevated` và `Push-Ups_With_Feet_On_An_Exercise_Ball`;
+      - bước "đổi tay lần nữa" có vẻ thừa ở `One_Arm_Supinated_Dumbbell_Triceps_Extension` b7.
+    - `Leverage_Deadlift`: nguồn thiếu bước kéo tạ lên. Có thể viết bổ sung trong `curated.ts` như 5 bài ở mục 12.

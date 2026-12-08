@@ -120,6 +120,43 @@ Dùng cho mọi lô trong `ban-dich/vi/`. Nhãn của mã (nhóm cơ, dụng c�
 | shins | ống chân |
 | ball of the foot | phần mũi bàn chân |
 
+### Bổ sung khi dịch lô 02–10
+
+Các lô dịch song song tự chọn thêm thuật ngữ. Bảng dưới là bản đã thống nhất; các biến thể khác đã được sửa về đây.
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| pull-up bar, chin-up bar / parallel bars | xà đơn / xà kép |
+| weight stack | chồng tạ |
+| sleeves (của thanh đòn) | đầu lắp tạ |
+| band pegs | chốt móc dây |
+| leader chain, snap hook | xích dẫn, móc khoá |
+| ankle cuff / ankle weight | đai cổ chân / tạ cổ chân |
+| stirrup handle, V-bar | tay cầm cáp đơn, tay cầm chữ V |
+| leg press / lat pulldown machine | máy đạp đùi / máy kéo xô |
+| safety bars, safeties | thanh an toàn |
+| sandbag / heavy bag | bao cát / bao đấm |
+| sledgehammer, harness, weight belt | búa tạ, đai kéo, đai lưng tập tạ |
+| rings, suspension straps | vòng treo, dây treo |
+| cone, hurdle | cọc tiêu, rào |
+| obliques | cơ liên sườn |
+| rear delts / side delts | cơ vai sau / cơ vai giữa |
+| tibialis | cơ chày trước |
+| collarbone, sternum, pelvis, tailbone, ribcage | xương đòn, xương ức, xương chậu, xương cụt, khung sườn |
+| internal / external rotation | xoay trong / xoay ngoài |
+| protract / retract (bả vai) | đưa bả vai ra trước / khép bả vai |
+| athletic stance, staggered stance, split stance | thế đứng thể thao, chân trước chân sau, thế tách trước sau |
+| hip-width | rộng bằng hông |
+| dip (pha của jerk, push press) | pha nhún |
+| receiving position, rack position | tư thế đón tạ, tư thế đỡ thanh trên vai |
+| eccentric / concentric | pha hạ / pha nâng |
+| break parallel | xuống thấp hơn mức song song |
+| to failure | đến khi không làm thêm được rep nào |
+| range of motion | biên độ chuyển động |
+| spotter, partner | người hỗ trợ, bạn tập |
+| "Caution:" | "Lưu ý:" (như "Note:") |
+| clean, snatch, jerk, lunge, plank, good morning, pistol squat | giữ tiếng Anh, có thể giải thích ở lần đầu trong bài |
+
 ## Chỗ sửa so với nguồn
 
 Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
