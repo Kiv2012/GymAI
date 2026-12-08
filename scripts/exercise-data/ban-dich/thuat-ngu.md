@@ -193,3 +193,7 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 02 | Bent_Over_Two-Arm_Long_Bar_Row | 3 | "…put your other hand on your knee" (chép nhầm từ bản một tay) | Bỏ vế này (chờ chủ dự án chốt) |
 | 02 | Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row | 5 | "I recommend using…" (người viết nói về mình) | "nên dùng…" |
 | 02 | Alternate_Heel_Touchers, Ankle_Circles, Arm_Circles, Band_Good_Morning, Barbell_Ab_Rollout, Barbell_Ab_Rollout_-_On_Knees, Barbell_Guillotine_Bench_Press, Barbell_Seated_Calf_Raise, Battling_Ropes, Bench_Jump, Bent-Knee_Hip_Raise, Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row, Board_Press, Body_Tricep_Press, Box_Skip | — | Đơn vị Anh | Đổi sang hệ mét |
+| 06 | Leg-Over_Floor_Press, Linear_3-Part_Start_Technique, Linear_Depth_Jump, Narrow_Stance_Hack_Squats, Oblique_Crunches | — | Lỗi gõ, lặp chữ | Dịch theo ý đúng |
+| 06 | Lying_Rear_Delt_Raise | 5 | "…then switch to the other arm" (bài hai tay cùng lúc) | Bỏ vế đổi tay (chờ chủ dự án chốt) |
+| 06 | Narrow_Stance_Squats | 3 | Ghi chú "we will use the medium stance… three stances…" (nhắc sách gốc, trái với bài đứng hẹp) | Bỏ cả ghi chú (chờ chủ dự án chốt) |
+| 06 | Kneeling_Cable_Triceps_Extension, Kneeling_High_Pulley_Row, Lateral_Cone_Hops, Linear_3-Part_Start_Technique, Linear_Depth_Jump, Medicine_Ball_Full_Twist, Mixed_Grip_Chin, Narrow_Stance_Hack_Squats, Narrow_Stance_Leg_Press, Narrow_Stance_Squats | — | Đơn vị Anh | Đổi sang hệ mét |
