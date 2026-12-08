@@ -61,7 +61,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 3: Màn thư viện
 
-- [ ] **5. Danh sách, đếm và mở chi tiết**
+- [x] **5. Danh sách, đếm và mở chi tiết**
   - File: `screens/ExercisesScreen.tsx`, `components/ExerciseRow.tsx`, `__tests__/app/exercises.test.tsx`
   - Test (YC-11): dùng `renderRouter`:
     - tab Exercises có tiêu đề "Bài tập", "889 bài", dòng đầu tiên theo tên;
@@ -141,3 +141,7 @@ Bố cục file dự kiến:
    Test nháp: render 889 bài thì thấy dòng đầu, không thấy dòng cuối (đúng hành vi ảo hoá). Đã xoá test nháp. Toàn bộ 228 test cũ vẫn xanh; `expo-doctor` qua 20/20.
 2. **Phát hiện ngoài phạm vi (ghi lại, không sửa):** `.npmrc` có `node-linker=hoisted`, nhưng `node_modules` thực tế là kiểu isolated: các dependency trực tiếp là symlink vào `.pnpm`, kể cả `zod` từ Mốc 2. pnpm 12 có vẻ không còn đọc cài đặt này từ `.npmrc`. Cần kiểm và chuyển sang `pnpm-workspace.yaml`, hoặc bỏ dòng này, trong một thay đổi riêng. Hiện app, test và build đều chạy bình thường.
 3. **NV2:** `strings.ts` chưa tạo, vì logic thuần không có chuỗi giao diện nào. Tạo ở NV5, cùng màn hình đầu tiên. Trên dữ liệu thật, mọi nhóm con trong bảng cố định đều có ít nhất một bài (test `subGroups.test.ts`), nên kịch bản "Ngực → Ngực trên" của YC-13 giữ nguyên.
+4. **NV5:**
+   - `tabs.test.tsx` đổi tiêu đề mong đợi của tab Exercises thành "Bài tập" (cột `header` mới). Lý do: YC-11 Việt hoá tiêu đề màn hình, còn nhãn tab vẫn là "Exercises".
+   - Trong dữ liệu thật, bench press không có `nameVi` và đứng giữa danh sách, nên FlashList ảo hoá không render nó trong Jest. Vì vậy test mở chi tiết dùng bài đầu tiên "3/4 Sit-Up". Kịch bản bench press được kiểm ở NV6 (sau khi tìm "nguc") và NV8.
+   - `app/exercise/[id].tsx` có từ NV5, với màn tạm `ComingSoon`. `.expo/types/router.d.ts` (bị gitignore) phải sinh lại bằng `expo start` thì typecheck trên máy mới nhận route mới. CI không có file này nên không bị ảnh hưởng.
