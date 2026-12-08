@@ -134,3 +134,11 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 01 | Seated_Calf_Raise | 1 | "as per the beginning of this chapter" (nhắc tới sách gốc, app không có chương này) | Bỏ phần nhắc |
 | 01 | Front_Barbell_Squat, Smith_Machine_Squat, Barbell_Squat_To_A_Bench | 3–4 | "any of the three stances described in the foot positioning section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" (chủ dự án chỉnh khi duyệt, vì app không mô tả "ba thế đứng") |
 | 01 | Running_Treadmill, Rope_Jumping, Front_Box_Jump, Inchworm, Calf_Stretch_Hands_Against_Wall | — | Đơn vị Anh (feet, inch, lb, mph) | Đổi sang hệ mét |
+| 05 | Hack_Squat | 4 | "any of the three stances described in the foot positioning section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
+| 05 | Hack_Squat | 6 | "pushing the floor with mainly with the heel": máy hack squat có bàn đạp, không đạp sàn | "đạp bàn đạp chủ yếu bằng gót chân" |
+| 05 | Front_Two-Dumbbell_Raise | 1, 2 | "on front of", "you arms" (gõ sai) | Dịch theo ý đúng |
+| 05 | Hammer_Grip_Incline_DB_Bench_Press, Incline_Dumbbell_Bench_With_Palms_Facing_In | 7 | "back in your thighs" (sai giới từ) | "đặt tạ trở lại lên đùi" |
+| 05 | Hug_Knees_To_Chest, Hyperextensions_With_No_Hyperextension_Bench, Iliotibial_Tract-SMR, Incline_Hammer_Curls, Iron_Crosses_stretch, Isometric_Chest_Squeezes, Jerk_Dip_Squat, Kettlebell_Seesaw_Press, Kettlebell_Turkish_Get-Up_Lunge_style, Kettlebell_Turkish_Get-Up_Squat_style | — | Lỗi gõ, thiếu chữ, sai ngữ pháp | Dịch theo ý đúng |
+| 05 | Incline_Push-Up | 2 | "edge of box or platform": bước 1 dùng ghế, không phải hộp | "mép ghế hoặc bục" |
+| 05 | Internal_Rotation_with_Band | 2 | "We recommend" (người viết nói về mình) | "Nên" |
+| 05 | Incline_Push-Up_Depth_Jump, Internal_Rotation_with_Band, Hurdle_Hops, JM_Press, Jogging_Treadmill, Keg_Load | — | Đơn vị Anh | Đổi sang hệ mét |
