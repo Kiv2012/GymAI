@@ -150,7 +150,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm data:exercises; git diff --exit-code assets/data`. Mong đợi: thoát 0
   - Commit: `feat(du-lieu): sinh assets/data/exercises.json`
 
-- [ ] **14. Test cho file dữ liệu đã commit**
+- [x] **14. Test cho file dữ liệu đã commit**
   - File: `src/lib/exercise-catalog/__tests__/asset.test.ts`
   - Test (YC-02, YC-03, YC-06, YC-07, YC-08):
     - file qua schema;
@@ -238,3 +238,4 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
       - bước "đổi tay lần nữa" có vẻ thừa ở `One_Arm_Supinated_Dumbbell_Triceps_Extension` b7.
     - `Leverage_Deadlift`: nguồn thiếu bước kéo tạ lên. Có thể viết bổ sung trong `curated.ts` như 5 bài ở mục 12.
 17. **NV13, tách `generate.ts`:** logic sinh file nằm ở `scripts/exercise-data/generate.ts` (`generateCatalogFile`, có test ở `__tests__/generate.test.ts`); `build.ts` chỉ gọi hàm này và đặt mã thoát, vẫn nằm ngoài độ phủ như cấu hình Jest. Mọi bước kiểm chạy trước khi ghi; file ghi ra `.tmp` rồi đổi tên. Kiểm thật ngày 2026-12-08: `pnpm data:exercises` ghi 889 bài, thoát 0; gọi `generateCatalogFile` với hash sai trên nguồn thật thì báo "SHA-256 không khớp", thoát 1, file cũ giữ nguyên (so `sha256sum`), không để lại file `.tmp`. Thay cho bước "sửa tay hash ghim rồi trả lại" của kế hoạch, để không phải động vào `source.ts`. File `assets/data/exercises.json` nặng 3,28 MB (chưa nén); đo bundle ở NV16.
+18. **NV14:** thêm kiểm "mọi id trong `CURATED` có trong danh mục" (mục 10). Test đọc file đã commit nên xanh ngay; đã kiểm chứng test bắt lỗi bằng cách làm hỏng file tạm thời rồi trả lại: chuỗi `vi` rỗng làm schema báo lỗi khi parse; bỏ bài `Plank` và chèn `images/x.jpg` thì 3 test đỏ (số bài, bài viết tay, URL ảnh).
