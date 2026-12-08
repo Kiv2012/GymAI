@@ -48,7 +48,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test src/features/exercises/logic`. Mong đợi: passed
   - Commit: `feat(thu-vien): tìm kiếm không dấu và bộ lọc`
 
-- [ ] **4. Bài tương tự**
+- [x] **4. Bài tương tự**
   - File: `logic/similar.ts`, test
   - Test (YC-15):
     - tối đa 6 bài, không gồm chính nó;
