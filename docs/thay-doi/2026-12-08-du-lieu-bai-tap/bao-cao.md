@@ -32,3 +32,50 @@ Cần xử lý  : không có mục chặn. Ghi chú:
 ```
 
 ## Đánh giá
+
+ĐÁNH GIÁ: 2026-12-08 14:08, commit 4076f7b, người review: subagent danh-gia (Claude, chỉ đọc, phiên độc lập)
+
+**Kết luận:** ĐẠT (0 NGHIÊM TRỌNG, 0 CAO; 4 TRUNG BÌNH, 7 THẤP)
+
+Truy vết đủ 10/10 YC, mỗi YC có test. Các chỗ làm khác kế hoạch đều có trong "Lệch kế hoạch" và không vượt phạm vi. Người review đã thử bác bỏ các nghi ngờ lớn (giữ file cũ khi lỗi, `renameSync` đè file trên Windows, thứ tự sắp ổn định, `zod` không vào bundle) và code đứng vững.
+
+### Phát hiện
+
+```
+[TRUNG BÌNH] scripts/exercise-data/generate.ts:29-31: không dọn file .tmp khi ghi/đổi tên lỗi; .gitignore chưa có *.tmp
+  Tình huống gây lỗi: Windows giữ khoá exercises.json (Metro, antivirus) → renameSync ném EPERM → file cũ nguyên
+    nhưng exercises.json.tmp (~3,3 MB) bị bỏ lại, có thể lọt vào commit
+  Đề xuất: try/catch, unlinkSync(tmp) khi lỗi rồi ném lại; thêm *.tmp vào .gitignore; test giả lập rename lỗi
+  Đã xử lý: chưa
+
+[TRUNG BÌNH] src/lib/exercise-catalog/__tests__/index.test.ts:35-38: kiểm "không kéo zod" bằng regex trên mã nguồn index.ts
+  Tình huống gây lỗi: labels.ts đổi sang import giá trị, hoặc index.ts `export * from './schema'` → zod vào bundle, test vẫn xanh
+  Đề xuất: kiểm theo hành vi: jest.isolateModules + jest.doMock('zod', () => { throw … }) rồi require('..')
+  Đã xử lý: chưa
+
+[TRUNG BÌNH] src/lib/exercise-catalog/__tests__/asset.test.ts: không có test offline phát hiện exercises.json lệch với
+  curated.ts hoặc ban-dich/vi/lo-*.json
+  Tình huống gây lỗi: sửa bản dịch hoặc curated.ts mà quên `pnpm data:exercises` → test xanh, app chở nội dung cũ
+  Đề xuất: test so bước en/vi của từng id trong các lô, và trường của bài viết tay, với file JSON đã commit
+  Đã xử lý: chưa
+
+[TRUNG BÌNH] scripts/exercise-data/translate.ts:84-89: khoá trùng trong cùng một file lô bị JSON.parse giữ bản sau, không báo
+  Tình huống gây lỗi: một id xuất hiện hai lần trong lo-05.json → bản đã duyệt mất âm thầm (hiện chưa xảy ra: 842 khoá)
+  Đề xuất: readBatches yêu cầu dạng chuẩn hoặc đếm khoá cấp 1; thêm test
+  Đã xử lý: chưa
+
+[THẤP] scripts/exercise-data/translate.ts:88: JSON lỗi không kèm tên file → bọc try/catch, ném "<file>: JSON lỗi: …". Đã xử lý: chưa
+[THẤP] scripts/exercise-data/translate.ts:79: missingTranslations không được luồng sinh dùng; thiếu nhiều bài chỉ báo 1 id → gọi trong generate.ts. Đã xử lý: chưa
+[THẤP] scripts/exercise-data/source.ts:106-107: SHA-256 tính trên chuỗi đã giải mã, không trên byte; fetch không có timeout. Đã xử lý: chưa
+[THẤP] scripts/exercise-data/catalog.ts:94: chỉ hiện 20 lỗi đầu, không báo tổng số. Đã xử lý: chưa
+[THẤP] src/lib/exercise-catalog/index.ts:3,9: ép kiểu `as unknown as` và đường dẫn tương đối thay vì alias `@/` (tiêu chuẩn react-native.md §1, §3); ép kiểu chấp nhận được với tài sản tĩnh đã kiểm, nên ghi comment "vì sao" tại chỗ. Đã xử lý: chưa
+[THẤP] src/lib/exercise-catalog/__tests__/asset.test.ts:8: test trong src import scripts/exercise-data/curated (phụ thuộc ngược, chỉ ở test); chấp nhận được. Đã xử lý: chưa
+[THẤP] Nội dung: Leverage_Deadlift thiếu bước kéo (mục 16 Lệch kế hoạch); tài liệu kien-truc.md dòng 86-87, 98 còn nhắc ảnh và
+  /data/exercises.json của bản web → sửa ở /hoan-tat cùng đặc tả, san-pham.md, CHANGELOG. Đã xử lý: chưa
+```
+
+### Điểm làm tốt
+
+- `generate.ts` kiểm hết rồi mới ghi, qua file tạm và đổi tên; SHA-256 kiểm trước `JSON.parse`; `fetch` truyền qua tham số nên test được ca hash sai mà không cần mạng.
+- `mergeTranslations` giữ bản `en` trong lô và so từng ký tự với nguồn; thông báo lỗi luôn có file, id, số bước, mỗi nhánh có test.
+- Schema chặt (`strictObject`, chuỗi không rỗng, `illustration` chỉ trong `assets/`, kiểm id trùng); `validateCatalog` báo theo id bài.
