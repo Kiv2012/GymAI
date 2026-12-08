@@ -80,10 +80,50 @@ export function missingTranslations(source: readonly RawExercise[], stepsVi: Ste
   return source.filter((r) => !hasCuratedSteps(r.id) && !stepsVi.has(r.id)).map((r) => r.id);
 }
 
+/**
+ * Các khoá ở cấp ngoài cùng của một object JSON, theo thứ tự xuất hiện, kể cả khoá trùng.
+ * Cần vì JSON.parse âm thầm giữ bản sau cùng khi một id lặp lại, làm mất bản dịch đã duyệt.
+ */
+function topLevelKeys(text: string): string[] {
+  const keys: string[] = [];
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (start >= 0) {
+      if (ch === '\\') i++;
+      else if (ch === '"') {
+        const literal = text.slice(start, i + 1);
+        if (depth === 1 && /^\s*:/.test(text.slice(i + 1)))
+          keys.push(JSON.parse(literal) as string);
+        start = -1;
+      }
+    } else if (ch === '"') start = i;
+    else if (ch === '{' || ch === '[') depth++;
+    else if (ch === '}' || ch === ']') depth--;
+  }
+  return keys;
+}
+
+function parseBatch(file: string, text: string): unknown {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error(`${file}: JSON lỗi: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  const counts = new Map<string, number>();
+  for (const key of topLevelKeys(text)) counts.set(key, (counts.get(key) ?? 0) + 1);
+  for (const [key, count] of counts) {
+    if (count > 1) throw new Error(`${file}: id ${key} xuất hiện ${count} lần`);
+  }
+  return data;
+}
+
 /** Đọc mọi file lo-*.json trong thư mục, theo thứ tự tên. */
 export function readBatches(dir: string): Batch[] {
   return readdirSync(dir)
     .filter((f) => /^lo-\d+\.json$/.test(f))
     .sort()
-    .map((file) => ({ file, data: JSON.parse(readFileSync(join(dir, file), 'utf8')) as unknown }));
+    .map((file) => ({ file, data: parseBatch(file, readFileSync(join(dir, file), 'utf8')) }));
 }

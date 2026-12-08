@@ -142,4 +142,28 @@ describe('readBatches', () => {
       { file: 'lo-02.json', data: { B: { en: ['b'], vi: ['bê'] } } },
     ]);
   });
+
+  it('một id xuất hiện hai lần trong cùng một file lô thì báo lỗi', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ban-dich-'));
+    writeFileSync(
+      join(dir, 'lo-01.json'),
+      '{"A":{"en":["a"],"vi":["a"]},"B":{"en":["b"],"vi":["b"]},"A":{"en":["a"],"vi":["á"]}}',
+    );
+    expect(() => readBatches(dir)).toThrow('lo-01.json: id A xuất hiện 2 lần');
+  });
+
+  it('khoá trùng ở cấp sâu hơn hay trong chuỗi không bị tính là id trùng', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ban-dich-'));
+    writeFileSync(
+      join(dir, 'lo-01.json'),
+      '{"A":{"en":["\\"A\\":"],"vi":["A"]},"B":{"en":["A"],"vi":["b"]}}',
+    );
+    expect(readBatches(dir)).toHaveLength(1);
+  });
+
+  it('file lô không phải JSON hợp lệ thì báo kèm tên file', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ban-dich-'));
+    writeFileSync(join(dir, 'lo-07.json'), '{"A": {"en": ["a"] "vi": ["a"]}}');
+    expect(() => readBatches(dir)).toThrow(/^lo-07\.json: JSON lỗi:/);
+  });
 });
