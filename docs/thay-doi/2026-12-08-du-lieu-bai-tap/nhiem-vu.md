@@ -102,7 +102,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test catalog`. Mong đợi: passed
   - Commit: `feat(du-lieu): ghép danh mục và serialize ổn định`
 
-- [ ] **10. Đối chiếu với bản web**
+- [x] **10. Đối chiếu với bản web**
   - File: script đối chiếu đặt trong scratchpad (ngoài repo, vì chạy code của bundle), kết quả ghi vào "Lệch kế hoạch" và sau này vào `bao-cao.md`
   - Cách làm: tách các hàm làm giàu và bảng hằng của bundle, chạy trong Node với `tn` = false rồi = true. Sinh kết quả tham chiếu cho 889 bài, so từng trường với `buildCatalog` (phần `vi` chỉ so ở chỗ bundle đã có bản Việt). Nếu không tách chạy được: đối chiếu tay 20 bài đại diện trên bản web, đủ mọi nhánh quy tắc
   - Test (YC-04, YC-05): số bài lệch = 0. Mỗi chỗ lệch phải sửa, kèm một test hồi quy trong nhiệm vụ tương ứng
@@ -214,3 +214,5 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 8. **NV8, tên cardio tiếng Việt (chủ dự án chọn 2026-12-08):** bản web dịch tên 10 hoạt động cardio ("Running" → "Chạy bộ"). Schema thêm trường tuỳ chọn `nameVi`, chỉ có ở 10 hoạt động này; tên các bài khác vẫn giữ tiếng Anh như đề xuất.
 9. **NV8, bài viết tay không cần dịch thêm:** trong 41 bài viết tay, đúng 29 bài có nội dung chữ và cả 29 đều có bản Việt trong bundle (khớp số bước, số lỗi, có/không có cách thở). 12 bài còn lại chỉ ghi đè tên hoặc gợi ý. Vì vậy phần "bản vi cho 12 bài viết tay còn thiếu" ở NV12 không còn cần.
 10. **NV8, cách tạo `curated.ts`/`extras.ts`:** sinh một lần từ bundle bằng công cụ trong scratchpad (bảng `Sh`/`b6`, từ điển gộp, kết quả `K6`/`V6`), rồi format bằng Prettier. Đầu file ghi rõ nguồn và từ nay sửa trực tiếp, không sinh lại. Hai file dài 3.273 dòng, chủ yếu là nội dung song ngữ. Phần kiểm "id bài viết tay có trong nguồn thô" chuyển sang NV14 (test file dữ liệu đã sinh), vì repo không lưu dữ liệu thô.
+11. **NV10, kết quả đối chiếu toàn bộ:** chạy `buildCatalog` trên dữ liệu nguồn ghim commit, so từng trường với tham chiếu sinh từ bundle cho 889 bài (en; vi ở mọi chỗ bundle có bản Việt; tên cardio tiếng Việt so với từ điển của web). Kết quả: **0 bài lệch / 889**, trừ phần bước của 7 bài nói dưới đây, khác bản web có chủ đích.
+12. **NV10, 7 bài nguồn lỗi phần bước (chủ dự án chọn 2026-12-08):** free-exercise-db có 2 bài chứa một bước là chuỗi rỗng (`Barbell_Squat_To_A_Bench`, `Clean`) và 5 bài không có bước nào (`Iron_Cross`, `One-Arm_Kettlebell_Swings`, `Push_Press`, `Side_Bridge`, `Side_Jackknife`). Bản web để nguyên (hiện bước trống hoặc không có hướng dẫn). Ở đây: `buildCatalog` bỏ bước rỗng (bản dịch đếm theo các bước còn lại), và báo lỗi nếu bài không viết tay mà không còn bước nào; 5 bài kia được viết bổ sung 4 bước song ngữ trong `curated.ts` (ghi chú "viết bổ sung"). Schema giữ ràng buộc ít nhất 1 bước, mỗi bước có chữ. **Cần chủ dự án đọc lại 5 bài này cùng lô dịch mẫu ở NV11.**

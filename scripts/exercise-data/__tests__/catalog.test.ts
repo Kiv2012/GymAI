@@ -85,6 +85,20 @@ describe('buildCatalog', () => {
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
   });
 
+  it('bỏ bước rỗng của nguồn; bản dịch chỉ cần khớp các bước có chữ', () => {
+    const zottman = build(
+      [raw({ instructions: ['Stand up.', '', '  ', 'Curl the weights.'] })],
+      new Map([['Zottman_Curl', zottmanVi]]),
+    ).exercises.find((e) => e.id === 'Zottman_Curl');
+    expect(zottman?.steps.map((s) => s.text.en)).toEqual(['Stand up.', 'Curl the weights.']);
+  });
+
+  it('báo id khi bài không viết tay mà nguồn không có bước nào', () => {
+    expect(() => build([raw({ instructions: [''] })], new Map([['Zottman_Curl', []]]))).toThrow(
+      /Zottman_Curl.*không có bước/,
+    );
+  });
+
   it('báo id khi thiếu bản dịch bước', () => {
     expect(() => build([raw()], new Map())).toThrow(/Zottman_Curl.*bản dịch/);
   });

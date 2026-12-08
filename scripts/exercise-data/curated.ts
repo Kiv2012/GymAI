@@ -1,6 +1,8 @@
 // SINH TỰ ĐỘNG từ bundle web FitTrack (bảng bài viết tay `Sh` và bản tiếng Việt `b6`).
 // Nội dung thuộc chủ dự án. Sửa nội dung trực tiếp ở đây; không còn sinh lại từ bundle.
 // 41 bài: 29 bài có nội dung hướng dẫn viết tay, 12 bài chỉ ghi đè tên hoặc gợi ý.
+// Thêm bước viết tay cho 5 bài mà nguồn không có bước nào (Iron_Cross, One-Arm_Kettlebell_Swings,
+// Push_Press, Side_Bridge, Side_Jackknife); các mục này ghi chú "viết bổ sung".
 import type {
   ExerciseStep,
   LocalizedText,
@@ -1225,6 +1227,35 @@ export const CURATED: Record<string, CuratedOverride> = {
       reps: '8–10',
     },
   },
+  // Nguồn không có bước nào: viết bổ sung (không có trong FitTrack).
+  Iron_Cross: {
+    steps: [
+      {
+        text: {
+          en: 'Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides with palms facing in.',
+          vi: 'Đứng hai chân rộng bằng vai, mỗi tay cầm một tạ đơn để dọc thân, lòng bàn tay hướng vào trong.',
+        },
+      },
+      {
+        text: {
+          en: 'Push your hips back and squat down while raising the dumbbells straight in front of you to shoulder height.',
+          vi: 'Đẩy hông ra sau và hạ người xuống tư thế squat, đồng thời nâng thẳng tạ ra phía trước tới ngang vai.',
+        },
+      },
+      {
+        text: {
+          en: 'At the bottom, open your arms out to the sides, keeping them straight and at shoulder height, to form a cross.',
+          vi: 'Ở điểm thấp nhất, mở rộng hai tay sang hai bên, giữ tay thẳng và ngang vai, tạo thành hình chữ thập.',
+        },
+      },
+      {
+        text: {
+          en: 'Bring your arms back to the front, then stand up while lowering the dumbbells to your sides. Repeat.',
+          vi: 'Đưa tay về phía trước, rồi đứng lên đồng thời hạ tạ về hai bên thân. Lặp lại.',
+        },
+      },
+    ],
+  },
   Leg_Extensions: {
     name: 'Leg Extension',
     equipmentLabel: {
@@ -1441,6 +1472,33 @@ export const CURATED: Record<string, CuratedOverride> = {
   },
   'One-Arm_Kettlebell_Swings': {
     name: 'Kettlebell Swing (one arm)',
+    // Nguồn không có bước nào: viết bổ sung (FitTrack chỉ ghi đè tên).
+    steps: [
+      {
+        text: {
+          en: 'Stand with your feet slightly wider than shoulder-width and a kettlebell on the floor in front of you.',
+          vi: 'Đứng hai chân rộng hơn vai một chút, đặt tạ ấm trên sàn phía trước.',
+        },
+      },
+      {
+        text: {
+          en: 'Hinge at the hips with a flat back, grab the handle with one hand and hike the kettlebell back between your legs.',
+          vi: 'Gập hông, giữ lưng thẳng, một tay nắm quai tạ và đưa tạ ra sau giữa hai chân.',
+        },
+      },
+      {
+        text: {
+          en: 'Drive your hips forward forcefully to swing the kettlebell up to chest height, keeping the arm relaxed.',
+          vi: 'Đẩy hông ra trước thật mạnh để tạ văng lên ngang ngực; tay chỉ giữ tạ, không kéo bằng tay.',
+        },
+      },
+      {
+        text: {
+          en: 'Let the kettlebell fall back between your legs, hinging at the hips, and go straight into the next rep. Switch hands after the set.',
+          vi: 'Để tạ rơi về giữa hai chân, gập hông theo, rồi chuyển ngay sang lần tiếp theo. Hết hiệp thì đổi tay.',
+        },
+      },
+    ],
   },
   Plank: {
     name: 'Plank',
@@ -1593,6 +1651,35 @@ export const CURATED: Record<string, CuratedOverride> = {
       restSec: 120,
       reps: '6–10',
     },
+  },
+  // Nguồn không có bước nào: viết bổ sung (không có trong FitTrack).
+  Push_Press: {
+    steps: [
+      {
+        text: {
+          en: 'Rest a barbell on the front of your shoulders with a grip slightly wider than shoulder-width, feet hip-width apart.',
+          vi: 'Đặt thanh đòn trước vai, nắm rộng hơn vai một chút, hai chân rộng bằng hông.',
+        },
+      },
+      {
+        text: {
+          en: 'Keeping your torso upright, dip a short distance by bending your knees slightly.',
+          vi: 'Giữ thân thẳng, khuỵu gối nhẹ để hạ người một đoạn ngắn.',
+        },
+      },
+      {
+        text: {
+          en: 'Drive up through your legs explosively and use that momentum to press the bar overhead until your arms are locked out.',
+          vi: 'Đạp chân bật lên thật nhanh và tận dụng đà đó để đẩy thanh đòn lên quá đầu tới khi duỗi thẳng tay.',
+        },
+      },
+      {
+        text: {
+          en: 'Lower the bar back to your shoulders under control, absorbing it with a slight knee bend. Repeat.',
+          vi: 'Hạ thanh đòn về vai có kiểm soát, khuỵu gối nhẹ để đỡ lực. Lặp lại.',
+        },
+      },
+    ],
   },
   Pushups: {
     name: 'Push-up',
@@ -1822,6 +1909,64 @@ export const CURATED: Record<string, CuratedOverride> = {
       restSec: 90,
       reps: '10–12',
     },
+  },
+  // Nguồn không có bước nào: viết bổ sung (không có trong FitTrack).
+  Side_Bridge: {
+    steps: [
+      {
+        text: {
+          en: 'Lie on your side with your legs straight, propped up on your forearm with the elbow directly under the shoulder.',
+          vi: 'Nằm nghiêng, hai chân duỗi thẳng, chống người trên cẳng tay, khuỷu tay đặt ngay dưới vai.',
+        },
+      },
+      {
+        text: {
+          en: 'Lift your hips off the floor so your body forms a straight line from head to feet.',
+          vi: 'Nâng hông khỏi sàn để thân người tạo thành một đường thẳng từ đầu tới chân.',
+        },
+      },
+      {
+        text: {
+          en: 'Hold the position, keeping your abs tight and breathing steadily.',
+          vi: 'Giữ tư thế, siết bụng và thở đều.',
+        },
+      },
+      {
+        text: {
+          en: 'Lower your hips back to the floor, then repeat on the other side.',
+          vi: 'Hạ hông xuống sàn, rồi làm bên còn lại.',
+        },
+      },
+    ],
+  },
+  // Nguồn không có bước nào: viết bổ sung (không có trong FitTrack).
+  Side_Jackknife: {
+    steps: [
+      {
+        text: {
+          en: 'Lie on your side with your legs straight and stacked, lower arm on the floor for support and upper hand behind your head.',
+          vi: 'Nằm nghiêng, hai chân duỗi thẳng chồng lên nhau, tay dưới đặt trên sàn để giữ thăng bằng, tay trên đặt sau đầu.',
+        },
+      },
+      {
+        text: {
+          en: 'Contract your obliques to raise your legs and upper torso toward each other, keeping the legs together.',
+          vi: 'Siết cơ liên sườn để nâng đồng thời hai chân và phần thân trên về phía nhau, giữ hai chân khép.',
+        },
+      },
+      {
+        text: {
+          en: 'Pause briefly at the top, then lower back to the start under control.',
+          vi: 'Dừng một nhịp ở điểm cao nhất, rồi hạ về vị trí ban đầu có kiểm soát.',
+        },
+      },
+      {
+        text: {
+          en: 'Complete the set, then repeat on the other side.',
+          vi: 'Làm hết hiệp, rồi đổi sang bên còn lại.',
+        },
+      },
+    ],
   },
   Side_Lateral_Raise: {
     name: 'Dumbbell Lateral Raise',

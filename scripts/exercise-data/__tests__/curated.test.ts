@@ -7,9 +7,23 @@ import { CURATED } from '../curated.ts';
 describe('CURATED', () => {
   const entries = Object.entries(CURATED);
 
-  it('có 41 bài viết tay, 29 bài có nội dung hướng dẫn', () => {
-    expect(entries).toHaveLength(41);
+  it('có 41 bài của FitTrack và 4 bài bổ sung bước; 29 bài có nội dung hướng dẫn', () => {
+    expect(entries).toHaveLength(45);
     expect(entries.filter(([, o]) => o.description)).toHaveLength(29);
+  });
+
+  it('5 bài mà nguồn không có bước nào đều có bước viết tay song ngữ', () => {
+    for (const id of [
+      'Iron_Cross',
+      'One-Arm_Kettlebell_Swings',
+      'Push_Press',
+      'Side_Bridge',
+      'Side_Jackknife',
+    ]) {
+      expect({ id, steps: CURATED[id]?.steps?.length ?? 0 }).toEqual({ id, steps: 4 });
+    }
+    expect(CURATED.One_Arm_Kettlebell_Swings).toBeUndefined();
+    expect(CURATED['One-Arm_Kettlebell_Swings']?.name).toBe('Kettlebell Swing (one arm)');
   });
 
   it('bench press ghi đè tên, dụng cụ và bước có tiêu đề song ngữ', () => {

@@ -25,14 +25,19 @@ function enrich(raw: RawExercise, stepsVi: StepsVi): Exercise {
 
   let steps = curated.steps;
   if (!steps) {
+    // Nguồn có vài bước là chuỗi rỗng: bỏ đi; bản dịch đếm theo các bước còn lại.
+    const instructions = raw.instructions.filter((s) => s.trim());
+    if (instructions.length === 0) {
+      throw new Error(`Bài ${raw.id}: nguồn không có bước nào, cần viết bước trong curated.ts.`);
+    }
     const vi = stepsVi.get(raw.id);
     if (!vi) throw new Error(`Bài ${raw.id} chưa có bản dịch các bước.`);
-    if (vi.length !== raw.instructions.length) {
+    if (vi.length !== instructions.length) {
       throw new Error(
-        `Bài ${raw.id}: bản dịch có ${vi.length} bước, bản gốc có ${raw.instructions.length} bước.`,
+        `Bài ${raw.id}: bản dịch có ${vi.length} bước, bản gốc có ${instructions.length} bước.`,
       );
     }
-    steps = raw.instructions.map((en, i) => ({ text: { en, vi: vi[i] ?? '' } }));
+    steps = instructions.map((en, i) => ({ text: { en, vi: vi[i] ?? '' } }));
   }
 
   const breathing = curated.breathing ?? breathingOf(kind);
