@@ -16,6 +16,7 @@ import { spacing } from '@/theme';
 
 import { Chip, ChipRow, type ChipOption } from '../components/ChipRow';
 import { ExerciseRow } from '../components/ExerciseRow';
+import { FilterSheet } from '../components/FilterSheet';
 import { SearchBar } from '../components/SearchBar';
 import {
   EMPTY_FILTERS,
@@ -46,6 +47,7 @@ const groupOptions = MUSCLE_GROUPS.map((g) => ({ key: g, label: MUSCLE_GROUP_LAB
 export function ExercisesScreen() {
   const router = useRouter();
   const [filters, setFilters] = useState<ExerciseFilters>(EMPTY_FILTERS);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const update = (patch: Partial<ExerciseFilters>) => setFilters((f) => ({ ...f, ...patch }));
 
   const results = filterExercises(exercises, searchIndex, filters);
@@ -109,6 +111,11 @@ export function ExercisesScreen() {
             selected={filters.compoundOnly}
             onPress={() => update({ compoundOnly: !filters.compoundOnly })}
           />
+          <Chip
+            label={strings.filterButton(filters.equipment.length + filters.levels.length)}
+            selected={filters.equipment.length + filters.levels.length > 0}
+            onPress={() => setSheetOpen(true)}
+          />
         </View>
       </View>
       <FlashList
@@ -121,6 +128,15 @@ export function ExercisesScreen() {
             {strings.empty}
           </ThemedText>
         }
+      />
+      <FilterSheet
+        visible={sheetOpen}
+        initial={{ equipment: filters.equipment, levels: filters.levels }}
+        onApply={(sheet) => {
+          update(sheet);
+          setSheetOpen(false);
+        }}
+        onClose={() => setSheetOpen(false)}
       />
     </Screen>
   );

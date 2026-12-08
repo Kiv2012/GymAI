@@ -145,3 +145,76 @@ describe('thư viện bài tập: tìm kiếm và chip lọc (YC-12, YC-13)', ()
     expect(screen.queryByRole('button', { name: 'Xoá lọc' })).toBeNull();
   });
 });
+
+describe('thư viện bài tập: bảng lọc dụng cụ và độ khó (YC-13)', () => {
+  const openSheet = () => fireEvent.press(screen.getByRole('button', { name: /^Bộ lọc/ }));
+
+  it('chọn Tạ đơn và Người mới rồi "Áp dụng" thì chỉ còn bài khớp, nút hiện số bộ lọc', async () => {
+    await openLibrary();
+    expect(screen.getByRole('button', { name: 'Bộ lọc' })).toBeOnTheScreen();
+
+    await openSheet();
+    await fireEvent.press(chip('Tạ đơn'));
+    await fireEvent.press(chip('Người mới'));
+    expect(chip('Tạ đơn')).toBeSelected();
+    await fireEvent.press(chip('Áp dụng'));
+
+    const expected = countFor({ equipment: ['Dumbbells'], levels: ['Beginner'] });
+    expect(screen.getByText(`${expected} bài`)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Bộ lọc (2)' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Áp dụng' })).toBeNull();
+  });
+
+  it('chọn nhiều dụng cụ thì kết hợp theo OR', async () => {
+    await openLibrary();
+
+    await openSheet();
+    await fireEvent.press(chip('Tạ đơn'));
+    await fireEvent.press(chip('Thanh đòn'));
+    await fireEvent.press(chip('Áp dụng'));
+
+    const expected = countFor({ equipment: ['Dumbbells', 'Barbell'] });
+    expect(screen.getByText(`${expected} bài`)).toBeOnTheScreen();
+  });
+
+  it('"Xoá" trong bảng bỏ bộ lọc dụng cụ và độ khó', async () => {
+    await openLibrary();
+    await openSheet();
+    await fireEvent.press(chip('Tạ đơn'));
+    await fireEvent.press(chip('Áp dụng'));
+
+    await openSheet();
+    expect(chip('Tạ đơn')).toBeSelected();
+    await fireEvent.press(chip('Xoá'));
+
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Bộ lọc' })).toBeOnTheScreen();
+  });
+
+  it('đóng bảng mà không áp dụng thì giữ bộ lọc cũ', async () => {
+    await openLibrary();
+    await openSheet();
+    await fireEvent.press(chip('Tạ đơn'));
+    await fireEvent.press(chip('Áp dụng'));
+
+    await openSheet();
+    await fireEvent.press(chip('Nâng cao'));
+    await fireEvent.press(chip('Đóng'));
+
+    expect(screen.getByText(`${countFor({ equipment: ['Dumbbells'] })} bài`)).toBeOnTheScreen();
+    await openSheet();
+    expect(chip('Nâng cao')).not.toBeSelected();
+  });
+
+  it('"Xoá lọc" ngoài màn hình cũng bỏ bộ lọc trong bảng', async () => {
+    await openLibrary();
+    await openSheet();
+    await fireEvent.press(chip('Cáp'));
+    await fireEvent.press(chip('Áp dụng'));
+
+    await fireEvent.press(chip('Xoá lọc'));
+
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Bộ lọc' })).toBeOnTheScreen();
+  });
+});

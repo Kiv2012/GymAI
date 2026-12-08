@@ -12,4 +12,11 @@ export const strings = {
   kindRow: 'Loại bài',
   groupRow: 'Nhóm cơ',
   subGroupRow: 'Nhóm cơ con',
+  filterButton: (active: number) => (active > 0 ? `Bộ lọc (${active})` : 'Bộ lọc'),
+  sheetTitle: 'Dụng cụ và độ khó',
+  equipment: 'Dụng cụ',
+  level: 'Độ khó',
+  apply: 'Áp dụng',
+  reset: 'Xoá',
+  close: 'Đóng',
 } as const;

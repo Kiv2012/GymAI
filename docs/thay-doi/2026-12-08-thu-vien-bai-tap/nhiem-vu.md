@@ -80,7 +80,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test __tests__/app/exercises`. Mong đợi: passed
   - Commit: `feat(thu-vien): tìm kiếm và chip lọc`
 
-- [ ] **7. Bảng lọc dụng cụ và độ khó**
+- [x] **7. Bảng lọc dụng cụ và độ khó**
   - File: `components/FilterSheet.tsx`, `screens/ExercisesScreen.tsx`, test
   - Test (YC-13):
     - mở bảng, chọn Tạ đơn và Cơ bản, "Áp dụng" thì danh sách chỉ còn bài khớp;
@@ -149,3 +149,8 @@ Bố cục file dự kiến:
    - Test giao diện kiểm số đếm của "nguc" so với hàm lọc. Riêng việc "còn bench press" thì dùng "nguc bench", vì bench press nằm ngoài vùng FlashList render trong Jest. Test logic `search.test.ts` đã kiểm trên toàn bộ kết quả.
    - Lỗi phát hiện trong lúc làm: màn hình import giá trị `KINDS`/`MUSCLE_GROUPS` từ `schema.ts`, nên zod bị kéo vào bundle app. Đã thêm test hồi quy `bundle.test.ts` (đỏ trước khi sửa), rồi sửa bằng cách lấy khoá từ bảng nhãn trong `labels.ts`. Test cũ chỉ canh module `exercise-catalog`.
    - Chip "Xoá lọc" đặt cạnh dòng đếm.
+6. **NV7:**
+   - Nhãn độ khó thật là "Người mới", "Trung bình", "Nâng cao" (theo `labels.ts`). Test dùng "Người mới" thay cho "Cơ bản" mà nhiệm vụ ghi.
+   - Nút mở bảng là chip "Bộ lọc", có thêm "(n)" khi đang chọn n giá trị dụng cụ hoặc độ khó.
+   - Bảng có thêm nút "Đóng" (và nút Back của Android) để đóng mà không áp dụng.
+   - Nội dung bảng chỉ dựng khi mở, nên bản nháp luôn bắt đầu từ bộ lọc đang áp dụng.
