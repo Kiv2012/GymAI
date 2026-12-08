@@ -1,12 +1,12 @@
 # Đề xuất: Dữ liệu bài tập (Mốc 2)
 
-- **Trạng thái:** Đã làm
+- **Trạng thái:** Xong (xác nhận 2026-12-08)
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa (khối lượng dữ liệu dịch lớn, nhưng code chỉ gồm một script và một module đọc dữ liệu)
 - **Miền đặc tả:** `docs/dac-ta/thu-vien-bai-tap/dac-ta.md` (miền mới, tạo ở `/hoan-tat`)
 - **Người đề xuất:** AI (Claude), ngày 2026-12-08
-- **Liên quan:** [lo-trinh.md](../../lo-trinh.md) mốc 2 và mục Nợ kỹ thuật; [ADR 0002](../../quyet-dinh/0002-chon-stack.md); [kien-truc.md](../../kien-truc.md) mục Dữ liệu; bài học [kiểm bản quyền ảnh](../../bai-hoc/2026-12-08-kiem-ban-quyen-anh-truoc-khi-dung.md)
+- **Liên quan:** [lo-trinh.md](../../../lo-trinh.md) mốc 2 và mục Nợ kỹ thuật; [ADR 0002](../../../quyet-dinh/0002-chon-stack.md); [kien-truc.md](../../../kien-truc.md) mục Dữ liệu; bài học [kiểm bản quyền ảnh](../../../bai-hoc/2026-12-08-kiem-ban-quyen-anh-truoc-khi-dung.md)
 - **Phụ thuộc:** thay đổi `chore/cong-chat-luong` (4 mục nợ kỹ thuật về lint và test) phải merge trước, để code của mốc này được lint đầy đủ ngay từ đầu.
 
 ## Vì sao

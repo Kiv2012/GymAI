@@ -37,9 +37,9 @@ Nếu đưa FitTrack thành app Android có tài khoản và đồng bộ, ghi b
 ## Tính năng cốt lõi (MVP: toàn bộ năng lực của bản web, thêm tài khoản và đồng bộ)
 
 1. **Thư viện bài tập:**
-   - 739 bài, tìm kiếm, lọc theo nhóm cơ, dụng cụ, độ khó, loại (Strength/Cardio/Mobility), compound;
+   - 889 bài, song ngữ Anh–Việt, tìm kiếm, lọc theo nhóm cơ, dụng cụ, độ khó, loại (Strength/Cardio/Mobility), compound;
    - bản đồ cơ thể trước/sau để chọn nhóm cơ;
-   - trang chi tiết có ảnh, cơ chính và cơ phụ, các bước thực hiện, cách thở, lỗi thường gặp, an toàn, bài tương tự.
+   - trang chi tiết có ảnh minh hoạ (tự vẽ hoặc đặt vẽ), cơ chính và cơ phụ, các bước thực hiện, cách thở, lỗi thường gặp, an toàn, bài tương tự.
 2. **Routine và lịch tuần:**
    - routine mẫu (Push/Pull/Leg/Upper Power/Full Body/Zone 2 Cardio);
    - tạo và sửa routine;

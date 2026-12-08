@@ -50,21 +50,25 @@ app/                     # Expo Router: chỉ re-export screen, mỏng
 __tests__/app/           # test route (không đặt trong app/)
 src/
   features/{home,workout,exercises,progress,profile}/screens/   # đang là màn hình giữ chỗ
-  features/auth/  db/  sync/  lib/                               # thư mục giữ chỗ (.gitkeep)
+  features/auth/  db/  sync/                                     # thư mục giữ chỗ (.gitkeep)
+  lib/exercise-catalog/  # schema Zod, nhãn en/vi, API getExercises/getExerciseById (đọc JSON tĩnh)
   components/ui/         # Screen, ThemedText, Button, MessageScreen, ComingSoon, ErrorFallback
   theme/                 # tokens sáng/tối, useTheme, navigationTheme
   test-utils/            # helper test (không tính độ phủ)
 assets/images/           # icon, splash (mặc định của template)
+assets/data/exercises.json   # danh mục 889 bài song ngữ, file sinh ra (có commit)
+scripts/exercise-data/   # script Node sinh danh mục: tải nguồn ghim, quy tắc FitTrack, bản dịch (ban-dich/)
 eas.json  app.config.ts  eslint.config.js  jest.config.js
 ```
 
-Dự kiến thêm: `assets/data/exercises.json`, `supabase/{migrations,functions}/`, `scripts/`, các route `exercise/[id]`, `workout/session`.
+Dự kiến thêm: `supabase/{migrations,functions}/`, các route `exercise/[id]`, `workout/session`.
 
 ## Các module chính
 
 | Module | Trách nhiệm | Thư mục | Phụ thuộc vào |
 |---|---|---|---|
-| exercises | Danh sách, lọc, bản đồ cơ, chi tiết bài | `src/features/exercises` | dữ liệu tĩnh |
+| exercises | Danh sách, lọc, bản đồ cơ, chi tiết bài | `src/features/exercises` | `src/lib/exercise-catalog` |
+| exercise-catalog | Kiểu `Exercise`, nhãn en/vi, đọc danh mục tĩnh (không gọi mạng, không nạp zod lúc chạy) | `src/lib/exercise-catalog` | `assets/data/exercises.json` |
 | routines | Routine, routine mẫu, kế hoạch tuần | `src/features/routines` | db, exercises (qua id) |
 | workout | Phiên tập, ghi set, đồng hồ nghỉ, nhắc lịch | `src/features/workout` | db, notifications |
 | progress | Số đo, 1RM, thống kê, lịch, ảnh tiến độ | `src/features/progress` | db, Storage |
@@ -83,8 +87,9 @@ Dự kiến thêm: `assets/data/exercises.json`, `supabase/{migrations,functions
 ## Dữ liệu
 
 - **Tĩnh, chỉ đọc:**
-  - `Exercise` và `Muscle`, lấy từ `/data/exercises.json` của bản web cũ;
-  - ảnh bài tập lấy từ free-exercise-db và được cache trên máy.
+  - danh mục `Exercise` (889 bài, song ngữ en/vi) trong `assets/data/exercises.json`;
+  - file này sinh bằng `pnpm data:exercises` từ JSON của free-exercise-db (ghim commit, kiểm SHA-256), quy tắc và bài viết tay của FitTrack, cùng bản dịch trong `scripts/exercise-data/ban-dich/`;
+  - không có ảnh bài tập: trường `illustration` để trống, chờ ảnh tự vẽ hoặc đặt vẽ.
 - **Của người dùng** (Postgres + SQLite):
   - `profile`, `routine`, `routine_exercise`, `weekly_plan`, `workout`, `workout_set`, `measurement`, `progress_photo`;
   - bảng nào cũng có `id` (UUID tạo ở client), `user_id`, `updated_at`, `deleted_at` (xóa mềm để đồng bộ).
@@ -95,7 +100,7 @@ Dự kiến thêm: `assets/data/exercises.json`, `supabase/{migrations,functions
 | Dịch vụ | Dùng để | Cấu hình (biến môi trường) |
 |---|---|---|
 | Supabase | Auth, DB, Storage, Functions | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` |
-| free-exercise-db (GitHub raw) | Ảnh bài tập | — |
+| free-exercise-db (GitHub raw) | Dữ liệu thô bài tập, chỉ lúc chạy `pnpm data:exercises` trên máy dev (app không gọi) | — |
 | Sentry | Theo dõi crash | `SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (chỉ dùng trên CI) |
 | AI API (giai đoạn 2) | Đánh giá form, ước tính calo | Chỉ đặt trong secrets của Edge Functions |
 
