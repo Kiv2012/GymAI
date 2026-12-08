@@ -90,7 +90,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test curated extras`. Mong đợi: passed
   - Commit: `feat(du-lieu): bài viết tay, hoạt động cardio và mobility của FitTrack`
 
-- [ ] **9. Ghép danh mục (`buildCatalog`) và serialize ổn định**
+- [x] **9. Ghép danh mục (`buildCatalog`) và serialize ổn định**
   - File: `scripts/exercise-data/catalog.ts`, `scripts/exercise-data/__tests__/catalog.test.ts`
   - Test (YC-02, YC-03, YC-07, YC-08, YC-10):
     - với dữ liệu thô mẫu, kết quả qua schema;
