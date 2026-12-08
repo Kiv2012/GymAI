@@ -66,7 +66,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test classify`. Mong đợi: passed
   - Commit: `feat(du-lieu): nhóm cơ con cho bài strength`
 
-- [ ] **6. Gợi ý set/rep/nghỉ và mô tả sinh theo mẫu**
+- [x] **6. Gợi ý set/rep/nghỉ và mô tả sinh theo mẫu**
   - File: `scripts/exercise-data/recommend.ts`, `scripts/exercise-data/guidance.ts`, test tương ứng
   - Test (YC-05, YC-06):
     - mobility "2–3 × 30–60 s"/30 s; cardio "10–30 min";
