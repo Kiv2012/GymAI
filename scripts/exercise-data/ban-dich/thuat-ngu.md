@@ -156,3 +156,9 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 03 | Cuban_Press | 2 | "move the upper arm 180 degrees" mâu thuẫn với cuối bước | Bỏ "180 độ" (chờ chủ dự án chốt) |
 | 03 | Decline_Dumbbell_Bench_Press | 4 | Hạ tạ "as you breathe out", bước 5 cũng thở ra | "Vừa hít vào vừa từ từ hạ tạ" (chờ chủ dự án chốt) |
 | 03 | Cable_Hammer_Curls_-_Rope_Attachment, Cable_Incline_Pushdown, Cable_Preacher_Curl, Calf_Stretch_Elbows_Against_Wall, Car_Deadlift, Carioca_Quick_Step, Chair_Squat, Chest_Push_with_Run_Release, Clock_Push-Up, Close-Grip_Standing_Barbell_Curl, Crunch_-_Legs_On_Exercise_Ball, Crunches, Decline_Crunch | — | Đơn vị Anh | Đổi sang hệ mét |
+| 07 | One-Arm_Kettlebell_Military_Press_To_The_Side, One-Arm_Kettlebell_Para_Press | 1 | Câu "Clean a kettlebell to your shoulder" lặp hai lần | Dịch một lần |
+| 07 | One-Arm_Kettlebell_Split_Snatch, One_Arm_Dumbbell_Bench_Press | — | Số nhiều "weights/dumbbells" trong bài một tạ | Số ít |
+| 07 | One-Arm_Overhead_Kettlebell_Squats, One-Arm_Side_Laterals, One_Arm_Chin-Up, Overhead_Lat, Overhead_Triceps, Overhead_Slam, Pallof_Press, Pallof_Press_With_Rotation, Plate_Twist, Power_Clean (b6), Power_Jerk, Push_Press_-_Behind_the_Neck, Quick_Leap, Rear_Leg_Raises, Reverse_Band_Bench_Press, Reverse_Band_Deadlift, Reverse_Barbell_Curl | — | Lỗi gõ, thiếu chữ, ngoặc chưa đóng | Dịch theo ý đúng |
+| 07 | One_Arm_Dumbbell_Preacher_Curl | 3 | "Again, remember…" (nhắc đoạn không có trong app) | Bỏ "Again" |
+| 07 | Power_Clean | 23 | "Start over at Phase 1" (app không chia Phase) | "Bắt đầu lại từ bước đầu tiên" |
+| 07 | One-Legged_Cable_Kickback, One_Leg_Barbell_Squat, Pin_Presses, Power_Clean, Power_Stairs, Push-Ups_With_Feet_Elevated, Push-Ups_With_Feet_On_An_Exercise_Ball, Quick_Leap, Recumbent_Bike, Pull_Through | — | Đơn vị Anh | Đổi sang hệ mét |
