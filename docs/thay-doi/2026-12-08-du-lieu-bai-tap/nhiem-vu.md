@@ -129,7 +129,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Mỗi lô một commit: `feat(du-lieu): dịch lô NN`
   - Các lô:
     - [ ] lô 02
-    - [ ] lô 03
+    - [x] lô 03
     - [ ] lô 04
     - [x] lô 05
     - [ ] lô 06

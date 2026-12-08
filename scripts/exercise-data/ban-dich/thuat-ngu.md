@@ -148,3 +148,11 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 10 | Wrist_Circles, Wide_Stance_Stiff_Legs, Weighted_Pull_Ups | — | Lỗi gõ, dấu ngoặc lỗi | Dịch theo ý đúng |
 | 10 | Zercher_Squats | 3 | "any of the three stances discussed in the foot stances section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
 | 10 | Step_Mill, Trail_Running_Walking, Walking_Treadmill, Straight-Arm_Pulldown, Suspended_Reverse_Crunch, Suspended_Split_Squat, Two-Arm_Kettlebell_Jerk, Weighted_Crunches, Wide-Grip_Barbell_Bench_Press, Wide-Grip_Decline_Barbell_Bench_Press, Yoke_Walk | — | Đơn vị Anh | Đổi sang hệ mét |
+| 03 | Cable_Chest_Press, Cable_Deadlifts, Cable_Incline_Pushdown, Cable_Incline_Triceps_Extension, Cable_Preacher_Curl, Cable_Russian_Twists, Cable_Seated_Crunch, Car_Deadlift, Deadlift_with_Chains, Circus_Bell, Clean_Shrug, Clean_and_Jerk, Clean_and_Press, Decline_Dumbbell_Bench_Press (b5) | — | Lỗi gõ, thiếu chữ, dấu thừa | Dịch theo ý đúng |
+| 03 | Cable_Hip_Adduction | 5 | "abduct the hip": bài là khép hông | "khép hông" (chờ chủ dự án chốt) |
+| 03 | Calf_Press_On_The_Leg_Press_Machine | 2 | "as described at the beginning of the chapter" (nhắc sách gốc) | Bỏ phần nhắc |
+| 03 | Clean_from_Blocks | 3 | "end of the third pull": bài chỉ mô tả lần kéo thứ nhất | "khi kết thúc pha kéo" |
+| 03 | Close-Grip_Front_Lat_Pulldown | 6 | Đánh số thừa "6. " | Bỏ |
+| 03 | Cuban_Press | 2 | "move the upper arm 180 degrees" mâu thuẫn với cuối bước | Bỏ "180 độ" (chờ chủ dự án chốt) |
+| 03 | Decline_Dumbbell_Bench_Press | 4 | Hạ tạ "as you breathe out", bước 5 cũng thở ra | "Vừa hít vào vừa từ từ hạ tạ" (chờ chủ dự án chốt) |
+| 03 | Cable_Hammer_Curls_-_Rope_Attachment, Cable_Incline_Pushdown, Cable_Preacher_Curl, Calf_Stretch_Elbows_Against_Wall, Car_Deadlift, Carioca_Quick_Step, Chair_Squat, Chest_Push_with_Run_Release, Clock_Push-Up, Close-Grip_Standing_Barbell_Curl, Crunch_-_Legs_On_Exercise_Ball, Crunches, Decline_Crunch | — | Đơn vị Anh | Đổi sang hệ mét |
