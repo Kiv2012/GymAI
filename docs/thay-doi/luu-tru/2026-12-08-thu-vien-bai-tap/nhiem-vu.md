@@ -166,4 +166,3 @@ Bố cục file dự kiến:
    - `tabBarHideOnKeyboard` cho thanh tab.
 
    Phần đứng yên còn khoảng 165dp. Có test bố cục trong `__tests__/app/exercises.test.tsx`. Riêng `tabBarHideOnKeyboard` chưa có test tự động (Jest không giả lập bàn phím), cần kiểm trên máy thật.
-
