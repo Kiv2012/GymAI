@@ -75,9 +75,24 @@ export function mergeTranslations(
   return stepsVi;
 }
 
-/** Id các bài cần bản dịch mà chưa có (bài viết tay đã có bước song ngữ thì bỏ qua). */
+/** Bài cần bản dịch: không viết tay bước, và nguồn còn ít nhất một bước khác rỗng. */
+function needsTranslation(raw: RawExercise): boolean {
+  return !hasCuratedSteps(raw.id) && sourceSteps(raw).length > 0;
+}
+
+/** Id các bài cần bản dịch mà chưa có. */
 export function missingTranslations(source: readonly RawExercise[], stepsVi: StepsVi): string[] {
-  return source.filter((r) => !hasCuratedSteps(r.id) && !stepsVi.has(r.id)).map((r) => r.id);
+  return source.filter((r) => needsTranslation(r) && !stepsVi.has(r.id)).map((r) => r.id);
+}
+
+/**
+ * Id các bài nguồn không còn bước nào sau khi bỏ bước rỗng, mà chưa có bước viết tay.
+ * Không dịch được (lô yêu cầu ít nhất một bước), phải viết bước trong curated.ts.
+ */
+export function missingSteps(source: readonly RawExercise[]): string[] {
+  return source
+    .filter((r) => !hasCuratedSteps(r.id) && sourceSteps(r).length === 0)
+    .map((r) => r.id);
 }
 
 /**

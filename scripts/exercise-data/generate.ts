@@ -5,7 +5,7 @@ import { dirname } from 'node:path';
 
 import { buildCatalog, serializeCatalog } from './catalog.ts';
 import { fetchRawExercises, SOURCE } from './source.ts';
-import { mergeTranslations, missingTranslations, readBatches } from './translate.ts';
+import { mergeTranslations, missingSteps, missingTranslations, readBatches } from './translate.ts';
 
 type Options = {
   fetch: Parameters<typeof fetchRawExercises>[0]['fetch'];
@@ -22,6 +22,12 @@ export async function generateCatalogFile({
   expectedSha256 = SOURCE.sha256,
 }: Options): Promise<number> {
   const raw = await fetchRawExercises({ fetch, expectedSha256 });
+  const noSteps = missingSteps(raw);
+  if (noSteps.length > 0) {
+    throw new Error(
+      `${noSteps.length} bài nguồn không có bước nào, cần viết bước trong curated.ts: ${noSteps.join(', ')}`,
+    );
+  }
   const stepsVi = mergeTranslations(readBatches(translationsDir), raw);
   const missing = missingTranslations(raw, stepsVi);
   if (missing.length > 0) {

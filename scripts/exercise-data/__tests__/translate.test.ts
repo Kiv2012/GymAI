@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 import { buildCatalog } from '../catalog.ts';
 import type { RawExercise } from '../source.ts';
-import { mergeTranslations, missingTranslations, readBatches } from '../translate.ts';
+import { mergeTranslations, missingSteps, missingTranslations, readBatches } from '../translate.ts';
 
 function raw(id: string, instructions: string[]): RawExercise {
   return {
@@ -129,6 +129,23 @@ describe('missingTranslations', () => {
       'Concentration_Curls',
     ]);
   });
+
+  it('không tính bài nguồn không có bước nào (không dịch được, cần viết bước)', () => {
+    const empty = raw('Iron_Cross_Probe', ['', '  ']);
+    expect(missingTranslations([concentration, empty], new Map())).toEqual(['Concentration_Curls']);
+  });
+});
+
+describe('missingSteps', () => {
+  it('liệt kê bài nguồn không còn bước nào sau khi bỏ bước rỗng, trừ bài viết tay đã có bước', () => {
+    const empty = raw('Iron_Cross_Probe', ['', '  ']);
+    const none = raw('No_Steps_Probe', []);
+    const curated = raw('Push_Press', []);
+    expect(missingSteps([zottman, empty, none, curated])).toEqual([
+      'Iron_Cross_Probe',
+      'No_Steps_Probe',
+    ]);
+  });
 });
 
 describe('readBatches', () => {
@@ -159,6 +176,24 @@ describe('readBatches', () => {
       '{"A":{"en":["\\"A\\":"],"vi":["A"]},"B":{"en":["A"],"vi":["b"]}}',
     );
     expect(readBatches(dir)).toHaveLength(1);
+  });
+
+  it('ký tự thoát và dấu ngoặc trong chuỗi không làm lệch việc đếm id', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ban-dich-'));
+    // Id cấp 1 chứa \" và "}", chuỗi bước chứa "{" và "]": không được sinh id giả hay làm lệch độ sâu.
+    writeFileSync(
+      join(dir, 'lo-01.json'),
+      '{"A\\"}":{"en":["{ ]"],"vi":["a"]},"B":{"en":["b"],"vi":["b"]},"B":{"en":["b"],"vi":["bê"]}}',
+    );
+    expect(() => readBatches(dir)).toThrow('lo-01.json: id B xuất hiện 2 lần');
+    writeFileSync(
+      join(dir, 'lo-01.json'),
+      '{"A\\"}":{"en":["{ ]"],"vi":["a"]},"B":{"en":["b"],"vi":["b"]}}',
+    );
+    expect(readBatches(dir)[0]?.data).toEqual({
+      'A"}': { en: ['{ ]'], vi: ['a'] },
+      B: { en: ['b'], vi: ['b'] },
+    });
   });
 
   it('file lô không phải JSON hợp lệ thì báo kèm tên file', () => {

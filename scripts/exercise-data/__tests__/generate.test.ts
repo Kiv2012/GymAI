@@ -82,6 +82,20 @@ describe('generateCatalogFile', () => {
     );
   });
 
+  it('bài nguồn không có bước nào thì báo cần viết bước trong curated.ts, không báo thiếu bản dịch', async () => {
+    const paths = setup();
+    const emptyBody = JSON.stringify([
+      zottman,
+      { ...zottman, id: 'Empty_Probe', instructions: [''] },
+    ]);
+    const emptySha = createHash('sha256').update(emptyBody).digest('hex');
+    const emptyFetch = () =>
+      Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(emptyBody) });
+    await expect(
+      generateCatalogFile({ fetch: emptyFetch, expectedSha256: emptySha, ...paths }),
+    ).rejects.toThrow('1 bài nguồn không có bước nào, cần viết bước trong curated.ts: Empty_Probe');
+  });
+
   it('đổi tên file lỗi thì không bỏ lại file .tmp', async () => {
     const paths = setup();
     // outFile là một thư mục: ghi file tạm được nhưng đổi tên đè lên thư mục thì lỗi.
