@@ -10,7 +10,7 @@
 | Khung dự án (Mốc 1) | [luu-tru/2026-12-07-khung-du-an](thay-doi/luu-tru/2026-12-07-khung-du-an/) | Xong | 2026-12-08 |
 | Cổng chất lượng (4 mục nợ kỹ thuật), làm trước Mốc 2 | [luu-tru/2026-12-08-cong-chat-luong](thay-doi/luu-tru/2026-12-08-cong-chat-luong/) | Xong | 2026-12-08 |
 | Dữ liệu bài tập (Mốc 2) | [luu-tru/2026-12-08-du-lieu-bai-tap](thay-doi/luu-tru/2026-12-08-du-lieu-bai-tap/) | Xong | 2026-12-08 |
-| Thư viện bài tập (Mốc 3) | [2026-12-08-thu-vien-bai-tap](thay-doi/2026-12-08-thu-vien-bai-tap/) | Đã làm | 2026-12-08 |
+| Thư viện bài tập (Mốc 3) | [2026-12-08-thu-vien-bai-tap](thay-doi/luu-tru/2026-12-08-thu-vien-bai-tap/) | Xong | 2026-12-08 |
 
 ## Sắp làm (theo thứ tự ưu tiên)
 
@@ -38,5 +38,6 @@ Mỗi mốc là một thay đổi cỡ Vừa, đi qua `/de-xuat` → Cổng 1 �
 | Vấn đề | Ảnh hưởng | Ưu tiên |
 |---|---|---|
 | Supabase gói free tạm dừng project sau 7 ngày không hoạt động | App production mất backend | Xử lý trước mốc 13 |
+| `expo export` trên Windows thỉnh thoảng lỗi "Unable to resolve c:\C:\icproject\app\(tabs)\_layout.tsx" (Metro lẫn chữ ổ đĩa c:/C:), chạy lại thì qua | Build trên máy Windows chập chờn; CI (Linux) không bị | Thấp, điều tra khi có thời gian |
 | Ảnh bài tập của free-exercise-db không rõ bản quyền (maintainer: "dùng thì tự chịu rủi ro", yuhonas/free-exercise-db#2). Chủ dự án chốt 2026-12-08: **không dùng ảnh này, tự vẽ hoặc đặt vẽ minh hoạ**. Phần JSON (Unlicense) vẫn dùng được | Rủi ro khiếu nại bản quyền khi lên Google Play | Mốc 2 đã xong: dữ liệu không chứa ảnh, chừa trường `illustration`; còn việc đặt vẽ minh hoạ. Bản đồ cơ dự kiến dùng `react-native-body-highlighter` (MIT) ở Mốc 4 |
 | `scripts/exercise-data/source.ts`: SHA-256 tính trên chuỗi đã giải mã chứ không trên byte; `fetch` không có timeout (đánh giá Mốc 2, mức THẤP) | Nguồn đổi kiểu mã hoá có thể lọt kiểm; mạng treo thì script treo | Thấp, làm khi đụng lại script dữ liệu |
