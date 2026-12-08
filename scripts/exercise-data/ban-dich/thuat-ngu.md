@@ -162,3 +162,9 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 07 | One_Arm_Dumbbell_Preacher_Curl | 3 | "Again, remember…" (nhắc đoạn không có trong app) | Bỏ "Again" |
 | 07 | Power_Clean | 23 | "Start over at Phase 1" (app không chia Phase) | "Bắt đầu lại từ bước đầu tiên" |
 | 07 | One-Legged_Cable_Kickback, One_Leg_Barbell_Squat, Pin_Presses, Power_Clean, Power_Stairs, Push-Ups_With_Feet_Elevated, Push-Ups_With_Feet_On_An_Exercise_Ball, Quick_Leap, Recumbent_Bike, Pull_Through | — | Đơn vị Anh | Đổi sang hệ mét |
+| 09 | Squats_-_With_Bands | 3 | Hạ người "while exhaling", bước 4 cũng thở ra | "Vừa hít vào…" (chờ chủ dự án chốt) |
+| 09 | Smith_Machine_Pistol_Squat, Spider_Curl | — | Ký tự thừa (" 3", " .") ở cuối | Bỏ |
+| 09 | Speed_Squats | 3 | "any of the three stances discussed in the foot stances section" (nhắc sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
+| 09 | Speed_Band_Overhead_Triceps | 1 | "We used an incline bench…" (người viết nói về mình) | "Có thể dùng một ghế dốc…" |
+| 09 | Speed_Band_Overhead_Triceps, Smith_Machine_Hang_Power_Clean, Split_Jerk, Squat_Jerk, Split_Squat_with_Dumbbells, Split_Squats, Standing_Hamstring_and_Calf_Stretch, Snatch_Shrug, Standing_Long_Jump | — | Lỗi gõ, thiếu chữ | Dịch theo ý đúng |
+| 09 | Skating, Stairmaster, Sledgehammer_Swings, Smith_Machine_Bent_Over_Row, Smith_Machine_Leg_Press, Smith_Machine_Pistol_Squat, Smith_Single-Leg_Split_Squat, Squat_with_Plate_Movers, Standing_Cable_Chest_Press, Standing_Dumbbell_Calf_Raise, Standing_Elevated_Quad_Stretch, Standing_Leg_Curl | — | Đơn vị Anh | Đổi sang hệ mét |
