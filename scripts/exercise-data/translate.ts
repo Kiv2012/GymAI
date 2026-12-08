@@ -54,7 +54,12 @@ export function mergeTranslations(
       if (earlier) throw new Error(`${where}: đã dịch ở ${earlier}`);
 
       const original = sourceSteps(raw);
-      if (vi.length !== original.length || en.length !== original.length) {
+      if (en.length !== original.length) {
+        throw new Error(
+          `${where}: bản en trong lô có ${en.length} bước, nguồn có ${original.length} bước (nguồn đã đổi?)`,
+        );
+      }
+      if (vi.length !== original.length) {
         throw new Error(
           `${where}: bản dịch có ${vi.length} bước, bản gốc có ${original.length} bước`,
         );

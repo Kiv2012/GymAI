@@ -58,6 +58,15 @@ describe('mergeTranslations', () => {
     );
   });
 
+  it('bản en trong lô lệch số bước so với nguồn thì báo số bước en, không phải vi', () => {
+    const data = {
+      Zottman_Curl: { en: ['Stand up.'], vi: ['Đứng thẳng.', 'Cuốn tạ lên.'] },
+    };
+    expect(() => mergeTranslations([{ file: 'lo-01.json', data }], source)).toThrow(
+      'lo-01.json, Zottman_Curl: bản en trong lô có 1 bước, nguồn có 2 bước (nguồn đã đổi?)',
+    );
+  });
+
   it('bản en trong lô khác nguồn thì báo lỗi (nguồn đã đổi so với lúc dịch)', () => {
     const data = {
       Zottman_Curl: { en: ['Stand.', 'Curl the weights.'], vi: ['Đứng thẳng.', 'Cuốn tạ lên.'] },

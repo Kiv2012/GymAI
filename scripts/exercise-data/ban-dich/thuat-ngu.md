@@ -11,6 +11,7 @@ Dùng cho mọi lô trong `ban-dich/vi/`. Nhãn của mã (nhóm cơ, dụng c�
 5. **Lỗi rõ ràng của nguồn** (gõ sai, mảnh HTML như `li>`, chú thích sai hiển nhiên) thì sửa ở bản Việt và ghi vào mục "Chỗ sửa so với nguồn" bên dưới. Bản `en` giữ nguyên như nguồn, vì script so `en` với nguồn từng ký tự.
 6. **Tên bài và tên riêng** ("Superman", "Arnold") giữ tiếng Anh. Tên bài khác khi nhắc tới trong bước (ví dụ "dumbbell curl", "power squat") thì dịch nếu đã có trong bảng, không thì giữ tiếng Anh viết thường.
 7. Câu kết chung "Repeat for the recommended amount of repetitions." luôn dịch là **"Lặp lại theo số rep khuyến nghị."**
+8. **Nội dung chuyên môn của nguồn giữ nguyên**, kể cả chỗ có thể tranh luận (ví dụ "không để gối vượt quá mũi chân"). Chỉ sửa lỗi rõ ràng theo quy tắc 5. Chủ dự án chốt khi duyệt lô 01, ngày 2026-12-08.
 
 ## Thuật ngữ
 
@@ -131,5 +132,5 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 01 | Front_Box_Jump | 1 | "should width" (gõ sai) | "rộng bằng vai" |
 | 01 | Knee_Tuck_Jump | 3 | "ensure a good land be re-extending… through be allowing" (câu sai ngữ pháp) | Dịch theo ý: tiếp đất bằng cách duỗi chân rồi để gối gập lại hấp thụ lực |
 | 01 | Seated_Calf_Raise | 1 | "as per the beginning of this chapter" (nhắc tới sách gốc, app không có chương này) | Bỏ phần nhắc |
-| 01 | Front_Barbell_Squat, Smith_Machine_Squat, Barbell_Squat_To_A_Bench | 3–4 | "any of the three stances described in the foot positioning section" (nhắc tới sách gốc) | "bất kỳ thế đứng nào trong ba thế đứng" |
+| 01 | Front_Barbell_Squat, Smith_Machine_Squat, Barbell_Squat_To_A_Bench | 3–4 | "any of the three stances described in the foot positioning section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" (chủ dự án chỉnh khi duyệt, vì app không mô tả "ba thế đứng") |
 | 01 | Running_Treadmill, Rope_Jumping, Front_Box_Jump, Inchworm, Calf_Stretch_Hands_Against_Wall | — | Đơn vị Anh (feet, inch, lb, mph) | Đổi sang hệ mét |

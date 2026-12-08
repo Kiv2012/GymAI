@@ -111,7 +111,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 
 ## Giai đoạn 4: Dịch tiếng Việt
 
-- [ ] **11. Bảng thuật ngữ, cơ chế ghép bản dịch, lô mẫu**
+- [x] **11. Bảng thuật ngữ, cơ chế ghép bản dịch, lô mẫu**
   - File: `scripts/exercise-data/ban-dich/thuat-ngu.md`, `scripts/exercise-data/translate.ts`, `scripts/exercise-data/__tests__/translate.test.ts`, `scripts/exercise-data/ban-dich/vi/lo-01.json` (khoảng 50 bài, đủ các loại)
   - Test (YC-06):
     - ghép bản dịch theo id;
@@ -217,3 +217,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 11. **NV10, kết quả đối chiếu toàn bộ:** chạy `buildCatalog` trên dữ liệu nguồn ghim commit, so từng trường với tham chiếu sinh từ bundle cho 889 bài (en; vi ở mọi chỗ bundle có bản Việt; tên cardio tiếng Việt so với từ điển của web). Kết quả: **0 bài lệch / 889**, trừ phần bước của 7 bài nói dưới đây, khác bản web có chủ đích.
 12. **NV10, 7 bài nguồn lỗi phần bước (chủ dự án chọn 2026-12-08):** free-exercise-db có 2 bài chứa một bước là chuỗi rỗng (`Barbell_Squat_To_A_Bench`, `Clean`) và 5 bài không có bước nào (`Iron_Cross`, `One-Arm_Kettlebell_Swings`, `Push_Press`, `Side_Bridge`, `Side_Jackknife`). Bản web để nguyên (hiện bước trống hoặc không có hướng dẫn). Ở đây: `buildCatalog` bỏ bước rỗng (bản dịch đếm theo các bước còn lại), và báo lỗi nếu bài không viết tay mà không còn bước nào; 5 bài kia được viết bổ sung 4 bước song ngữ trong `curated.ts` (ghi chú "viết bổ sung"). Schema giữ ràng buộc ít nhất 1 bước, mỗi bước có chữ. **Cần chủ dự án đọc lại 5 bài này cùng lô dịch mẫu ở NV11.**
 13. **NV11, định dạng file lô:** mỗi bài trong `lo-XX.json` là `{ "en": [...], "vi": [...] }` thay vì chỉ có `vi`. `en` chép nguyên các bước khác rỗng của nguồn, để người duyệt đọc hai thứ tiếng song song, và để `mergeTranslations` phát hiện khi nguồn đổi so với lúc dịch (so từng ký tự). `mergeTranslations` còn từ chối bản dịch cho bài viết tay đã có bước, và một id được dịch ở hai lô. Quy mô thực tế: 842 bài cần dịch (876 trừ 34 bài viết tay có bước), 3.608 bước. Lô mẫu `lo-01.json` có 51 bài, 220 bước, đủ 7 loại (strength 24, stretching 8, plyometrics 5, powerlifting 4, olympic 4, cardio 4, strongman 2), gồm cả 2 bài nguồn có bước rỗng. Còn 791 bài cho NV12. Các chỗ sửa lỗi nguồn và quy ước đổi sang hệ mét ghi trong `ban-dich/thuat-ngu.md`.
+14. **NV11, chủ dự án duyệt lô mẫu `lo-01.json` và bảng thuật ngữ (2026-12-08)**, kèm 3 điểm, đã làm trước NV12:
+    - câu "bất kỳ thế đứng nào trong ba thế đứng" ở `Front_Barbell_Squat`, `Smith_Machine_Squat`, `Barbell_Squat_To_A_Bench` đổi thành "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" (app không mô tả "ba thế đứng"); cập nhật dòng tương ứng trong `thuat-ngu.md`;
+    - `translate.ts`: khi bản `en` trong lô lệch số bước so với nguồn, thông báo cũ in số bước `vi`. Tách thành hai thông báo ("bản en trong lô có … bước, nguồn có …" và "bản dịch có … bước, bản gốc có …"), thêm test cho trường hợp `en` lệch;
+    - nội dung nguồn về "gối không vượt mũi chân" giữ nguyên (chủ dự án chọn không sửa); ghi thành quy tắc 8 của `thuat-ngu.md` để các lô sau theo.
