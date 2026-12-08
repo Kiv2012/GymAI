@@ -21,7 +21,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm typecheck && pnpm lint && pnpm test`. Mong đợi: đều đạt, không có test nào bị ảnh hưởng
   - Commit: `chore(du-lieu): thêm zod và cấu hình chạy script dữ liệu`
 
-- [ ] **2. Schema `ExerciseCatalog` và kiểu `Exercise`**
+- [x] **2. Schema `ExerciseCatalog` và kiểu `Exercise`**
   - File: `src/lib/exercise-catalog/schema.ts`, `src/lib/exercise-catalog/__tests__/schema.test.ts`
   - Test (YC-02, YC-06, YC-07, YC-08):
     - một bài mẫu đầy đủ thì qua;
@@ -196,3 +196,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 ## Lệch kế hoạch
 
 <!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
+
+1. **Trước NV1, điều kiện bắt đầu:** PR #2 (Cổng chất lượng) đã squash-merge vào `main` (`c6e2eec`), chủ dự án đồng ý ngày 2026-12-08. Merge `main` vào nhánh này thì xung đột `docs/lo-trinh.md` (đã dự kiến): giữ dòng Cổng chất lượng của `main`, bỏ 3 dòng nợ đã trả, giữ dòng ảnh theo bản của Mốc 2.
+2. **NV1, chạy script:** Node 26 chạy được `.ts` import `.ts` và `zod`, nhưng in cảnh báo `MODULE_TYPELESS_PACKAGE_JSON`. Script `data:exercises` dùng `--disable-warning=MODULE_TYPELESS_PACKAGE_JSON` thay vì đặt `"type": "module"` (để không ảnh hưởng Metro/Jest). `zod` 4.6.7.
+3. **NV2, dụng cụ tách hai trường:** đề xuất ghi `equipment` là văn bản song ngữ. Thực tế bài viết tay ghi đè dụng cụ bằng chữ tự do ("Barbell, bench"), không lọc được. Schema tách thành `equipment` (mã chuẩn, 13 giá trị, để lọc) và `equipmentLabel` (song ngữ, tuỳ chọn, chỉ bài viết tay). Hiển thị lấy `equipmentLabel` nếu có, không thì lấy nhãn của mã, nên kết quả giống bản web. `recommendation.reps` cũng là văn bản song ngữ, vì có đơn vị ("45 s", "10 min").
