@@ -1,8 +1,10 @@
 // SINH TỰ ĐỘNG từ bundle web FitTrack (bảng bài viết tay `Sh` và bản tiếng Việt `b6`).
 // Nội dung thuộc chủ dự án. Sửa nội dung trực tiếp ở đây; không còn sinh lại từ bundle.
-// 41 bài: 29 bài có nội dung hướng dẫn viết tay, 12 bài chỉ ghi đè tên hoặc gợi ý.
-// Thêm bước viết tay cho 5 bài mà nguồn không có bước nào (Iron_Cross, One-Arm_Kettlebell_Swings,
-// Push_Press, Side_Bridge, Side_Jackknife); các mục này ghi chú "viết bổ sung".
+// 46 mục: 41 bài của FitTrack (29 bài có nội dung hướng dẫn viết tay, 12 bài chỉ ghi đè tên hoặc gợi ý)
+// và 5 bài chỉ có bước viết bổ sung.
+// Bước viết bổ sung cho 5 bài mà nguồn không có bước nào (Iron_Cross, One-Arm_Kettlebell_Swings,
+// Push_Press, Side_Bridge, Side_Jackknife; One-Arm_Kettlebell_Swings thuộc 41 bài FitTrack) và cho
+// Leverage_Deadlift, mà nguồn thiếu bước kéo tạ lên; các mục này ghi chú "viết bổ sung".
 import type {
   ExerciseStep,
   LocalizedText,
@@ -1399,6 +1401,35 @@ export const CURATED: Record<string, CuratedOverride> = {
       restSec: 120,
       reps: '10–12',
     },
+  },
+  // Nguồn thiếu bước kéo tạ lên (chỉ có tư thế bắt đầu và "đưa tạ về"): viết bổ sung (không có trong FitTrack).
+  Leverage_Deadlift: {
+    steps: [
+      {
+        text: {
+          en: 'Load the machine to an appropriate weight and stand directly between the handles. Grasp the bottom handles, lower your hips as you take a breath, look forward and keep your chest up and back flat. This will be your starting position.',
+          vi: 'Lắp mức tạ phù hợp và đứng ngay giữa hai tay cầm. Nắm tay cầm dưới, hít một hơi và hạ hông, mắt nhìn thẳng, ngực ưỡn, lưng thẳng. Đây là tư thế bắt đầu.',
+        },
+      },
+      {
+        text: {
+          en: 'Drive through your heels and extend your knees and hips together to lift the handles, keeping your arms straight and back flat.',
+          vi: 'Đạp qua gót chân, duỗi gối và hông cùng lúc để nâng tay cầm lên, giữ tay thẳng và lưng thẳng.',
+        },
+      },
+      {
+        text: {
+          en: 'Stand fully upright at the top and squeeze your glutes. Do not lean back or shrug. Exhale as you finish the lift.',
+          vi: 'Đứng thẳng hoàn toàn ở điểm cao nhất và siết cơ mông. Không ngả người ra sau, không nhún vai. Thở ra khi kết thúc động tác nâng.',
+        },
+      },
+      {
+        text: {
+          en: 'Lower the handles under control by pushing your hips back and bending your knees until the weight nearly touches the stops. Repeat.',
+          vi: 'Hạ tay cầm có kiểm soát bằng cách đẩy hông ra sau và gập gối đến khi tạ gần chạm điểm dừng. Lặp lại.',
+        },
+      },
+    ],
   },
   Lying_Leg_Curls: {
     name: 'Lying Leg Curl',

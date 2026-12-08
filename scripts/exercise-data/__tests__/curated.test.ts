@@ -7,8 +7,8 @@ import { CURATED } from '../curated.ts';
 describe('CURATED', () => {
   const entries = Object.entries(CURATED);
 
-  it('có 41 bài của FitTrack và 4 bài bổ sung bước; 29 bài có nội dung hướng dẫn', () => {
-    expect(entries).toHaveLength(45);
+  it('có 41 bài của FitTrack và 5 bài bổ sung bước; 29 bài có nội dung hướng dẫn', () => {
+    expect(entries).toHaveLength(46);
     expect(entries.filter(([, o]) => o.description)).toHaveLength(29);
   });
 
@@ -24,6 +24,13 @@ describe('CURATED', () => {
     }
     expect(CURATED.One_Arm_Kettlebell_Swings).toBeUndefined();
     expect(CURATED['One-Arm_Kettlebell_Swings']?.name).toBe('Kettlebell Swing (one arm)');
+  });
+
+  it('Leverage_Deadlift: nguồn thiếu bước kéo tạ lên nên có 4 bước viết bổ sung, gồm bước nâng', () => {
+    const steps = CURATED.Leverage_Deadlift?.steps ?? [];
+    expect(steps).toHaveLength(4);
+    expect(steps[1]?.text.en).toMatch(/lift the handles/);
+    expect(steps[1]?.text.vi).toMatch(/nâng tay cầm lên/);
   });
 
   it('bench press ghi đè tên, dụng cụ và bước có tiêu đề song ngữ', () => {

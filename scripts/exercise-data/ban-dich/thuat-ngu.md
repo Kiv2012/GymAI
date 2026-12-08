@@ -11,7 +11,7 @@ Dùng cho mọi lô trong `ban-dich/vi/`. Nhãn của mã (nhóm cơ, dụng c�
 5. **Lỗi rõ ràng của nguồn** (gõ sai, mảnh HTML như `li>`, chú thích sai hiển nhiên) thì sửa ở bản Việt và ghi vào mục "Chỗ sửa so với nguồn" bên dưới. Bản `en` giữ nguyên như nguồn, vì script so `en` với nguồn từng ký tự.
 6. **Tên bài và tên riêng** ("Superman", "Arnold") giữ tiếng Anh. Tên bài khác khi nhắc tới trong bước (ví dụ "dumbbell curl", "power squat") thì dịch nếu đã có trong bảng, không thì giữ tiếng Anh viết thường.
 7. Câu kết chung "Repeat for the recommended amount of repetitions." luôn dịch là **"Lặp lại theo số rep khuyến nghị."**
-8. **Nội dung chuyên môn của nguồn giữ nguyên**, kể cả chỗ có thể tranh luận (ví dụ "không để gối vượt quá mũi chân"). Chỉ sửa lỗi rõ ràng theo quy tắc 5. Chủ dự án chốt khi duyệt lô 01, ngày 2026-12-08.
+8. **Nội dung chuyên môn của nguồn giữ nguyên**, kể cả chỗ có thể tranh luận (ví dụ "không để gối vượt quá mũi chân"). Chủ dự án chốt khi duyệt lô 01, ngày 2026-12-08. **Ngoại lệ:** nguồn tự mâu thuẫn hoặc sai rõ ràng (cách thở ngược pha, động tác ngược với tên bài, bước thừa hay chép nhầm, số đo vô lý) thì sửa ở bản Việt và ghi vào bảng bên dưới. Chủ dự án chốt khi duyệt mục 16 Lệch kế hoạch, ngày 2026-12-08.
 
 ## Thuật ngữ
 
@@ -186,12 +186,12 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 10 | Zercher_Squats | 3 | "any of the three stances discussed in the foot stances section" (nhắc tới sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
 | 10 | Step_Mill, Trail_Running_Walking, Walking_Treadmill, Straight-Arm_Pulldown, Suspended_Reverse_Crunch, Suspended_Split_Squat, Two-Arm_Kettlebell_Jerk, Weighted_Crunches, Wide-Grip_Barbell_Bench_Press, Wide-Grip_Decline_Barbell_Bench_Press, Yoke_Walk | — | Đơn vị Anh | Đổi sang hệ mét |
 | 03 | Cable_Chest_Press, Cable_Deadlifts, Cable_Incline_Pushdown, Cable_Incline_Triceps_Extension, Cable_Preacher_Curl, Cable_Russian_Twists, Cable_Seated_Crunch, Car_Deadlift, Deadlift_with_Chains, Circus_Bell, Clean_Shrug, Clean_and_Jerk, Clean_and_Press, Decline_Dumbbell_Bench_Press (b5) | — | Lỗi gõ, thiếu chữ, dấu thừa | Dịch theo ý đúng |
-| 03 | Cable_Hip_Adduction | 5 | "abduct the hip": bài là khép hông | "khép hông" (chờ chủ dự án chốt) |
+| 03 | Cable_Hip_Adduction | 5 | "abduct the hip": bài là khép hông | "khép hông" (chủ dự án duyệt) |
 | 03 | Calf_Press_On_The_Leg_Press_Machine | 2 | "as described at the beginning of the chapter" (nhắc sách gốc) | Bỏ phần nhắc |
 | 03 | Clean_from_Blocks | 3 | "end of the third pull": bài chỉ mô tả lần kéo thứ nhất | "khi kết thúc pha kéo" |
 | 03 | Close-Grip_Front_Lat_Pulldown | 6 | Đánh số thừa "6. " | Bỏ |
-| 03 | Cuban_Press | 2 | "move the upper arm 180 degrees" mâu thuẫn với cuối bước | Bỏ "180 độ" (chờ chủ dự án chốt) |
-| 03 | Decline_Dumbbell_Bench_Press | 4 | Hạ tạ "as you breathe out", bước 5 cũng thở ra | "Vừa hít vào vừa từ từ hạ tạ" (chờ chủ dự án chốt) |
+| 03 | Cuban_Press | 2 | "move the upper arm 180 degrees" mâu thuẫn với cuối bước | Bỏ "180 độ" (chủ dự án duyệt) |
+| 03 | Decline_Dumbbell_Bench_Press | 4 | Hạ tạ "as you breathe out", bước 5 cũng thở ra | "Vừa hít vào vừa từ từ hạ tạ" (chủ dự án duyệt) |
 | 03 | Cable_Hammer_Curls_-_Rope_Attachment, Cable_Incline_Pushdown, Cable_Preacher_Curl, Calf_Stretch_Elbows_Against_Wall, Car_Deadlift, Carioca_Quick_Step, Chair_Squat, Chest_Push_with_Run_Release, Clock_Push-Up, Close-Grip_Standing_Barbell_Curl, Crunch_-_Legs_On_Exercise_Ball, Crunches, Decline_Crunch | — | Đơn vị Anh | Đổi sang hệ mét |
 | 07 | One-Arm_Kettlebell_Military_Press_To_The_Side, One-Arm_Kettlebell_Para_Press | 1 | Câu "Clean a kettlebell to your shoulder" lặp hai lần | Dịch một lần |
 | 07 | One-Arm_Kettlebell_Split_Snatch, One_Arm_Dumbbell_Bench_Press | — | Số nhiều "weights/dumbbells" trong bài một tạ | Số ít |
@@ -199,7 +199,7 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 07 | One_Arm_Dumbbell_Preacher_Curl | 3 | "Again, remember…" (nhắc đoạn không có trong app) | Bỏ "Again" |
 | 07 | Power_Clean | 23 | "Start over at Phase 1" (app không chia Phase) | "Bắt đầu lại từ bước đầu tiên" |
 | 07 | One-Legged_Cable_Kickback, One_Leg_Barbell_Squat, Pin_Presses, Power_Clean, Power_Stairs, Push-Ups_With_Feet_Elevated, Push-Ups_With_Feet_On_An_Exercise_Ball, Quick_Leap, Recumbent_Bike, Pull_Through | — | Đơn vị Anh | Đổi sang hệ mét |
-| 09 | Squats_-_With_Bands | 3 | Hạ người "while exhaling", bước 4 cũng thở ra | "Vừa hít vào…" (chờ chủ dự án chốt) |
+| 09 | Squats_-_With_Bands | 3 | Hạ người "while exhaling", bước 4 cũng thở ra | "Vừa hít vào…" (chủ dự án duyệt) |
 | 09 | Smith_Machine_Pistol_Squat, Spider_Curl | — | Ký tự thừa (" 3", " .") ở cuối | Bỏ |
 | 09 | Speed_Squats | 3 | "any of the three stances discussed in the foot stances section" (nhắc sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
 | 09 | Speed_Band_Overhead_Triceps | 1 | "We used an incline bench…" (người viết nói về mình) | "Có thể dùng một ghế dốc…" |
@@ -207,7 +207,7 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 09 | Skating, Stairmaster, Sledgehammer_Swings, Smith_Machine_Bent_Over_Row, Smith_Machine_Leg_Press, Smith_Machine_Pistol_Squat, Smith_Single-Leg_Split_Squat, Squat_with_Plate_Movers, Standing_Cable_Chest_Press, Standing_Dumbbell_Calf_Raise, Standing_Elevated_Quad_Stretch, Standing_Leg_Curl | — | Đơn vị Anh | Đổi sang hệ mét |
 | 04 | Deficit_Deadlift, Donkey_Calf_Raises, Double_Kettlebell_Snatch, Dumbbell_Alternate_Bicep_Curl, Dumbbell_Clean, Dumbbell_Scaption, Dumbbell_Step_Ups, Front_Cable_Raise, Front_Dumbbell_Raise, Front_Raise_And_Pullover | — | Lỗi gõ, thiếu chữ | Dịch theo ý đúng |
 | 04 | Drag_Curl | 2 | "As you can see" (nhắc hình minh hoạ của nguồn) | Bỏ |
-| 04 | Dumbbell_Lying_Rear_Lateral_Raise | 5 | "…then switch to the other arm" (bài tập hai tay cùng lúc) | "Lặp lại theo số rep khuyến nghị." (chờ chủ dự án chốt) |
+| 04 | Dumbbell_Lying_Rear_Lateral_Raise | 5 | "…then switch to the other arm" (bài tập hai tay cùng lúc) | "Lặp lại theo số rep khuyến nghị." (chủ dự án duyệt) |
 | 04 | Dumbbell_One-Arm_Shoulder_Press, Dumbbell_One-Arm_Triceps_Extension | 1 | "dumbbells" số nhiều, bài một tạ | Số ít |
 | 04 | Dumbbell_One-Arm_Upright_Row | 1–2 | "This will be your starting position." ở cả hai bước; bước 2 sai ngữ pháp | Chỉ giữ ở bước 2, dịch theo ý |
 | 04 | Dumbbell_Prone_Incline_Curl | 1 | "(my preferred way)" | "(nên dùng)" |
@@ -216,7 +216,7 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 04 | Dumbbell_Squat_To_A_Bench | 4 | "raise the bar" (bài dùng tạ đơn) | "đứng lên" |
 | 04 | External_Rotation_with_Cable | 1 | "to the band" (bài dùng cáp) | "về phía cáp" |
 | 04 | Decline_Push-Up, Deficit_Deadlift, Depth_Jump_Leap, Double_Kettlebell_Push_Press, Drop_Push, Dumbbell_Rear_Lunge, Dumbbell_Seated_Box_Jump, Dumbbell_Seated_One-Leg_Calf_Raise, Elevated_Cable_Rows, External_Rotation_with_Band, External_Rotation_with_Cable, Frog_Hops, Front_Cone_Hops_or_hurdle_hops, Front_Incline_Dumbbell_Raise, Front_Raise_And_Pullover | — | Đơn vị Anh | Đổi sang hệ mét |
-| 08 | Russian_Twist | 4 | Về tư thế bắt đầu "while breathing out", bước 3 cũng thở ra | "vừa hít vào…" (chờ chủ dự án chốt) |
+| 08 | Russian_Twist | 4 | Về tư thế bắt đầu "while breathing out", bước 3 cũng thở ra | "vừa hít vào…" (chủ dự án duyệt) |
 | 08 | Rocking_Standing_Calf_Raise | 6 | "tibia muscles in the front of the calves" (bắp chân ở mặt sau) | "cơ chày trước ở mặt trước ống chân" |
 | 08 | Seated_Close-Grip_Concentration_Barbell_Curl | 3 | "the dumbbells" (bài dùng thanh đòn) | "thanh" |
 | 08 | Seated_Dumbbell_Inner_Biceps_Curl | 3–4 | "Tips:" bị tách sang bước sau | Bỏ "Tips:" ở bước 3, bước 4 mở đầu "Mẹo:" |
@@ -227,10 +227,22 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 02 | Adductor, Alternate_Leg_Diagonal_Bound, Alternating_Renegade_Row, Band_Good_Morning_Pull_Through, Band_Hip_Adductions, Barbell_Ab_Rollout, Barbell_Step_Ups, Behind_Head_Chest_Stretch, Bent-Arm_Dumbbell_Pullover, Bent_Press | — | Lỗi gõ, thiếu chữ, câu lủng củng | Dịch theo ý đúng |
 | 02 | Barbell_Rear_Delt_Row | 1 | "wide (higher than shoulder width)" | "rộng hơn vai" |
 | 02 | Barbell_Squat | 3 | "any of the three stances discussed in the foot stances section" (nhắc sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
-| 02 | Bent_Over_Two-Arm_Long_Bar_Row | 3 | "…put your other hand on your knee" (chép nhầm từ bản một tay) | Bỏ vế này (chờ chủ dự án chốt) |
+| 02 | Bent_Over_Two-Arm_Long_Bar_Row | 3 | "…put your other hand on your knee" (chép nhầm từ bản một tay) | Bỏ vế này (chủ dự án duyệt) |
 | 02 | Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row | 5 | "I recommend using…" (người viết nói về mình) | "nên dùng…" |
 | 02 | Alternate_Heel_Touchers, Ankle_Circles, Arm_Circles, Band_Good_Morning, Barbell_Ab_Rollout, Barbell_Ab_Rollout_-_On_Knees, Barbell_Guillotine_Bench_Press, Barbell_Seated_Calf_Raise, Battling_Ropes, Bench_Jump, Bent-Knee_Hip_Raise, Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row, Board_Press, Body_Tricep_Press, Box_Skip | — | Đơn vị Anh | Đổi sang hệ mét |
 | 06 | Leg-Over_Floor_Press, Linear_3-Part_Start_Technique, Linear_Depth_Jump, Narrow_Stance_Hack_Squats, Oblique_Crunches | — | Lỗi gõ, lặp chữ | Dịch theo ý đúng |
-| 06 | Lying_Rear_Delt_Raise | 5 | "…then switch to the other arm" (bài hai tay cùng lúc) | Bỏ vế đổi tay (chờ chủ dự án chốt) |
-| 06 | Narrow_Stance_Squats | 3 | Ghi chú "we will use the medium stance… three stances…" (nhắc sách gốc, trái với bài đứng hẹp) | Bỏ cả ghi chú (chờ chủ dự án chốt) |
+| 06 | Lying_Rear_Delt_Raise | 5 | "…then switch to the other arm" (bài hai tay cùng lúc) | Bỏ vế đổi tay (chủ dự án duyệt) |
+| 06 | Narrow_Stance_Squats | 3 | Ghi chú "we will use the medium stance… three stances…" (nhắc sách gốc, trái với bài đứng hẹp) | Bỏ cả ghi chú (chủ dự án duyệt) |
 | 06 | Kneeling_Cable_Triceps_Extension, Kneeling_High_Pulley_Row, Lateral_Cone_Hops, Linear_3-Part_Start_Technique, Linear_Depth_Jump, Medicine_Ball_Full_Twist, Mixed_Grip_Chin, Narrow_Stance_Hack_Squats, Narrow_Stance_Leg_Press, Narrow_Stance_Squats | — | Đơn vị Anh | Đổi sang hệ mét |
+| 10 | Stiff-Legged_Dumbbell_Deadlift | 3, 4 | Thở ra khi hạ, hít vào khi lên | Hít vào khi hạ, thở ra khi lên |
+| 09 | Smith_Machine_Stiff-Legged_Deadlift | 3, 4 | Thở ra khi hạ, hít vào khi lên | Hít vào khi hạ, thở ra khi lên |
+| 08 | Reverse_Crunch | 3, 4 | Hít vào khi cuộn chân lên, thở ra khi hạ | Thở ra khi cuộn chân lên, hít vào khi hạ |
+| 10 | Suspended_Row | 2 | "Protract your shoulder blades" khi kéo | "Khép hai bả vai về sau" |
+| 03 | Cross-Body_Crunch | 3 | Gối trái "toward your left shoulder" khi khuỷu phải chéo qua | "Về phía vai phải" |
+| 02 | Band_Hip_Adductions | 2, 4 | Mô tả dạng chân (nâng chân ra ngoài), trái với tên bài | Đứng bên phải hướng về trụ, kéo chân phải vào trong chéo qua chân trái |
+| 04 | Dumbbell_Lying_Pronation | 4 | Mô tả xoay ngoài, trái với tên bài (pronation) | Xoay trong, tạ nâng về phía sau (về phía hông) |
+| 02 | Barbell_Shoulder_Press | 2 | "Hold at about shoulder level" ngay sau khi đã khoá khớp tay trên đầu | "Giữ thanh trên đầu, hơi trước đầu" |
+| 08 | Seated_Barbell_Military_Press | 2 | Như trên | Như trên |
+| 07 | Push-Ups_With_Feet_Elevated, Push-Ups_With_Feet_On_An_Exercise_Ball | 1 | Hai tay cách nhau "36 inches" (khoảng 90 cm, quá rộng) | "Rộng hơn vai một chút" |
+| 07 | One_Arm_Supinated_Dumbbell_Triceps_Extension | 7 | Bước "Switch arms again" thừa sau bước đổi tay | "Luân phiên hai tay như vậy đến khi đủ số hiệp" |
+| 06 | Leverage_Deadlift | — | Thiếu bước kéo tạ lên | Bỏ khỏi lô 06; viết bổ sung 4 bước song ngữ trong `curated.ts` |

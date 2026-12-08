@@ -3576,7 +3576,7 @@
         {
           "text": {
             "en": "Stand with your left side to the post, and put your right foot through the band, getting it around the ankle.",
-            "vi": "Đứng với bên trái hướng về phía trụ, xỏ bàn chân phải vào dây để dây vòng quanh cổ chân."
+            "vi": "Đứng với bên phải hướng về phía trụ, xỏ bàn chân phải vào dây để dây vòng quanh cổ chân."
           }
         },
         {
@@ -3588,7 +3588,7 @@
         {
           "text": {
             "en": "Keeping the knee straight, raise your right legs out to the side as far as you can.",
-            "vi": "Giữ gối thẳng, nâng chân phải sang ngang xa hết mức."
+            "vi": "Giữ gối thẳng, kéo chân phải vào trong, chéo qua trước chân trái, xa hết mức."
           }
         },
         {
@@ -5357,7 +5357,7 @@
         {
           "text": {
             "en": "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
-            "vi": "Khi đã nắm thanh với độ rộng tay phù hợp, nâng thanh lên trên đầu bằng cách khoá khớp tay. Giữ thanh ở khoảng ngang vai và hơi trước đầu. Đây là tư thế bắt đầu."
+            "vi": "Khi đã nắm thanh với độ rộng tay phù hợp, nâng thanh lên trên đầu bằng cách khoá khớp tay. Giữ thanh trên đầu, hơi trước đầu. Đây là tư thế bắt đầu."
           }
         },
         {
@@ -16826,7 +16826,7 @@
         {
           "text": {
             "en": "Now curl up and bring your right elbow and shoulder across your body while bring your left knee in toward your left shoulder at the same time. Reach with your elbow and try to touch your knee. Exhale as you perform this movement. Tip: Try to bring your shoulder up towards your knee rather than just your elbow and remember that the key is to contract the abs as you perform the movement; not just to move the elbow.",
-            "vi": "Cuộn người lên, đưa khuỷu tay phải và vai phải chéo qua người, đồng thời kéo gối trái về phía vai trái. Vươn khuỷu tay và cố chạm vào gối. Thở ra trong động tác này. Mẹo: cố đưa cả vai lên về phía gối chứ không chỉ khuỷu tay, và nhớ rằng điều quan trọng là siết cơ bụng khi thực hiện, không chỉ di chuyển khuỷu tay."
+            "vi": "Cuộn người lên, đưa khuỷu tay phải và vai phải chéo qua người, đồng thời kéo gối trái về phía vai phải. Vươn khuỷu tay và cố chạm vào gối. Thở ra trong động tác này. Mẹo: cố đưa cả vai lên về phía gối chứ không chỉ khuỷu tay, và nhớ rằng điều quan trọng là siết cơ bụng khi thực hiện, không chỉ di chuyển khuỷu tay."
           }
         },
         {
@@ -21402,7 +21402,7 @@
         {
           "text": {
             "en": "As you breathe out, externally rotate your forearm so that the dumbbell is lifted forward as you maintain the 90 degree angle bend between the upper arms and the forearm. You will continue this external rotation until the forearm is parallel to the floor. At this point you will hold the contraction for a second.",
-            "vi": "Vừa thở ra vừa xoay ngoài cẳng tay để tạ được nâng về trước, giữ nguyên góc 90 độ giữa bắp tay trên và cẳng tay. Tiếp tục xoay ngoài đến khi cẳng tay song song với sàn. Tại đây giữ vị trí co cơ một giây."
+            "vi": "Vừa thở ra vừa xoay trong cẳng tay để tạ được nâng về phía sau (về phía hông), giữ nguyên góc 90 độ giữa bắp tay trên và cẳng tay. Tiếp tục xoay trong đến khi cẳng tay song song với sàn. Tại đây giữ vị trí co cơ một giây."
           }
         },
         {
@@ -38527,14 +38527,26 @@
       "steps": [
         {
           "text": {
-            "en": "Load the pins to an appropriate weight. Position yourself directly between the handles. Grasp the bottom handles with a comfortable grip, and then lower your hips as you take a breath. Look forward with your head and keep your chest up. This will be your starting position.",
-            "vi": "Lắp mức tạ phù hợp vào trục lắp tạ. Đứng ngay giữa hai tay cầm. Nắm tay cầm dưới cho thoải mái, rồi hít một hơi và hạ hông. Mắt nhìn thẳng, ngực ưỡn. Đây là tư thế bắt đầu."
+            "en": "Load the machine to an appropriate weight and stand directly between the handles. Grasp the bottom handles, lower your hips as you take a breath, look forward and keep your chest up and back flat. This will be your starting position.",
+            "vi": "Lắp mức tạ phù hợp và đứng ngay giữa hai tay cầm. Nắm tay cầm dưới, hít một hơi và hạ hông, mắt nhìn thẳng, ngực ưỡn, lưng thẳng. Đây là tư thế bắt đầu."
           }
         },
         {
           "text": {
-            "en": "Return the weight to the starting position.",
-            "vi": "Đưa tạ về tư thế bắt đầu."
+            "en": "Drive through your heels and extend your knees and hips together to lift the handles, keeping your arms straight and back flat.",
+            "vi": "Đạp qua gót chân, duỗi gối và hông cùng lúc để nâng tay cầm lên, giữ tay thẳng và lưng thẳng."
+          }
+        },
+        {
+          "text": {
+            "en": "Stand fully upright at the top and squeeze your glutes. Do not lean back or shrug. Exhale as you finish the lift.",
+            "vi": "Đứng thẳng hoàn toàn ở điểm cao nhất và siết cơ mông. Không ngả người ra sau, không nhún vai. Thở ra khi kết thúc động tác nâng."
+          }
+        },
+        {
+          "text": {
+            "en": "Lower the handles under control by pushing your hips back and bending your knees until the weight nearly touches the stops. Repeat.",
+            "vi": "Hạ tay cầm có kiểm soát bằng cách đẩy hông ra sau và gập gối đến khi tạ gần chạm điểm dừng. Lặp lại."
           }
         }
       ],
@@ -45271,7 +45283,7 @@
         {
           "text": {
             "en": "Switch arms again and repeat the movement.",
-            "vi": "Đổi tay lần nữa và lặp lại động tác."
+            "vi": "Luân phiên hai tay như vậy đến khi đủ số hiệp."
           }
         }
       ],
@@ -52430,7 +52442,7 @@
         {
           "text": {
             "en": "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.",
-            "vi": "Nằm sấp trên sàn, đặt hai tay cách nhau khoảng 90 cm, chống thân lên với hai tay duỗi thẳng."
+            "vi": "Nằm sấp trên sàn, đặt hai tay rộng hơn vai một chút, chống thân lên với hai tay duỗi thẳng."
           }
         },
         {
@@ -52524,7 +52536,7 @@
         {
           "text": {
             "en": "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.",
-            "vi": "Nằm sấp trên sàn, đặt hai tay cách nhau khoảng 90 cm, chống thân lên với hai tay duỗi thẳng."
+            "vi": "Nằm sấp trên sàn, đặt hai tay rộng hơn vai một chút, chống thân lên với hai tay duỗi thẳng."
           }
         },
         {
@@ -54279,13 +54291,13 @@
         {
           "text": {
             "en": "While inhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the floor. At the end of this movement your knees will be touching your chest.",
-            "vi": "Vừa hít vào vừa đưa chân về phía thân, cuộn khung chậu ra sau và nâng hông khỏi sàn. Cuối động tác, gối chạm ngực."
+            "vi": "Vừa thở ra vừa đưa chân về phía thân, cuộn khung chậu ra sau và nâng hông khỏi sàn. Cuối động tác, gối chạm ngực."
           }
         },
         {
           "text": {
             "en": "Hold the contraction for a second and move your legs back to the starting position while exhaling.",
-            "vi": "Giữ vị trí co cơ một giây rồi vừa thở ra vừa đưa chân về tư thế bắt đầu."
+            "vi": "Giữ vị trí co cơ một giây rồi vừa hít vào vừa đưa chân về tư thế bắt đầu."
           }
         },
         {
@@ -57426,7 +57438,7 @@
         {
           "text": {
             "en": "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
-            "vi": "Khi đã cầm thanh với khoảng cách tay đúng, nâng thanh lên trên đầu đến khi khoá khớp tay. Giữ thanh ở khoảng ngang vai và hơi trước đầu. Đây là tư thế bắt đầu."
+            "vi": "Khi đã cầm thanh với khoảng cách tay đúng, nâng thanh lên trên đầu đến khi khoá khớp tay. Giữ thanh trên đầu, hơi trước đầu. Đây là tư thế bắt đầu."
           }
         },
         {
@@ -65667,13 +65679,13 @@
         {
           "text": {
             "en": "Keeping the knees stationary, lower the barbell to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement",
-            "vi": "Giữ yên gối, gập người ở thắt lưng để hạ thanh xuống trên mu bàn chân, giữ lưng thẳng. Tiếp tục cúi như đang nhặt một vật dưới sàn đến khi cảm thấy căng ở cơ đùi sau. Thở ra trong động tác này."
+            "vi": "Giữ yên gối, gập người ở thắt lưng để hạ thanh xuống trên mu bàn chân, giữ lưng thẳng. Tiếp tục cúi như đang nhặt một vật dưới sàn đến khi cảm thấy căng ở cơ đùi sau. Hít vào trong động tác này."
           }
         },
         {
           "text": {
             "en": "Start bringing your torso up straight again as soon as you feel the hamstrings stretch by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.",
-            "vi": "Ngay khi cảm thấy căng ở cơ đùi sau, duỗi hông và thắt lưng để nâng thân thẳng lên đến khi về tư thế bắt đầu. Hít vào trong động tác này."
+            "vi": "Ngay khi cảm thấy căng ở cơ đùi sau, duỗi hông và thắt lưng để nâng thân thẳng lên đến khi về tư thế bắt đầu. Thở ra trong động tác này."
           }
         },
         {
@@ -72973,13 +72985,13 @@
         {
           "text": {
             "en": "Keeping the knees stationary, lower the dumbbells to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement",
-            "vi": "Giữ yên gối, gập người ở thắt lưng để hạ tạ xuống trên mu bàn chân, lưng giữ thẳng. Tiếp tục cúi về trước như đang nhặt đồ dưới sàn đến khi cảm thấy căng ở cơ đùi sau. Thở ra trong động tác này."
+            "vi": "Giữ yên gối, gập người ở thắt lưng để hạ tạ xuống trên mu bàn chân, lưng giữ thẳng. Tiếp tục cúi về trước như đang nhặt đồ dưới sàn đến khi cảm thấy căng ở cơ đùi sau. Hít vào trong động tác này."
           }
         },
         {
           "text": {
             "en": "Start bringing your torso up straight again by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.",
-            "vi": "Duỗi hông và thắt lưng để đưa thân trở lại thẳng, về tư thế bắt đầu. Hít vào trong động tác này."
+            "vi": "Duỗi hông và thắt lưng để đưa thân trở lại thẳng, về tư thế bắt đầu. Thở ra trong động tác này."
           }
         },
         {
@@ -74524,7 +74536,7 @@
         {
           "text": {
             "en": "Begin by flexing the elbow to initiate the movement. Protract your shoulder blades as you do so.",
-            "vi": "Bắt đầu bằng cách gập khuỷu tay. Đồng thời đưa bả vai ra trước."
+            "vi": "Bắt đầu bằng cách gập khuỷu tay. Đồng thời khép hai bả vai về sau."
           }
         },
         {
