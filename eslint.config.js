@@ -56,4 +56,38 @@ module.exports = defineConfig([
       ],
     },
   },
+  {
+    // Typed linting: plugin và parser @typescript-eslint đã được eslint-config-expo đăng ký.
+    // Chỉ áp cho TS (kể cả test) vì project service chỉ biết các file trong tsconfig.json.
+    files: ['**/*.ts', '**/*.tsx'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname },
+    },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/await-thenable': 'error',
+    },
+  },
+  {
+    // Helper test không được lọt vào code sản phẩm (và bundle app).
+    // Luật trong flat config không gộp: khối sau đặt no-restricted-imports cho cùng file sẽ ghi đè khối này.
+    // Cần cấm thêm mẫu import nào thì thêm vào patterns ở đây.
+    files: ['src/**', 'app/**'],
+    ignores: ['**/__tests__/**', '**/*.test.{ts,tsx}', 'src/test-utils/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@/test-utils', '@/test-utils/*', '**/test-utils', '**/test-utils/*'],
+              message: 'Chỉ test mới được import src/test-utils.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
