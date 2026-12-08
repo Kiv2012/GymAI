@@ -10,6 +10,7 @@
 | Khung dự án (Mốc 1) | [luu-tru/2026-12-07-khung-du-an](thay-doi/luu-tru/2026-12-07-khung-du-an/) | Xong | 2026-12-08 |
 | Cổng chất lượng (4 mục nợ kỹ thuật), làm trước Mốc 2 | [luu-tru/2026-12-08-cong-chat-luong](thay-doi/luu-tru/2026-12-08-cong-chat-luong/) | Xong | 2026-12-08 |
 | Dữ liệu bài tập (Mốc 2) | [luu-tru/2026-12-08-du-lieu-bai-tap](thay-doi/luu-tru/2026-12-08-du-lieu-bai-tap/) | Xong | 2026-12-08 |
+| Thư viện bài tập (Mốc 3) | [2026-12-08-thu-vien-bai-tap](thay-doi/2026-12-08-thu-vien-bai-tap/) | Đã duyệt | 2026-12-08 |
 
 ## Sắp làm (theo thứ tự ưu tiên)
 
