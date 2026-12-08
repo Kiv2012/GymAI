@@ -1,4 +1,9 @@
-import { exerciseCatalogSchema, exerciseSchema, type Exercise, type ExerciseCatalog } from '../schema';
+import {
+  exerciseCatalogSchema,
+  exerciseSchema,
+  type Exercise,
+  type ExerciseCatalog,
+} from '../schema';
 
 function validExercise(overrides: Partial<Exercise> = {}): Exercise {
   return {
@@ -16,7 +21,9 @@ function validExercise(overrides: Partial<Exercise> = {}): Exercise {
     mechanic: 'Compound',
     force: 'push',
     description: { en: 'A horizontal push.', vi: 'Bài đẩy ngang.' },
-    steps: [{ title: { en: 'Set up', vi: 'Chuẩn bị' }, text: { en: 'Lie down.', vi: 'Nằm xuống.' } }],
+    steps: [
+      { title: { en: 'Set up', vi: 'Chuẩn bị' }, text: { en: 'Lie down.', vi: 'Nằm xuống.' } },
+    ],
     mistakes: [{ en: 'Bouncing the bar', vi: 'Nảy thanh đòn' }],
     safety: { en: 'Use a spotter.', vi: 'Nhờ người hỗ trợ.' },
     breathing: { en: 'Exhale as you press.', vi: 'Thở ra khi đẩy.' },
