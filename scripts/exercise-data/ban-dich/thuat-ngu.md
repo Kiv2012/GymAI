@@ -179,3 +179,11 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 04 | Dumbbell_Squat_To_A_Bench | 4 | "raise the bar" (bài dùng tạ đơn) | "đứng lên" |
 | 04 | External_Rotation_with_Cable | 1 | "to the band" (bài dùng cáp) | "về phía cáp" |
 | 04 | Decline_Push-Up, Deficit_Deadlift, Depth_Jump_Leap, Double_Kettlebell_Push_Press, Drop_Push, Dumbbell_Rear_Lunge, Dumbbell_Seated_Box_Jump, Dumbbell_Seated_One-Leg_Calf_Raise, Elevated_Cable_Rows, External_Rotation_with_Band, External_Rotation_with_Cable, Frog_Hops, Front_Cone_Hops_or_hurdle_hops, Front_Incline_Dumbbell_Raise, Front_Raise_And_Pullover | — | Đơn vị Anh | Đổi sang hệ mét |
+| 08 | Russian_Twist | 4 | Về tư thế bắt đầu "while breathing out", bước 3 cũng thở ra | "vừa hít vào…" (chờ chủ dự án chốt) |
+| 08 | Rocking_Standing_Calf_Raise | 6 | "tibia muscles in the front of the calves" (bắp chân ở mặt sau) | "cơ chày trước ở mặt trước ống chân" |
+| 08 | Seated_Close-Grip_Concentration_Barbell_Curl | 3 | "the dumbbells" (bài dùng thanh đòn) | "thanh" |
+| 08 | Seated_Dumbbell_Inner_Biceps_Curl | 3–4 | "Tips:" bị tách sang bước sau | Bỏ "Tips:" ở bước 3, bước 4 mở đầu "Mẹo:" |
+| 08 | Seated_Palm-Up_Barbell_Wrist_Curl, Seated_Palms-Down_Barbell_Wrist_Curl | 5 | Câu vỡ "…for a second and Tip:" | Tách hai câu |
+| 08 | Seated_Leg_Curl, Side_Wrist_Pull | 2 | Nhắc sách gốc / "as pictured" | Bỏ |
+| 08 | Single-Leg_High_Box_Squat, Reverse_Grip_Triceps_Pushdown, Rickshaw_Deadlift, Seated_Good_Mornings, See-Saw_Press_Alternating_Side_Press, Side_Hop-Sprint, Single-Arm_Push-Up | — | Lỗi gõ, dấu chấm thừa | Dịch theo ý đúng |
+| 08 | Rope_Crunch, Rope_Straight-Arm_Pulldown, Sandbag_Load, Scapular_Pull-Up, Scissor_Kick, Seated_Band_Hamstring_Curl, Seated_Close-Grip_Concentration_Barbell_Curl, Seated_Leg_Curl, Seated_Overhead_Stretch, Shotgun_Row | — | Đơn vị Anh | Đổi sang hệ mét |

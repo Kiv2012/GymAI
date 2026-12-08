@@ -134,7 +134,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
     - [x] lô 05
     - [ ] lô 06
     - [x] lô 07
-    - [ ] lô 08
+    - [x] lô 08
     - [x] lô 09
     - [x] lô 10 (12 bài viết tay không cần dịch, xem mục 9)
   - Nếu một lô làm quá 60 phút thì chia nhỏ lô; `/ban-giao` giữa các phiên
