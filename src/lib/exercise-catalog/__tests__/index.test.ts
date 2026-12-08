@@ -47,7 +47,25 @@ describe('module danh mục', () => {
     });
   });
 
-  it('không gọi mạng hay Supabase', () => {
-    expect(source).not.toMatch(/fetch\(|supabase/i);
+  it('không gọi mạng: nạp module và gọi cả hai API mà fetch không được gọi', () => {
+    const fetchSpy = jest.fn(() => Promise.reject(new Error('không được gọi mạng')));
+    const original = globalThis.fetch;
+    globalThis.fetch = fetchSpy as unknown as typeof fetch;
+    try {
+      jest.isolateModules(() => {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const mod = require('..') as typeof import('..');
+        mod.getExercises();
+        mod.getExerciseById('Barbell_Bench_Press_-_Medium_Grip');
+        mod.getExerciseById('khong-ton-tai');
+      });
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
+
+  it('không import Supabase', () => {
+    expect(source).not.toMatch(/supabase/i);
   });
 });
