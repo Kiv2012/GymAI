@@ -241,3 +241,12 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 18. **NV14:** thêm kiểm "mọi id trong `CURATED` có trong danh mục" (mục 10). Test đọc file đã commit nên xanh ngay; đã kiểm chứng test bắt lỗi bằng cách làm hỏng file tạm thời rồi trả lại: chuỗi `vi` rỗng làm schema báo lỗi khi parse; bỏ bài `Plank` và chèn `images/x.jpg` thì 3 test đỏ (số bài, bài viết tay, URL ảnh).
 19. **NV16, kiểm tra toàn bộ (2026-12-08):** `pnpm format:check`, `pnpm lint`, `pnpm typecheck` đạt; `pnpm test:coverage`: 25 bộ, 213 test đạt, độ phủ toàn repo 99,72% dòng, 95,7% nhánh, 100% hàm (`scripts/exercise-data` 99,59% dòng, `src/lib/exercise-catalog` 100%).
 20. **NV16, kích thước bundle Android** (`npx expo export --platform android`, file Hermes `.hbc`): chưa màn hình nào import `src/lib/exercise-catalog` nên bundle hiện tại chưa chứa dữ liệu: **2,53 MB**. Đo thêm bằng cách tạm thêm import `getExercises` vào `app/_layout.tsx` (đã trả lại, `git diff` trống): **4,21 MB, tăng 1,68 MB**; nén gzip 1,10 → 1,45 MB (tăng 0,35 MB). Dưới ngưỡng 5 MB của đề xuất, không ghi nợ kỹ thuật. Dữ liệu sẽ vào bundle khi Mốc 3 dùng API.
+21. **Sửa theo đánh giá (2026-12-08, chủ dự án chọn sửa 4 mục TRUNG BÌNH):**
+    - `generate.ts` dọn file `.tmp` khi ghi hoặc đổi tên lỗi; `.gitignore` thêm `*.tmp`.
+    - `generate.ts` báo toàn bộ danh sách bài thiếu dịch.
+    - `readBatches` báo id trùng trong cùng một file lô (tự đếm khoá cấp ngoài cùng, vì `JSON.parse` âm thầm giữ bản sau), và báo tên file khi JSON lỗi.
+    - `validateCatalog` báo tổng số lỗi khi quá 20 lỗi.
+    - Test mới `asset-sync.test.ts` (không cần mạng): `exercises.json` phải khớp các file lô, `curated.ts` và `extras.ts`. Kiểm "id bài viết tay có trong danh mục" chuyển từ `asset.test.ts` sang đây, để `src` không import ngược từ `scripts`.
+    - Test "không nạp zod" chuyển sang kiểm theo hành vi (`jest.isolateModules` + `jest.doMock('zod')`).
+    - Đã kiểm chứng các test mới đỏ bằng cách làm hỏng tạm thời rồi trả lại. Riêng đổi `import type` sang `import` trong `labels.ts` thì test không đỏ, vì Babel bỏ các import chỉ dùng làm kiểu và `zod` thật sự không bị nạp. Export giá trị từ `./schema` thì test đỏ.
+    - `index.ts` giữ đường dẫn tương đối: đổi sang `@/assets/...` thì Jest không giải được, vì alias `@/assets` chỉ khai trong tsconfig.
