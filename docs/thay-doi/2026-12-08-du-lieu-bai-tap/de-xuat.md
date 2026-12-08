@@ -1,6 +1,6 @@
 # Đề xuất: Dữ liệu bài tập (Mốc 2)
 
-- **Trạng thái:** Đã duyệt (2026-12-08)
+- **Trạng thái:** Đang làm
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa (khối lượng dữ liệu dịch lớn, nhưng code chỉ gồm một script và một module đọc dữ liệu)
