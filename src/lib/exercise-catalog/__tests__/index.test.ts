@@ -32,9 +32,19 @@ describe('getExerciseById', () => {
 describe('module danh mục', () => {
   const source = readFileSync(join(__dirname, '..', 'index.ts'), 'utf8');
 
-  it('chỉ import kiểu từ schema, không kéo zod vào bundle app', () => {
-    expect(source).not.toMatch(/from 'zod'/);
-    expect(source).not.toMatch(/^import (?!type )[^;]*from '\.\/schema'/m);
+  it('nạp module (cả labels) mà không kéo zod vào bundle app', () => {
+    // Theo hành vi, không dò chữ: bất kỳ đường import giá trị nào tới schema hay zod đều làm test đỏ.
+    jest.isolateModules(() => {
+      jest.doMock('zod', () => {
+        throw new Error('zod bị nạp lúc chạy');
+      });
+      expect(() => {
+        // Phải require bên trong isolateModules để nạp lại module sau khi đã mock zod.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const mod = require('..') as typeof import('..');
+        mod.getExercises();
+      }).not.toThrow();
+    });
   });
 
   it('không gọi mạng hay Supabase', () => {
