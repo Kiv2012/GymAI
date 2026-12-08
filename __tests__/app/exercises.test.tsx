@@ -301,3 +301,25 @@ describe('sửa theo review', () => {
     expect(await screen.findByRole('header', { name: 'Chạy bộ' })).toBeOnTheScreen();
   });
 });
+
+describe('bố cục: danh sách có đủ chỗ khi bàn phím mở', () => {
+  it('các hàng chip cuộn theo danh sách, còn ô tìm và dòng đếm đứng yên', async () => {
+    await openLibrary();
+
+    const list = within(screen.getByTestId('exercise-list'));
+    for (const name of ['Tất cả', 'Ngực', 'Compound']) {
+      expect(list.getByRole('button', { name })).toBeOnTheScreen();
+    }
+    expect(list.queryByLabelText('Tìm bài tập')).toBeNull();
+    expect(list.queryByText(`${TOTAL} bài`)).toBeNull();
+  });
+
+  it('chip vẫn hoạt động khi danh sách rỗng', async () => {
+    await openLibrary();
+    await fireEvent.changeText(searchBox(), 'zzzz khong co');
+
+    expect(screen.getByText('Không có bài phù hợp')).toBeOnTheScreen();
+    await fireEvent.press(chip('Ngực'));
+    expect(chip('Ngực')).toBeSelected();
+  });
+});

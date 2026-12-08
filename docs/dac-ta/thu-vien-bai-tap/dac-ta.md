@@ -187,6 +187,7 @@ Chạm một dòng PHẢI mở trang chi tiết của bài đó.
 Chi tiết đã chốt khi làm:
 - Nhãn đọc được của dòng là "<tên>, <dụng cụ> · <độ khó>". Ảnh nhỏ giữ chỗ ẩn với trình đọc màn hình.
 - Tiêu đề màn hình là "Bài tập", còn nhãn tab vẫn là "Exercises" (chưa Việt hoá tab).
+- Tiêu đề, dòng đếm và ô tìm đứng yên; các hàng chip cuộn cùng danh sách. Thanh tab ẩn khi bàn phím mở, để còn chỗ xem kết quả tìm.
 
 ### [YC-12] Yêu cầu: Tìm kiếm không dấu
 Ô tìm kiếm PHẢI khớp các trường sau:

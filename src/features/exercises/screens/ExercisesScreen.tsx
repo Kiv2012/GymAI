@@ -66,6 +66,51 @@ export function ExercisesScreen() {
   const openExercise = (exercise: Exercise) =>
     router.push({ pathname: '/exercise/[id]', params: { id: exercise.id } });
 
+  const filterChips = (
+    <View style={styles.chips}>
+      <ChipRow
+        label={strings.kindRow}
+        options={kindOptions}
+        isSelected={(k) => (filters.kind ?? ALL) === k}
+        onSelect={(k) => {
+          const kind = k === ALL ? null : k;
+          // Nhóm con đang chọn không còn bài ở loại mới thì về "Toàn bộ".
+          const keep =
+            filters.subGroup !== null &&
+            availableSubGroups(filters.group, kind).includes(filters.subGroup);
+          update({ kind, subGroup: keep ? filters.subGroup : null });
+        }}
+      />
+      <ChipRow
+        label={strings.groupRow}
+        options={groupOptions}
+        isSelected={(g) => filters.group === g}
+        // Đổi nhóm (hay bỏ chọn) thì nhóm con về "Toàn bộ".
+        onSelect={(g) => update({ group: filters.group === g ? null : g, subGroup: null })}
+      />
+      {subGroups.length > 0 && (
+        <ChipRow
+          label={strings.subGroupRow}
+          options={subGroupOptions}
+          isSelected={(s) => (filters.subGroup ?? ALL) === s}
+          onSelect={(s) => update({ subGroup: s === ALL ? null : s })}
+        />
+      )}
+      <View style={styles.toggles}>
+        <Chip
+          label={strings.compound}
+          selected={filters.compoundOnly}
+          onPress={() => update({ compoundOnly: !filters.compoundOnly })}
+        />
+        <Chip
+          label={strings.filterButton(filters.equipment.length + filters.levels.length)}
+          selected={filters.equipment.length + filters.levels.length > 0}
+          onPress={() => setSheetOpen(true)}
+        />
+      </View>
+    </View>
+  );
+
   return (
     <Screen>
       <View style={styles.header}>
@@ -86,49 +131,13 @@ export function ExercisesScreen() {
           value={filters.query}
           onChangeText={(query) => update({ query })}
         />
-        <ChipRow
-          label={strings.kindRow}
-          options={kindOptions}
-          isSelected={(k) => (filters.kind ?? ALL) === k}
-          onSelect={(k) => {
-            const kind = k === ALL ? null : k;
-            // Nhóm con đang chọn không còn bài ở loại mới thì về "Toàn bộ".
-            const keep =
-              filters.subGroup !== null &&
-              availableSubGroups(filters.group, kind).includes(filters.subGroup);
-            update({ kind, subGroup: keep ? filters.subGroup : null });
-          }}
-        />
-        <ChipRow
-          label={strings.groupRow}
-          options={groupOptions}
-          isSelected={(g) => filters.group === g}
-          // Đổi nhóm (hay bỏ chọn) thì nhóm con về "Toàn bộ".
-          onSelect={(g) => update({ group: filters.group === g ? null : g, subGroup: null })}
-        />
-        {subGroups.length > 0 && (
-          <ChipRow
-            label={strings.subGroupRow}
-            options={subGroupOptions}
-            isSelected={(s) => (filters.subGroup ?? ALL) === s}
-            onSelect={(s) => update({ subGroup: s === ALL ? null : s })}
-          />
-        )}
-        <View style={styles.toggles}>
-          <Chip
-            label={strings.compound}
-            selected={filters.compoundOnly}
-            onPress={() => update({ compoundOnly: !filters.compoundOnly })}
-          />
-          <Chip
-            label={strings.filterButton(filters.equipment.length + filters.levels.length)}
-            selected={filters.equipment.length + filters.levels.length > 0}
-            onPress={() => setSheetOpen(true)}
-          />
-        </View>
       </View>
+      {/* Hàng chip cuộn theo danh sách để khi bàn phím mở vẫn còn chỗ xem kết quả; ô tìm đứng yên
+          ngoài danh sách nên không mất focus khi danh sách dựng lại. */}
       <FlashList
+        testID="exercise-list"
         data={results}
+        ListHeaderComponent={filterChips}
         keyExtractor={(e) => e.id}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => <ExerciseRow exercise={item} onPress={openExercise} />}
@@ -156,6 +165,10 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
     paddingBottom: spacing.sm,
     gap: spacing.sm,
+  },
+  chips: {
+    gap: spacing.sm,
+    paddingBottom: spacing.sm,
   },
   countRow: {
     flexDirection: 'row',
