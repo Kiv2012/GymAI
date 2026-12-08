@@ -112,6 +112,13 @@ describe('exerciseSchema', () => {
     );
     expect(result.success).toBe(true);
   });
+
+  it('nhận nameVi tuỳ chọn, từ chối nameVi rỗng', () => {
+    expect(exerciseSchema.safeParse(validExercise({ nameVi: 'Chạy bộ' })).success).toBe(true);
+    expect(issuePaths(exerciseSchema.safeParse(validExercise({ nameVi: ' ' })))).toContain(
+      'nameVi',
+    );
+  });
 });
 
 describe('exerciseCatalogSchema', () => {

@@ -117,6 +117,8 @@ export const exerciseSchema = z.strictObject({
   id: nonBlank,
   /** Tên tiếng Anh, dùng cho cả hai ngôn ngữ. */
   name: nonBlank,
+  /** Tên tiếng Việt, chỉ có ở 10 hoạt động cardio (giống bản web). */
+  nameVi: nonBlank.optional(),
   kind: z.enum(KINDS),
   category: z.enum(CATEGORIES),
   groups: z.array(z.enum(MUSCLE_GROUPS)).min(1),

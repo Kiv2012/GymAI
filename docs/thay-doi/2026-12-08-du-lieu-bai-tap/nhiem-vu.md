@@ -81,7 +81,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test guidance`. Mong đợi: passed
   - Commit: `feat(du-lieu): lỗi thường gặp, an toàn, cách thở`
 
-- [ ] **8. Bài viết tay, cardio và mobility riêng**
+- [x] **8. Bài viết tay, cardio và mobility riêng**
   - File: `scripts/exercise-data/curated.ts` (41 bài `en`, 29 bản `vi`), `scripts/exercise-data/extras.ts` (10 cardio, 3 mobility, kèm bản `vi` từ `w6`), test tương ứng
   - Test (YC-03, YC-05):
     - bench press ghi đè tên, bước có tiêu đề, `equipment`;
@@ -211,3 +211,6 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
 7. **Kiểm trên trang web cũ** (chủ dự án đề nghị; dùng trình duyệt điều khiển tự động, 2026-12-08): mở trang chi tiết của `Barbell_Bench_Press_-_Medium_Grip` (en), `90_90_Hamstring` và `Ab_Crunch_Machine` (vi). Nội dung hiển thị khớp từng chữ với `ref-en`/`ref-vi` và với code đã chuyển: mô tả, bước, cách thở, lỗi thường gặp, an toàn, dụng cụ. Các bước của bài free-exercise-db vẫn là tiếng Anh trên trang vi, xác nhận phạm vi dịch. Hai chỗ khác, không phải dữ liệu:
    - trang hiện gợi ý đã chỉnh theo mục tiêu trong hồ sơ ("Theo mục tiêu của bạn…", ví dụ nghỉ "1:15 phút"), phần này thuộc Mốc 9;
    - hoạt động cardio có màn hình riêng (chương trình, MET), thuộc Mốc 8. Tên hoạt động cardio được dịch ở bản vi ("Running" → "Chạy bộ"), cần chủ dự án quyết ở NV8.
+8. **NV8, tên cardio tiếng Việt (chủ dự án chọn 2026-12-08):** bản web dịch tên 10 hoạt động cardio ("Running" → "Chạy bộ"). Schema thêm trường tuỳ chọn `nameVi`, chỉ có ở 10 hoạt động này; tên các bài khác vẫn giữ tiếng Anh như đề xuất.
+9. **NV8, bài viết tay không cần dịch thêm:** trong 41 bài viết tay, đúng 29 bài có nội dung chữ và cả 29 đều có bản Việt trong bundle (khớp số bước, số lỗi, có/không có cách thở). 12 bài còn lại chỉ ghi đè tên hoặc gợi ý. Vì vậy phần "bản vi cho 12 bài viết tay còn thiếu" ở NV12 không còn cần.
+10. **NV8, cách tạo `curated.ts`/`extras.ts`:** sinh một lần từ bundle bằng công cụ trong scratchpad (bảng `Sh`/`b6`, từ điển gộp, kết quả `K6`/`V6`), rồi format bằng Prettier. Đầu file ghi rõ nguồn và từ nay sửa trực tiếp, không sinh lại. Hai file dài 3.273 dòng, chủ yếu là nội dung song ngữ. Phần kiểm "id bài viết tay có trong nguồn thô" chuyển sang NV14 (test file dữ liệu đã sinh), vì repo không lưu dữ liệu thô.
