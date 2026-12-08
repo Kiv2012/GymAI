@@ -187,3 +187,9 @@ Ghi theo lô. Bản `en` trong file lô vẫn giữ nguyên nguồn.
 | 08 | Seated_Leg_Curl, Side_Wrist_Pull | 2 | Nhắc sách gốc / "as pictured" | Bỏ |
 | 08 | Single-Leg_High_Box_Squat, Reverse_Grip_Triceps_Pushdown, Rickshaw_Deadlift, Seated_Good_Mornings, See-Saw_Press_Alternating_Side_Press, Side_Hop-Sprint, Single-Arm_Push-Up | — | Lỗi gõ, dấu chấm thừa | Dịch theo ý đúng |
 | 08 | Rope_Crunch, Rope_Straight-Arm_Pulldown, Sandbag_Load, Scapular_Pull-Up, Scissor_Kick, Seated_Band_Hamstring_Curl, Seated_Close-Grip_Concentration_Barbell_Curl, Seated_Leg_Curl, Seated_Overhead_Stretch, Shotgun_Row | — | Đơn vị Anh | Đổi sang hệ mét |
+| 02 | Adductor, Alternate_Leg_Diagonal_Bound, Alternating_Renegade_Row, Band_Good_Morning_Pull_Through, Band_Hip_Adductions, Barbell_Ab_Rollout, Barbell_Step_Ups, Behind_Head_Chest_Stretch, Bent-Arm_Dumbbell_Pullover, Bent_Press | — | Lỗi gõ, thiếu chữ, câu lủng củng | Dịch theo ý đúng |
+| 02 | Barbell_Rear_Delt_Row | 1 | "wide (higher than shoulder width)" | "rộng hơn vai" |
+| 02 | Barbell_Squat | 3 | "any of the three stances discussed in the foot stances section" (nhắc sách gốc) | "bạn có thể đứng hẹp hơn hoặc rộng hơn tuỳ mục tiêu" |
+| 02 | Bent_Over_Two-Arm_Long_Bar_Row | 3 | "…put your other hand on your knee" (chép nhầm từ bản một tay) | Bỏ vế này (chờ chủ dự án chốt) |
+| 02 | Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row | 5 | "I recommend using…" (người viết nói về mình) | "nên dùng…" |
+| 02 | Alternate_Heel_Touchers, Ankle_Circles, Arm_Circles, Band_Good_Morning, Barbell_Ab_Rollout, Barbell_Ab_Rollout_-_On_Knees, Barbell_Guillotine_Bench_Press, Barbell_Seated_Calf_Raise, Battling_Ropes, Bench_Jump, Bent-Knee_Hip_Raise, Bent_Over_One-Arm_Long_Bar_Row, Bent_Over_Two-Arm_Long_Bar_Row, Board_Press, Body_Tricep_Press, Box_Skip | — | Đơn vị Anh | Đổi sang hệ mét |

@@ -128,7 +128,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test translate`. Mong đợi: passed; số bài thiếu bản dịch giảm theo từng lô, về 0 ở lô cuối
   - Mỗi lô một commit: `feat(du-lieu): dịch lô NN`
   - Các lô:
-    - [ ] lô 02
+    - [x] lô 02
     - [x] lô 03
     - [x] lô 04
     - [x] lô 05
