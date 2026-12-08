@@ -99,6 +99,8 @@ export function validateCatalog(candidate: ExerciseCatalog): ExerciseCatalog {
     }
     return `${issue.path.join('.')} (${issue.message})`;
   });
+  const more = result.error.issues.length - messages.length;
+  if (more > 0) messages.push(`… và ${more} lỗi khác`);
   throw new Error(`Danh mục sai schema:\n${messages.join('\n')}`);
 }
 

@@ -127,6 +127,16 @@ describe('validateCatalog', () => {
     };
     expect(() => validateCatalog(broken)).toThrow(/Zottman_Curl.*safety\.vi/);
   });
+
+  it('nhiều hơn 20 lỗi thì vẫn báo tổng số lỗi', () => {
+    const catalog = build();
+    const broken = {
+      ...catalog,
+      exercises: catalog.exercises.map((e) => ({ ...e, safety: { en: '', vi: '' } })),
+    };
+    // 14 bài, mỗi bài sai 2 trường: 28 lỗi, chỉ in 20.
+    expect(() => validateCatalog(broken)).toThrow('… và 8 lỗi khác');
+  });
 });
 
 describe('serializeCatalog', () => {
