@@ -60,7 +60,7 @@ Nguồn: `assets/index-BVq7BJYt.js` của bản web. Chuyển thành code dễ �
   - Kiểm tra: `pnpm test classify labels`. Mong đợi: passed
   - Commit: `feat(du-lieu): phân loại và nhóm cơ theo quy tắc FitTrack`
 
-- [ ] **5. Nhóm cơ con (`subGroups`)**
+- [x] **5. Nhóm cơ con (`subGroups`)**
   - File: `scripts/exercise-data/classify.ts`, `scripts/exercise-data/__tests__/classify.test.ts`
   - Test (YC-04): rear/side/front delts theo tên; Lats với pull-up/pulldown; bài không phải strength thì không có `subGroups`
   - Kiểm tra: `pnpm test classify`. Mong đợi: passed

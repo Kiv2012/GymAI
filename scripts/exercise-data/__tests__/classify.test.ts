@@ -7,6 +7,7 @@ import {
   kindOf,
   levelOf,
   mechanicOf,
+  subGroupsOf,
   type ClassifyInput,
 } from '../classify.ts';
 
@@ -115,5 +116,102 @@ describe('equipmentOf, levelOf, mechanicOf', () => {
     expect(mechanicOf('compound')).toBe('Compound');
     expect(mechanicOf('isolation')).toBe('Isolation');
     expect(mechanicOf(null)).toBeNull();
+  });
+});
+
+describe('subGroupsOf', () => {
+  const base = {
+    kind: 'strength' as const,
+    force: 'push' as const,
+    groups: ['Shoulders'] as const,
+    primaryMuscles: ['shoulders'] as const,
+  };
+
+  it('bài không phải strength thì không có nhóm cơ con', () => {
+    expect(subGroupsOf({ ...base, name: 'Rear Delt Stretch', kind: 'mobility' })).toEqual([]);
+  });
+
+  it.each([
+    ['Reverse Flyes', 'Rear delts'],
+    ['Face Pull', 'Rear delts'],
+    ['Side Lateral Raise', 'Side delts'],
+    ['Upright Barbell Row', 'Side delts'],
+    ['Seated Barbell Military Press', 'Front delts'],
+  ])('vai: %s → %s', (name, sub) => {
+    expect(subGroupsOf({ ...base, name })).toEqual([sub]);
+  });
+
+  it('vai có thể vừa Side vừa Front', () => {
+    expect(subGroupsOf({ ...base, name: 'Front Lateral Raise' })).toEqual([
+      'Side delts',
+      'Front delts',
+    ]);
+  });
+
+  it('vai không khớp tên: bài kéo có row/fly/raise là Rear, còn lại là Front', () => {
+    expect(subGroupsOf({ ...base, name: 'Cable Row Thing', force: 'pull' })).toEqual([
+      'Rear delts',
+    ]);
+    expect(subGroupsOf({ ...base, name: 'Arm Circles', force: 'pull' })).toEqual(['Front delts']);
+  });
+
+  it('Lats cho cơ xô hoặc pull-up/pulldown trong nhóm Back; không thêm Upper back cho pull-up', () => {
+    expect(
+      subGroupsOf({ ...base, name: 'Pullups', primaryMuscles: ['middle back'], groups: ['Back'] }),
+    ).toEqual(['Lats']);
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Seated Row',
+        primaryMuscles: ['middle back'],
+        groups: ['Back'],
+      }),
+    ).toEqual(['Upper back']);
+  });
+
+  it('Lower back, Upper chest, Obliques, Adductors, Abductors', () => {
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Hyperextensions',
+        primaryMuscles: ['lower back'],
+        groups: ['Core', 'Back'],
+      }),
+    ).toEqual(['Lower back']);
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Incline Dumbbell Press',
+        primaryMuscles: ['chest'],
+        groups: ['Chest'],
+      }),
+    ).toEqual(['Upper chest']);
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Incline Push-Up',
+        primaryMuscles: ['chest'],
+        groups: ['Chest'],
+      }),
+    ).toEqual([]);
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Russian Twist',
+        primaryMuscles: ['abdominals'],
+        groups: ['Abs'],
+      }),
+    ).toEqual(['Obliques']);
+    expect(
+      subGroupsOf({
+        ...base,
+        name: 'Adductor',
+        primaryMuscles: ['adductors'],
+        groups: ['Quadriceps'],
+      }),
+    ).toEqual(['Adductors']);
+    expect(
+      subGroupsOf({ ...base, name: 'Clam', primaryMuscles: ['abductors'], groups: ['Glutes'] }),
+    ).toEqual(['Abductors']);
   });
 });

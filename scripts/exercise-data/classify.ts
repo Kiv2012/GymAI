@@ -6,6 +6,7 @@ import type {
   Level,
   Mechanic,
   MuscleGroup,
+  SubGroup,
 } from '../../src/lib/exercise-catalog/schema.ts';
 import type { RawExercise, RawMuscle } from './source.ts';
 
@@ -79,6 +80,66 @@ export function groupsOf(input: ClassifyInput): MuscleGroup[] {
   if (input.primaryMuscles.includes('lower back')) groups.add('Back');
   if (groups.size === 0) groups.add('Full Body');
   return [...groups];
+}
+
+// Nhận diện nhóm cơ con theo tên bài (chữ thường), chép từ bản web.
+const REAR_DELT_NAME =
+  /rear|reverse fly|reverse flye|back fly|back flye|pull.?apart|face pull|external rotation|row to neck|sled reverse|bent.?over.*(lateral|raise)/;
+const SIDE_DELT_NAME =
+  /lateral|deltoid raise|upright.*row|iron cross|scaption|crucifix|car drivers|^dumbbell raise$|lu raise|y.?raise/;
+const FRONT_DELT_NAME =
+  /front|press|jerk|thruster|handstand|overhead|over head|above head|jammer|log lift|halo|shoulder raise|single dumbbell raise|pike/;
+const UPPER_CHEST_NAME =
+  /incline(?!.*push.?up)|low.?to.?high|reverse.?grip bench|landmine press|guillotine/;
+const OBLIQUES_NAME =
+  /oblique|side bend|russian twist|wood ?chop|side plank|windmill|twist|side jackknife|saxon|pallof|side crunch|landmine 180|bicycle|cross.?body crunch|elbow to knee|side bridge|suitcase/;
+const VERTICAL_PULL_NAME = /pull.?up|chin|pull.?down|muscle up/;
+
+export type SubGroupInput = {
+  /** Tên hiển thị (tên viết tay nếu có). */
+  name: string;
+  kind: ExerciseKind;
+  force: RawExercise['force'];
+  /** Nhóm cơ đã tính (hoặc nhóm viết tay nếu có). */
+  groups: readonly MuscleGroup[];
+  primaryMuscles: readonly RawMuscle[];
+};
+
+/** Nhóm cơ con cho bài strength (dùng ở bản đồ cơ, Mốc 4). */
+export function subGroupsOf(input: SubGroupInput): SubGroup[] {
+  if (input.kind !== 'strength') return [];
+  const name = input.name.toLowerCase();
+  const primary = input.primaryMuscles;
+  const subs = new Set<SubGroup>();
+
+  if (primary.includes('shoulders')) {
+    if (REAR_DELT_NAME.test(name)) {
+      subs.add('Rear delts');
+    } else {
+      if (SIDE_DELT_NAME.test(name)) subs.add('Side delts');
+      if (FRONT_DELT_NAME.test(name)) subs.add('Front delts');
+      if (subs.size === 0) {
+        subs.add(
+          input.force === 'pull' && /row|fly|flye|raise/.test(name) ? 'Rear delts' : 'Front delts',
+        );
+      }
+    }
+  }
+
+  const isVerticalPull = VERTICAL_PULL_NAME.test(name);
+  if (primary.includes('lats') || (isVerticalPull && input.groups.includes('Back')))
+    subs.add('Lats');
+  if ((primary.includes('middle back') || primary.includes('traps')) && !isVerticalPull) {
+    subs.add('Upper back');
+  }
+  if (primary.includes('lower back')) subs.add('Lower back');
+  if (input.groups.includes('Chest') && UPPER_CHEST_NAME.test(name)) subs.add('Upper chest');
+  if ((input.groups.includes('Abs') || input.groups.includes('Core')) && OBLIQUES_NAME.test(name)) {
+    subs.add('Obliques');
+  }
+  if (primary.includes('adductors')) subs.add('Adductors');
+  if (primary.includes('abductors')) subs.add('Abductors');
+  return [...subs];
 }
 
 const EQUIPMENT_BY_RAW: Record<NonNullable<RawExercise['equipment']>, Equipment> = {
