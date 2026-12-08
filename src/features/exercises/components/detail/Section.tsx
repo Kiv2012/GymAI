@@ -4,9 +4,15 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ui';
 import { spacing } from '@/theme';
 
-export function Section({ title, children }: { title: string; children: ReactNode }) {
+export type SectionProps = {
+  title: string;
+  children: ReactNode;
+  testID?: string;
+};
+
+export function Section({ title, children, testID }: SectionProps) {
   return (
-    <View style={styles.section}>
+    <View style={styles.section} testID={testID}>
       <ThemedText variant="subtitle" accessibilityRole="header">
         {title}
       </ThemedText>

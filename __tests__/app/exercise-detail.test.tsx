@@ -1,4 +1,8 @@
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+
+import { displayName } from '@/features/exercises/logic/display';
+import { findSimilar } from '@/features/exercises/logic/similar';
+import { getExerciseById, getExercises } from '@/lib/exercise-catalog';
 
 const BENCH = '/exercise/Barbell_Bench_Press_-_Medium_Grip';
 
@@ -59,3 +63,53 @@ describe('trang chi tiết bài tập (YC-14)', () => {
     expect(router.getPathname()).toBe('/exercises');
   });
 });
+
+describe('bài tương tự (YC-15)', () => {
+  const bench = getExerciseById('Barbell_Bench_Press_-_Medium_Grip')!;
+  const similar = findSimilar(bench, getExercises());
+
+  it('bench press có mục "Bài tương tự" với đúng các bài đã chọn, không có chính nó', async () => {
+    await renderRouter('./app', { initialUrl: BENCH });
+
+    const list = within(screen.getByTestId('similar-list'));
+    expect(screen.getByRole('header', { name: 'Bài tương tự' })).toBeOnTheScreen();
+    const rows = list.getAllByRole('button');
+    expect(rows).toHaveLength(similar.length);
+    similar.forEach((e, i) => {
+      expect(rows[i]).toHaveAccessibleName(new RegExp(`^${escape(displayName(e))},`));
+    });
+    expect(list.queryByRole('button', { name: /^Barbell Bench Press,/ })).toBeNull();
+  });
+
+  it('chạm một bài tương tự thì mở bài đó; quay lại thì về bench press', async () => {
+    const router = await renderRouter('./app', { initialUrl: BENCH });
+    const target = similar[0]!;
+
+    await fireEvent.press(within(screen.getByTestId('similar-list')).getAllByRole('button')[0]!);
+
+    expect(router.getPathname()).toBe(`/exercise/${target.id}`);
+    expect(await screen.findByRole('header', { name: displayName(target) })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Quay lại' }));
+
+    expect(router.getPathname()).toBe(BENCH);
+    expect(screen.getByRole('header', { name: 'Barbell Bench Press' })).toBeOnTheScreen();
+  });
+});
+
+describe('id không tồn tại (YC-16)', () => {
+  it('hiện "Không tìm thấy bài tập"; chạm nút thì về thư viện', async () => {
+    const router = await renderRouter('./app', { initialUrl: '/exercise/khong-ton-tai' });
+
+    expect(screen.getByRole('header', { name: 'Không tìm thấy bài tập' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Về thư viện' }));
+
+    expect(router.getPathname()).toBe('/exercises');
+    expect(screen.getByRole('header', { name: 'Bài tập' })).toBeOnTheScreen();
+  });
+});
+
+function escape(text: string) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}

@@ -101,7 +101,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test __tests__/app`. Mong đợi: passed
   - Commit: `feat(thu-vien): trang chi tiết bài tập`
 
-- [ ] **9. Bài tương tự và id không tồn tại**
+- [x] **9. Bài tương tự và id không tồn tại**
   - File: `screens/ExerciseDetailScreen.tsx`, `components/detail/SimilarList.tsx`, test
   - Test (YC-15, YC-16):
     - bench press có mục "Bài tương tự", không chứa chính nó;

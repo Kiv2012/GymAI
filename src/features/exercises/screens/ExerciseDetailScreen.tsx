@@ -2,9 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Screen, ThemedText } from '@/components/ui';
+import { MessageScreen, Screen, ThemedText } from '@/components/ui';
 import {
   getExerciseById,
+  getExercises,
   KIND_LABELS,
   LEVEL_LABELS,
   MUSCLE_GROUP_LABELS,
@@ -15,8 +16,10 @@ import { spacing, useTheme } from '@/theme';
 
 import { IllustrationPlaceholder } from '../components/detail/IllustrationPlaceholder';
 import { Section } from '../components/detail/Section';
+import { SimilarList } from '../components/detail/SimilarList';
 import { TagList } from '../components/detail/TagList';
 import { displayName, equipmentText } from '../logic/display';
+import { findSimilar } from '../logic/similar';
 import { strings } from '../strings';
 
 // Dữ liệu ghi "—" khi không có thời gian nghỉ (ví dụ cardio): khi đó ẩn dòng "Nghỉ".
@@ -28,10 +31,24 @@ export function ExerciseDetailScreen() {
   const router = useRouter();
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/exercises'));
 
+  if (!exercise) {
+    return (
+      <MessageScreen
+        title={strings.notFoundTitle}
+        message={strings.notFoundMessage}
+        actionLabel={strings.backToLibrary}
+        onAction={() => router.replace('/exercises')}
+      />
+    );
+  }
+
   return (
     <Screen>
       <BackButton onPress={goBack} />
-      {exercise && <ExerciseDetail exercise={exercise} />}
+      <ExerciseDetail
+        exercise={exercise}
+        onOpen={(other) => router.push({ pathname: '/exercise/[id]', params: { id: other.id } })}
+      />
     </Screen>
   );
 }
@@ -52,7 +69,13 @@ function BackButton({ onPress }: { onPress: () => void }) {
   );
 }
 
-function ExerciseDetail({ exercise: e }: { exercise: Exercise }) {
+function ExerciseDetail({
+  exercise: e,
+  onOpen,
+}: {
+  exercise: Exercise;
+  onOpen: (exercise: Exercise) => void;
+}) {
   const { colors } = useTheme();
   const tags = [
     ...e.groups.map((g) => MUSCLE_GROUP_LABELS[g].vi),
@@ -114,6 +137,11 @@ function ExerciseDetail({ exercise: e }: { exercise: Exercise }) {
       <Section title={strings.safety}>
         <ThemedText>{e.safety.vi}</ThemedText>
       </Section>
+      <SimilarList
+        title={strings.similar}
+        exercises={findSimilar(e, getExercises())}
+        onOpen={onOpen}
+      />
     </ScrollView>
   );
 }

@@ -30,4 +30,8 @@ export const strings = {
   breathing: 'Cách thở',
   mistakes: 'Lỗi thường gặp',
   safety: 'An toàn',
+  similar: 'Bài tương tự',
+  notFoundTitle: 'Không tìm thấy bài tập',
+  notFoundMessage: 'Bài tập này không có trong thư viện, hoặc đường dẫn đã sai.',
+  backToLibrary: 'Về thư viện',
 } as const;
