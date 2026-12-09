@@ -47,9 +47,15 @@ app/                     # Expo Router: chỉ re-export screen, mỏng
   +not-found.tsx
   (tabs)/_layout.tsx     # 5 tab, icon Ionicons
   (tabs)/{index,workout,exercises,progress,profile}.tsx
+  exercise/[id].tsx      # chi tiết bài tập (Stack gốc, ngoài tab)
 __tests__/app/           # test route (không đặt trong app/)
 src/
-  features/{home,workout,exercises,progress,profile}/screens/   # đang là màn hình giữ chỗ
+  features/exercises/    # thư viện bài tập (Mốc 3):
+    logic/               #   hàm thuần: chuẩn hoá chữ, chỉ mục tìm kiếm, lọc, nhóm con, bài tương tự
+    components/          #   ChipRow, SearchBar, ExerciseRow, FilterSheet (Modal), detail/*
+    screens/             #   ExercisesScreen (FlashList), ExerciseDetailScreen
+    strings.ts           #   chuỗi giao diện tiếng Việt, gom một chỗ
+  features/{home,workout,progress,profile}/screens/   # đang là màn hình giữ chỗ
   features/auth/  db/  sync/                                     # thư mục giữ chỗ (.gitkeep)
   lib/exercise-catalog/  # schema Zod, nhãn en/vi, API getExercises/getExerciseById (đọc JSON tĩnh)
   components/ui/         # Screen, ThemedText, Button, MessageScreen, ComingSoon, ErrorFallback
@@ -61,13 +67,15 @@ scripts/exercise-data/   # script Node sinh danh mục: tải nguồn ghim, quy 
 eas.json  app.config.ts  eslint.config.js  jest.config.js
 ```
 
-Dự kiến thêm: `supabase/{migrations,functions}/`, các route `exercise/[id]`, `workout/session`.
+Dự kiến thêm: `supabase/{migrations,functions}/`, route `workout/session`.
+
+Thư viện bài tập đọc danh mục tĩnh qua `getExercises()`: chỉ mục tìm kiếm (chữ không dấu của từng bài) dựng một lần khi nạp màn hình, lọc là hàm thuần chạy mỗi lần render (React Compiler ghi nhớ). Danh sách dùng `@shopify/flash-list`. Màn hình không gọi mạng và không nạp zod lúc chạy (chỉ `import type` từ `schema.ts`; khoá liệt kê lấy từ `labels.ts`).
 
 ## Các module chính
 
 | Module | Trách nhiệm | Thư mục | Phụ thuộc vào |
 |---|---|---|---|
-| exercises | Danh sách, lọc, bản đồ cơ, chi tiết bài | `src/features/exercises` | `src/lib/exercise-catalog` |
+| exercises | Danh sách, tìm không dấu, lọc, chi tiết bài, bài tương tự (bản đồ cơ: Mốc 4) | `src/features/exercises` | `src/lib/exercise-catalog`, `@shopify/flash-list` |
 | exercise-catalog | Kiểu `Exercise`, nhãn en/vi, đọc danh mục tĩnh (không gọi mạng, không nạp zod lúc chạy) | `src/lib/exercise-catalog` | `assets/data/exercises.json` |
 | routines | Routine, routine mẫu, kế hoạch tuần | `src/features/routines` | db, exercises (qua id) |
 | workout | Phiên tập, ghi set, đồng hồ nghỉ, nhắc lịch | `src/features/workout` | db, notifications |

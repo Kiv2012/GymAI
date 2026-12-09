@@ -27,6 +27,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // Ẩn thanh tab khi bàn phím mở: trên Android thanh tab bị đẩy lên trên bàn phím, chiếm chỗ của nội dung.
+        tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {

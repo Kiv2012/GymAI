@@ -17,4 +17,6 @@ Theo [Keep a Changelog](https://keepachangelog.com) và [SemVer](https://semver.
 - Lint chặn code sản phẩm import `src/test-utils`.
 - Test hồi quy cho cấu hình lint (ranh giới import, luật kiểm kiểu) và ngưỡng độ phủ 80%.
 - Danh mục 889 bài tập song ngữ Anh–Việt (`assets/data/exercises.json`), đọc offline qua `getExercises()` và `getExerciseById()`. Mỗi bài có phân loại, nhóm cơ, gợi ý set/rep/nghỉ, các bước, lỗi thường gặp, an toàn, cách thở; không kèm ảnh bên thứ ba.
+- Thư viện bài tập ở tab Exercises (màn "Bài tập"): danh sách 889 bài cuộn bằng FlashList, tìm không dấu theo tên, nhóm cơ, dụng cụ; lọc theo loại bài, nhóm cơ, nhóm cơ con, Compound, và bảng chọn nhiều dụng cụ, độ khó; nút "Xoá lọc".
+- Trang chi tiết bài tập `/exercise/[id]`: khung ảnh giữ chỗ, gợi ý set/rep và nghỉ, mô tả, cơ chính và phụ, các bước, cách thở, lỗi thường gặp, an toàn, tối đa 6 bài tương tự; id sai thì hiện "Không tìm thấy bài tập".
 - Script `pnpm data:exercises` sinh danh mục từ free-exercise-db (ghim commit, kiểm SHA-256), quy tắc và bài viết tay của FitTrack, và bản dịch đã duyệt.

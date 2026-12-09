@@ -11,12 +11,13 @@ function getTab(name: string) {
   });
 }
 
+// header: tiêu đề màn hình khi khác nhãn tab (thư viện bài tập đã Việt hoá, nhãn tab thì chưa).
 const TABS = [
-  { name: 'Home', path: '/', icon: 'home' },
-  { name: 'Workout', path: '/workout', icon: 'barbell' },
-  { name: 'Exercises', path: '/exercises', icon: 'list' },
-  { name: 'Progress', path: '/progress', icon: 'stats-chart' },
-  { name: 'Profile', path: '/profile', icon: 'person' },
+  { name: 'Home', header: 'Home', path: '/', icon: 'home' },
+  { name: 'Workout', header: 'Workout', path: '/workout', icon: 'barbell' },
+  { name: 'Exercises', header: 'Bài tập', path: '/exercises', icon: 'list' },
+  { name: 'Progress', header: 'Progress', path: '/progress', icon: 'stats-chart' },
+  { name: 'Profile', header: 'Profile', path: '/profile', icon: 'person' },
 ];
 
 describe('điều hướng tab', () => {
@@ -33,13 +34,13 @@ describe('điều hướng tab', () => {
 
   it.each(TABS.slice(1))(
     'chạm tab $name thì hiện màn hình $name và tab đó được chọn',
-    async ({ name, path }) => {
+    async ({ name, header, path }) => {
       const router = await renderRouter('./app', { initialUrl: '/' });
 
       await fireEvent.press(getTab(name));
 
       expect(router.getPathname()).toBe(path);
-      expect(await screen.findByRole('header', { name })).toBeOnTheScreen();
+      expect(await screen.findByRole('header', { name: header })).toBeOnTheScreen();
       expect(getTab(name)).toBeSelected();
       expect(getTab('Home')).not.toBeSelected();
     },
