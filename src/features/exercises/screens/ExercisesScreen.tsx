@@ -20,7 +20,7 @@ import { ExerciseRow } from '../components/ExerciseRow';
 import { FilterSheet } from '../components/FilterSheet';
 import { SearchBar } from '../components/SearchBar';
 import { ViewModeSwitch } from '../components/ViewModeSwitch';
-import { filterRegions, type BodySide } from '../logic/bodyMap';
+import { filterRegions, filtersForRegion, type BodySide } from '../logic/bodyMap';
 import {
   EMPTY_FILTERS,
   filterExercises,
@@ -167,7 +167,18 @@ export function ExercisesScreen() {
             value={side}
             onChange={setSide}
           />
-          <BodyMap side={side} regions={filterRegions(filters, side)} scale={1.4} />
+          <BodyMap
+            side={side}
+            regions={filterRegions(filters, side)}
+            scale={1.4}
+            onRegionPress={(slug, pressedSide) => {
+              const next = filtersForRegion(filters, slug, pressedSide, exercises);
+              // Vùng bị khoá: filtersForRegion trả về chính bộ lọc cũ, nên ở lại Bản đồ (YC-19).
+              if (next === filters) return;
+              setFilters(next);
+              setViewMode('list');
+            }}
+          />
           <ThemedText muted style={styles.hint}>
             {strings.bodyMapHint}
           </ThemedText>

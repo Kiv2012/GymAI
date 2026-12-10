@@ -74,7 +74,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test __tests__/app`. Mong đợi: passed, kể cả `tabs.test.tsx`
   - Commit: `feat(ban-do-co): chế độ xem bản đồ trong thư viện`
 
-- [ ] **6. Chạm vùng để lọc, tô vùng đang lọc**
+- [x] **6. Chạm vùng để lọc, tô vùng đang lọc**
   - File: `screens/ExercisesScreen.tsx`, `__tests__/app/exercises.test.tsx`
   - Test (YC-19):
     - kịch bản vai sau: số đếm khớp hàm lọc;

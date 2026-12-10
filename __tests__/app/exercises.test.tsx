@@ -411,3 +411,125 @@ describe('thư viện bài tập: chế độ Danh sách / Bản đồ (YC-18, Y
     }
   });
 });
+
+describe('thư viện bài tập: chạm vùng cơ để lọc (YC-19)', () => {
+  /** Vùng trên bản đồ. Cả cây hình bị giấu khỏi trình đọc màn hình (YC-21) nên phải tìm cả phần ẩn. */
+  const region = (side: 'front' | 'back', slug: string) =>
+    screen.getByTestId(`body-${side}-${slug}`, { includeHiddenElements: true });
+
+  /** Mức tô mà mock của thư viện ghi lại: 0 là không tô, 1 là tô đậm. */
+  const intensity = (side: 'front' | 'back', slug: string) => {
+    const text = region(side, slug).props.accessibilityValue.text as string;
+    const m = /^intensity:(\d+)/.exec(text);
+    if (m === null) throw new Error(`accessibilityValue lạ: ${text}`);
+    return Number(m[1]);
+  };
+
+  async function openMap(side: 'front' | 'back' = 'front') {
+    await fireEvent.press(chip('Bản đồ'));
+    if (side === 'back') await fireEvent.press(chip('Sau'));
+  }
+
+  it('chạm vùng vai ở mặt sau thì về Danh sách với "Vai" và "Vai sau" được chọn', async () => {
+    await openLibrary();
+    await openMap('back');
+
+    await fireEvent.press(region('back', 'deltoids'));
+
+    expect(screen.getByTestId('exercise-list')).toBeOnTheScreen();
+    expect(chip('Danh sách')).toBeSelected();
+    expect(chip('Vai')).toBeSelected();
+    expect(chip('Vai sau')).toBeSelected();
+    expect(
+      screen.getByText(`${countFor({ group: 'Shoulders', subGroup: 'Rear delts' })} bài`),
+    ).toBeOnTheScreen();
+  });
+
+  it('chạm vùng vai ở mặt trước thì chọn "Vai trước", không phải "Vai sau"', async () => {
+    await openLibrary();
+    await openMap('front');
+
+    await fireEvent.press(region('front', 'deltoids'));
+
+    expect(chip('Vai')).toBeSelected();
+    expect(chip('Vai trước')).toBeSelected();
+    expect(chip('Vai sau')).not.toBeSelected();
+  });
+
+  it('giữ bộ lọc khác: đang chọn "Giãn cơ" thì chạm vùng ngực chỉ thêm "Ngực"', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Giãn cơ'));
+    await openMap('front');
+
+    await fireEvent.press(region('front', 'chest'));
+
+    expect(chip('Giãn cơ')).toBeSelected();
+    expect(chip('Ngực')).toBeSelected();
+    // Không có bài giãn cơ nào ở Ngực trên, nên chip nhóm con không được đặt.
+    expect(screen.queryByRole('button', { name: 'Ngực trên' })).toBeNull();
+    expect(
+      screen.getByText(`${countFor({ kind: 'mobility', group: 'Chest' })} bài`),
+    ).toBeOnTheScreen();
+  });
+
+  it('giữ chữ đang tìm và bộ lọc Compound khi chạm vùng cơ', async () => {
+    await openLibrary();
+    await fireEvent.changeText(searchBox(), 'press');
+    await fireEvent.press(chip('Compound'));
+    await openMap('front');
+
+    await fireEvent.press(region('front', 'chest'));
+
+    expect(searchBox().props.value).toBe('press');
+    expect(chip('Compound')).toBeSelected();
+    expect(
+      screen.getByText(`${countFor({ query: 'press', compoundOnly: true, group: 'Chest' })} bài`),
+    ).toBeOnTheScreen();
+  });
+
+  it('đang lọc Lưng + Lưng dưới thì mở Bản đồ mặt sau chỉ tô lower-back', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Lưng'));
+    await fireEvent.press(chip('Lưng dưới'));
+    await openMap('back');
+
+    expect(intensity('back', 'lower-back')).toBe(1);
+    for (const slug of ['upper-back', 'trapezius', 'deltoids', 'gluteal', 'hamstring']) {
+      expect({ slug, intensity: intensity('back', slug) }).toEqual({ slug, intensity: 0 });
+    }
+  });
+
+  it('không có bộ lọc nhóm cơ thì không vùng nào được tô', async () => {
+    await openLibrary();
+    await openMap('front');
+
+    for (const slug of ['chest', 'abs', 'deltoids', 'quadriceps']) {
+      expect({ slug, intensity: intensity('front', slug) }).toEqual({ slug, intensity: 0 });
+    }
+  });
+
+  it('"Xoá lọc" ở chế độ Bản đồ thì bỏ tô và số đếm về tổng', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Ngực'));
+    await openMap('front');
+    expect(intensity('front', 'chest')).toBe(1);
+
+    await fireEvent.press(chip('Xoá lọc'));
+
+    expect(intensity('front', 'chest')).toBe(0);
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+    // Vẫn ở chế độ Bản đồ sau khi xoá lọc.
+    expect(screen.getByLabelText('Bản đồ cơ, mặt trước')).toBeOnTheScreen();
+  });
+
+  it('chạm vùng không ứng với nhóm cơ nào (đầu) thì không đổi gì', async () => {
+    await openLibrary();
+    await openMap('front');
+
+    await fireEvent.press(region('front', 'head'));
+
+    expect(screen.getByLabelText('Bản đồ cơ, mặt trước')).toBeOnTheScreen();
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Xoá lọc' })).toBeNull();
+  });
+});
