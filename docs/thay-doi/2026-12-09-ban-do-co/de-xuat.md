@@ -1,6 +1,6 @@
 # Đề xuất: Bản đồ cơ (Mốc 4)
 
-- **Trạng thái:** Đã duyệt (2026-12-10)
+- **Trạng thái:** Đang làm (2026-12-10)
   <!-- Nháp → Đã duyệt (ngày) → Đang làm → Đã làm → Xong (xác nhận ngày) -->
 - **Loại:** tính năng mới
 - **Mức:** Vừa. Mốc này thêm thư viện ngoài (`react-native-body-highlighter` và `react-native-svg`), là dấu hiệu của mức Lớn. Đề nghị giữ mức Vừa vì việc chỉ đụng feature `exercises`, `react-native-svg` có trong danh sách chính thức của Expo SDK 58, và Mốc 3 đã làm theo cách tương tự. Chủ dự án duyệt mức Vừa ở Cổng 1 (2026-12-10).

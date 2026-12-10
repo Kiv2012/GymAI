@@ -16,7 +16,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 1: Chuẩn bị
 
-- [ ] **1. Cài thư viện và dựng thử trong Jest**
+- [x] **1. Cài thư viện và dựng thử trong Jest**
   - File: `package.json`, `pnpm-lock.yaml` (`npx expo install react-native-svg react-native-body-highlighter`), `jest.config.js` nếu cần, một test nháp
   - Test:
     - render `Body` thật (mặt trước và mặt sau) trong Jest không lỗi;

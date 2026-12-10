@@ -11,7 +11,7 @@
 | Cổng chất lượng (4 mục nợ kỹ thuật), làm trước Mốc 2 | [luu-tru/2026-12-08-cong-chat-luong](thay-doi/luu-tru/2026-12-08-cong-chat-luong/) | Xong | 2026-12-08 |
 | Dữ liệu bài tập (Mốc 2) | [luu-tru/2026-12-08-du-lieu-bai-tap](thay-doi/luu-tru/2026-12-08-du-lieu-bai-tap/) | Xong | 2026-12-08 |
 | Thư viện bài tập (Mốc 3) | [luu-tru/2026-12-08-thu-vien-bai-tap](thay-doi/luu-tru/2026-12-08-thu-vien-bai-tap/) | Xong | 2026-12-08 |
-| Bản đồ cơ (Mốc 4) | [2026-12-09-ban-do-co](thay-doi/2026-12-09-ban-do-co/) | Đã duyệt | 2026-12-10 |
+| Bản đồ cơ (Mốc 4) | [2026-12-09-ban-do-co](thay-doi/2026-12-09-ban-do-co/) | Đang làm | 2026-12-10 |
 
 ## Sắp làm (theo thứ tự ưu tiên)
 
