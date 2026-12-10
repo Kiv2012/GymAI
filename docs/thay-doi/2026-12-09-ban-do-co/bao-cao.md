@@ -76,7 +76,12 @@ Android thật.
   Đề xuất: chủ dự án chốt một trong hai hướng:
     (a) giữ nguyên, thêm test khẳng định đây là có chủ ý, và ghi rõ câu này vào đặc tả khi gộp;
     (b) khi nhóm con không ứng vùng nào thì tô vùng của nhóm ở mức 2 (nhạt), để bản đồ không trắng.
-  Đã xử lý: chưa
+  CHỦ DỰ ÁN CHỐT 2026-12-10: hướng (b). `filterRegions` nay có nhánh dự phòng; nhóm con nào không
+  ứng vùng nào trên CẢ HAI mặt thì tô vùng của nhóm ở mức 2. Nhóm con có vùng (ví dụ Vai sau) vẫn tô
+  đậm đúng mặt của nó, mặt kia vẫn trống. Thêm 6 test, có cả test bất biến "nhóm nào có vùng thì mọi
+  nhóm con của nhóm đó cũng tô được ở ít nhất một mặt". Đã kiểm bằng mutation test: bỏ nhánh dự phòng
+  thì 4 test đỏ.
+  Đã xử lý: rồi (commit 866725f)
 
 [TRUNG BÌNH] __tests__/bodyMap.test.ts:80-98: test bất biến chạy trên danh sách slug viết tay 7 phần tử
   Tình huống gây lỗi: sau này thêm vào REGION_TARGETS một vùng (ngoài 7 slug đó) với nhóm con không
@@ -84,7 +89,7 @@ Android thật.
   nhưng availableSubGroups không bao giờ hiện chip tương ứng → bộ lọc ẩn, chỉ xoá được bằng "Xoá lọc".
   Đề xuất: duyệt toàn bộ vùng (BODY_SIDES × SLUGS_BY_SIDE) thay vì danh sách viết tay, đúng như
   nhiem-vu.md NV2 yêu cầu ("mọi nhóm con mà bảng đặt ra").
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f)
 
 [TRUNG BÌNH] __mocks__/react-native-body-highlighter.tsx:29-101: SLUGS và ASSET_COLORS chép tay
   Tình huống gây lỗi: nâng thư viện lên bản thêm vùng mới hoặc đổi `color` của assets → mock vẫn dựng
@@ -92,7 +97,7 @@ Android thật.
   vùng giữ màu cứng. Đây đúng kiểu lỗi mà "Lệch kế hoạch" NV8 mục 1 vừa mất công phát hiện trên web.
   Đề xuất: mock tự đọc nguồn thật bằng jest.requireActual('…/dist/assets/bodyFront') và lấy slug +
   color từ đó. Một chỗ sửa giải quyết cả slug lẫn màu.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f). Mock nay đọc thẳng bodyFront/bodyBack, bỏ hẳn hai bảng chép tay.
 
 [TRUNG BÌNH] __mocks__/react-native-body-highlighter.tsx:109,121,141: mock không mô phỏng màu cứng
   #EBEBE4 mà thư viện thật trả cho vùng trong `disabledParts`
@@ -100,20 +105,21 @@ Android thật.
   "đơn giản hoá" BodyMap bằng cách truyền disabledParts={DISABLED_SLUGS}, mock sẽ báo màu theme →
   test màu vẫn xanh, còn app thật hiện đầu/bàn tay/bàn chân trắng #EBEBE4 trên nền tối.
   Đề xuất: bỏ hẳn disabledParts/hiddenParts khỏi mock (BodyMap không dùng), hoặc trả đúng #EBEBE4.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f). Đã bỏ cả hai prop khỏi mock.
 
 [TRUNG BÌNH] __tests__/BodyMapComponent.test.tsx:107-121: test màu theme chỉ duyệt SLUGS_BY_SIDE.front
   Tình huống gây lỗi: bốn vùng chỉ có ở mặt sau (upper-back, lower-back, gluteal, hamstring) chưa bao
   giờ được khẳng định là lấy màu theme. Nếu thay đổi tương lai bỏ sót nhánh mặt sau, test vẫn xanh.
   Đề xuất: it.each lồng BODY_SIDES × ['light','dark'], dùng SLUGS_BY_SIDE[side].
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f). Nay duyệt 2 mặt × 2 theme = 4 ca.
 
 [TRUNG BÌNH] __tests__/BodyMapComponent.test.tsx:77-78: không test nào chốt giá trị màu tô nhạt
   Tình huống gây lỗi: mã dùng `${colors.primary}59`. Test chỉ khẳng định "khác primary và khác
   surface", nên sửa alpha thành 0F (gần như vô hình, vi phạm YC-21 "phải phân biệt được với nền")
   vẫn xanh. Đây cũng là chỗ duy nhất phụ thuộc vào việc Android render #RRGGBBAA đúng.
   Đề xuất: chốt thẳng giá trị `${colors.light.primary}59`.
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f). Chốt thẳng giá trị, thêm test chặn alpha ngoài khoảng 0x40–0xA0.
+  Mutation test: hạ alpha xuống 0F thì 2 test đỏ.
 
 [TRUNG BÌNH] package.json:19: "react-native-body-highlighter": "^3.2.0" dùng dải caret
   Tình huống gây lỗi: nhiem-vu.md NV1 ghi rủi ro chính là tài khoản npm bị chiếm (một maintainer duy
@@ -122,7 +128,8 @@ Android thật.
   thể kéo 3.x mới mà không ai đọc lại 249 dòng mã. react-native-svg ngay dưới đã ghim đúng 15.16.0.
   Phiên chính đã kiểm chứng: package.json:19 đúng là "^3.2.0", dòng 22 là "15.16.0" (ghim chính xác).
   Đề xuất: đổi thành "3.2.0".
-  Đã xử lý: chưa
+  Đã xử lý: rồi (commit 866725f). package.json ghim "3.2.0"; pnpm-lock.yaml đồng bộ specifier;
+  `pnpm install --frozen-lockfile` vẫn ĐẠT (exit 0); bản giải quyết và integrity không đổi.
 
 [THẤP] components/BodyMap.tsx:50-59: tạo mới fillColors và mảng data mỗi lần render (react-native.md §6).
   Thực tế rất nhẹ (một component, không nằm trong item danh sách). useMemo theo [side, regions, colors]
@@ -165,3 +172,26 @@ Android thật.
 - **Bảo mật không có bề mặt mới**: không `fetch`/`http`/Supabase trong mã mới (`bundle.test.ts` chặn
   cả `SvgUri`/`SvgCssUri`/`SvgFromUri`), không bí mật, không input từ ngoài, hình SVG tĩnh đóng trong
   gói; lockfile ghim bản + integrity; một bản `react-native-svg` duy nhất.
+
+---
+
+### Chạy lại sau khi sửa — 2026-12-10 19:40, commit 866725f
+
+5 trong 7 mục TRUNG BÌNH đã xử lý theo quyết định của chủ dự án. Hai mục còn lại là [THẤP]/ghi nhận:
+diff dài hơn quy ước 400 dòng, và việc dọn câu `disabledParts` trong đặc tả khi gộp ở `/hoan-tat`.
+
+```
+Build      : ĐẠT     (npx expo export --platform android, exit 0)
+Typecheck  : ĐẠT     (0 lỗi)
+Lint       : ĐẠT     (0 lỗi, 0 cảnh báo)
+Format     : ĐẠT
+Test       : ĐẠT     (429/429 qua, 38 suite; độ phủ 99,54% dòng / 94,97% nhánh)
+                      Mã mới: BodyMap.tsx, ViewModeSwitch.tsx, MuscleMap.tsx 100% cả bốn chỉ số;
+                      bodyMap.ts 100% dòng, 96,55% nhánh
+Cài đặt    : ĐẠT     (pnpm install --frozen-lockfile, exit 0 — quan trọng vì vừa đổi dải phiên bản)
+expo-doctor: ĐẠT     (20/20)
+Bảo mật    : ĐẠT     (quét lại 6 file vừa sửa: 0 bí mật, 0 sót debug)
+Mutation   : ĐẠT     (bỏ nhánh tô nhạt → 4 test đỏ; hạ alpha 59→0F → 2 test đỏ.
+                      Test thật sự đỏ khi code sai, không phải tautology)
+```
+
