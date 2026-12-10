@@ -63,7 +63,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test BodyMap`. Mong đợi: passed
   - Commit: `feat(ban-do-co): component bản đồ cơ`
 
-- [ ] **5. Chế độ Danh sách / Bản đồ**
+- [x] **5. Chế độ Danh sách / Bản đồ**
   - File: `components/ViewModeSwitch.tsx`, `screens/ExercisesScreen.tsx`, `strings.ts`, `__tests__/app/exercises.test.tsx`
   - Test (YC-18, YC-21):
     - mặc định "Danh sách" được chọn;
@@ -188,6 +188,17 @@ file: `tsc --listFilesOnly` không liệt kê `BodyMap.test.tsx`, và `pnpm lint
 Đổi tên: `BodyMapComponent.test.tsx` (dùng mock) và `BodyMapReal.test.tsx` (dùng thư viện thật,
 phải tách file vì `jest.mock` áp cho cả file). Sau khi đổi, typecheck mới bắt được 2 lỗi kiểu
 trong file đó, xác nhận trước đó nó không hề được kiểm.
+
+### NV5. `__mocks__` ở gốc repo tự động áp, không cần `jest.mock`
+Với gói trong `node_modules`, Jest áp manual mock ở `<rootDir>/__mocks__/` **tự động**, khác với
+module của chính dự án. Hệ quả: `BodyMapReal.test.tsx` lúc đầu vẫn xanh nhưng thật ra chỉ kiểm cái
+mock, không kiểm thư viện thật. Đã thêm `jest.unmock('react-native-body-highlighter')` vào file đó
+và xác nhận lại bằng một test nháp. Mặt tốt: các test màn hình (`__tests__/app/`) nhận mock sẵn,
+không phải khai gì thêm.
+
+### NV5. Một `ViewModeSwitch` dùng cho cả hai công tắc
+Kế hoạch dự kiến `ViewModeSwitch.tsx` chỉ cho "Danh sách / Bản đồ". Công tắc "Trước / Sau" có đúng
+hành vi đó, nên dùng lại cùng component (tham số hoá kiểu khoá) thay vì viết thêm một component nữa.
 
 ### NV4. Test phải `await` cả `render` và `fireEvent`
 RNTL v13 + React 19: `render` và `fireEvent.press` trả promise. Không `await` thì `screen` báo

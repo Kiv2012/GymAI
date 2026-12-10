@@ -323,3 +323,91 @@ describe('bố cục: danh sách có đủ chỗ khi bàn phím mở', () => {
     expect(chip('Ngực')).toBeSelected();
   });
 });
+
+describe('thư viện bài tập: chế độ Danh sách / Bản đồ (YC-18, YC-21)', () => {
+  const hint =
+    'Chạm vào một vùng cơ để xem bài tập, hoặc chọn nhóm cơ bằng hàng chip ở chế độ Danh sách';
+
+  it('mặc định "Danh sách" được chọn, "Bản đồ" thì không', async () => {
+    await openLibrary();
+
+    expect(chip('Danh sách')).toBeSelected();
+    expect(chip('Bản đồ')).not.toBeSelected();
+    expect(screen.queryByLabelText('Bản đồ cơ, mặt trước')).toBeNull();
+  });
+
+  it('chạm "Bản đồ" thì thấy hình mặt trước, dòng gợi ý và dòng đếm; ẩn ô tìm, hàng chip và danh sách', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Bản đồ'));
+
+    expect(chip('Bản đồ')).toBeSelected();
+    expect(screen.getByLabelText('Bản đồ cơ, mặt trước')).toBeOnTheScreen();
+    expect(screen.getByText(hint)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Bài tập' })).toBeOnTheScreen();
+    expect(screen.getByText(`${TOTAL} bài`)).toBeOnTheScreen();
+
+    expect(screen.queryByLabelText('Tìm bài tập')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ngực' })).toBeNull();
+    expect(screen.queryByTestId('exercise-list')).toBeNull();
+  });
+
+  it('chạm "Sau" thì đổi sang hình mặt sau và nút "Sau" được chọn', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Bản đồ'));
+
+    expect(chip('Trước')).toBeSelected();
+    expect(chip('Sau')).not.toBeSelected();
+
+    await fireEvent.press(chip('Sau'));
+
+    expect(chip('Sau')).toBeSelected();
+    expect(chip('Trước')).not.toBeSelected();
+    expect(screen.getByLabelText('Bản đồ cơ, mặt sau')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Bản đồ cơ, mặt trước')).toBeNull();
+  });
+
+  it('chạm "Danh sách" thì quay lại danh sách và giữ nguyên chữ đang tìm', async () => {
+    await openLibrary();
+    await fireEvent.changeText(searchBox(), 'bench');
+    const found = countFor({ query: 'bench' });
+
+    await fireEvent.press(chip('Bản đồ'));
+    await fireEvent.press(chip('Danh sách'));
+
+    expect(searchBox().props.value).toBe('bench');
+    expect(screen.getByText(`${found} bài`)).toBeOnTheScreen();
+    expect(screen.getByTestId('exercise-list')).toBeOnTheScreen();
+  });
+
+  it('mặt đang chọn trở về "Trước" khi mở lại Bản đồ', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Bản đồ'));
+    await fireEvent.press(chip('Sau'));
+    await fireEvent.press(chip('Danh sách'));
+
+    await fireEvent.press(chip('Bản đồ'));
+
+    expect(screen.getByLabelText('Bản đồ cơ, mặt trước')).toBeOnTheScreen();
+  });
+
+  it('"Xoá lọc" vẫn hiện ở chế độ Bản đồ khi đang có bộ lọc', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Ngực'));
+
+    await fireEvent.press(chip('Bản đồ'));
+
+    expect(chip('Xoá lọc')).toBeOnTheScreen();
+    expect(screen.getByText(`${countFor({ group: 'Chest' })} bài`)).toBeOnTheScreen();
+  });
+
+  it('các nút chế độ xem và nút đổi mặt đều tự cao tối thiểu 48dp', async () => {
+    await openLibrary();
+    await fireEvent.press(chip('Bản đồ'));
+
+    for (const name of ['Danh sách', 'Bản đồ', 'Trước', 'Sau']) {
+      const style = StyleSheet.flatten(chip(name).props.style) as ViewStyle;
+      expect({ name, minHeight: Number(style.minHeight) >= 48 }).toEqual({ name, minHeight: true });
+    }
+  });
+});

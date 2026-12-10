@@ -14,10 +14,13 @@ import {
 import type { ExerciseKind, MuscleGroup, SubGroup } from '@/lib/exercise-catalog/schema';
 import { spacing } from '@/theme';
 
+import { BodyMap } from '../components/BodyMap';
 import { Chip, ChipRow, type ChipOption } from '../components/ChipRow';
 import { ExerciseRow } from '../components/ExerciseRow';
 import { FilterSheet } from '../components/FilterSheet';
 import { SearchBar } from '../components/SearchBar';
+import { ViewModeSwitch } from '../components/ViewModeSwitch';
+import { filterRegions, type BodySide } from '../logic/bodyMap';
 import {
   EMPTY_FILTERS,
   filterExercises,
@@ -44,6 +47,16 @@ const kindOptions: ChipOption<ExerciseKind | typeof ALL>[] = [
 ];
 const groupOptions = MUSCLE_GROUPS.map((g) => ({ key: g, label: MUSCLE_GROUP_LABELS[g].vi }));
 
+type ViewMode = 'list' | 'map';
+const viewModeOptions = [
+  { key: 'list', label: strings.viewModeList },
+  { key: 'map', label: strings.viewModeMap },
+] as const satisfies readonly { key: ViewMode; label: string }[];
+const sideOptions = [
+  { key: 'front', label: strings.sideFront },
+  { key: 'back', label: strings.sideBack },
+] as const satisfies readonly { key: BodySide; label: string }[];
+
 /** Nhóm con có bài, trong phạm vi loại bài đang chọn (tránh chip dẫn tới 0 bài). */
 function availableSubGroups(group: MuscleGroup | null, kind: ExerciseKind | null): SubGroup[] {
   if (group === null) return [];
@@ -54,6 +67,9 @@ export function ExercisesScreen() {
   const router = useRouter();
   const [filters, setFilters] = useState<ExerciseFilters>(EMPTY_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>('list');
+  // Mặt đang xem không giữ lại giữa hai lần mở Bản đồ: mở lại luôn là mặt trước (YC-18).
+  const [side, setSide] = useState<BodySide>('front');
   const update = (patch: Partial<ExerciseFilters>) => setFilters((f) => ({ ...f, ...patch }));
 
   const results = filterExercises(exercises, searchIndex, filters);
@@ -125,28 +141,54 @@ export function ExercisesScreen() {
             <Chip label={strings.clearFilters} onPress={() => setFilters(EMPTY_FILTERS)} />
           )}
         </View>
-        <SearchBar
-          label={strings.searchLabel}
-          placeholder={strings.searchPlaceholder}
-          value={filters.query}
-          onChangeText={(query) => update({ query })}
+        <ViewModeSwitch
+          label={strings.viewModeRow}
+          options={viewModeOptions}
+          value={viewMode}
+          onChange={(mode) => {
+            setViewMode(mode);
+            if (mode === 'map') setSide('front');
+          }}
         />
+        {viewMode === 'list' && (
+          <SearchBar
+            label={strings.searchLabel}
+            placeholder={strings.searchPlaceholder}
+            value={filters.query}
+            onChangeText={(query) => update({ query })}
+          />
+        )}
       </View>
-      {/* Hàng chip cuộn theo danh sách để khi bàn phím mở vẫn còn chỗ xem kết quả; ô tìm đứng yên
-          ngoài danh sách nên không mất focus khi danh sách dựng lại. */}
-      <FlashList
-        testID="exercise-list"
-        data={results}
-        ListHeaderComponent={filterChips}
-        keyExtractor={(e) => e.id}
-        keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => <ExerciseRow exercise={item} onPress={openExercise} />}
-        ListEmptyComponent={
-          <ThemedText muted style={styles.empty}>
-            {strings.empty}
+      {viewMode === 'map' ? (
+        <View style={styles.map}>
+          <ViewModeSwitch
+            label={strings.sideRow}
+            options={sideOptions}
+            value={side}
+            onChange={setSide}
+          />
+          <BodyMap side={side} regions={filterRegions(filters, side)} scale={1.4} />
+          <ThemedText muted style={styles.hint}>
+            {strings.bodyMapHint}
           </ThemedText>
-        }
-      />
+        </View>
+      ) : (
+        /* Hàng chip cuộn theo danh sách để khi bàn phím mở vẫn còn chỗ xem kết quả; ô tìm đứng yên
+           ngoài danh sách nên không mất focus khi danh sách dựng lại. */
+        <FlashList
+          testID="exercise-list"
+          data={results}
+          ListHeaderComponent={filterChips}
+          keyExtractor={(e) => e.id}
+          keyboardShouldPersistTaps="handled"
+          renderItem={({ item }) => <ExerciseRow exercise={item} onPress={openExercise} />}
+          ListEmptyComponent={
+            <ThemedText muted style={styles.empty}>
+              {strings.empty}
+            </ThemedText>
+          }
+        />
+      )}
       <FilterSheet
         visible={sheetOpen}
         initial={{ equipment: filters.equipment, levels: filters.levels }}
@@ -184,5 +226,14 @@ const styles = StyleSheet.create({
   empty: {
     paddingVertical: spacing.lg,
     textAlign: 'center',
+  },
+  map: {
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingTop: spacing.sm,
+  },
+  hint: {
+    textAlign: 'center',
+    paddingHorizontal: spacing.md,
   },
 });

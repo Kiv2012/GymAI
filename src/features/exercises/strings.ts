@@ -36,4 +36,12 @@ export const strings = {
   backToLibrary: 'Về thư viện',
   bodyMapLabel: (side: 'front' | 'back') =>
     side === 'front' ? 'Bản đồ cơ, mặt trước' : 'Bản đồ cơ, mặt sau',
+  viewModeRow: 'Chế độ xem',
+  viewModeList: 'Danh sách',
+  viewModeMap: 'Bản đồ',
+  sideRow: 'Mặt cơ thể',
+  sideFront: 'Trước',
+  sideBack: 'Sau',
+  bodyMapHint:
+    'Chạm vào một vùng cơ để xem bài tập, hoặc chọn nhóm cơ bằng hàng chip ở chế độ Danh sách',
 } as const;
