@@ -28,6 +28,8 @@ const config: ExpoConfig = {
   },
   plugins: [
     'expo-router',
+    // expo-status-bar từ 58.0.6 có config plugin; `expo install --fix` yêu cầu khai ở đây.
+    'expo-status-bar',
     [
       'expo-splash-screen',
       {
