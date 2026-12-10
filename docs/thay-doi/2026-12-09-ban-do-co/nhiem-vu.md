@@ -28,7 +28,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 2: Logic thuần (TDD)
 
-- [ ] **2. Bảng vùng → bộ lọc và bảng cơ → vùng**
+- [x] **2. Bảng vùng → bộ lọc và bảng cơ → vùng**
   - File: `logic/bodyMap.ts`, `__tests__/bodyMap.test.ts`
   - Test (YC-19, YC-20):
     - từng dòng của bảng YC-19, kể cả `deltoids` cho kết quả khác nhau ở mặt trước và mặt sau;
