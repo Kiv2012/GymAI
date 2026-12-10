@@ -5,7 +5,7 @@ import { renderWithProviders } from '@/test-utils/render';
 import { colors } from '@/theme';
 
 import { BodyMap } from '../components/BodyMap';
-import { DISABLED_SLUGS, SLUGS_BY_SIDE, type BodySide } from '../logic/bodyMap';
+import { BODY_SIDES, DISABLED_SLUGS, SLUGS_BY_SIDE, type BodySide } from '../logic/bodyMap';
 
 jest.mock('react-native-body-highlighter');
 
@@ -19,9 +19,9 @@ const part = (side: BodySide, slug: string) =>
 /** Mức tô và màu mà mock ghi vào accessibilityValue.text. */
 function partInfo(side: BodySide, slug: string) {
   const text = part(side, slug).props.accessibilityValue.text as string;
-  const m = /^intensity:(\d+) fill:(\S+) disabled:(\S+)$/.exec(text);
+  const m = /^intensity:(\d+) fill:(\S+)$/.exec(text);
   if (m?.[1] === undefined || m[2] === undefined) throw new Error(`accessibilityValue lạ: ${text}`);
-  return { intensity: Number(m[1]), fill: m[2], disabled: m[3] === 'true' };
+  return { intensity: Number(m[1]), fill: m[2] };
 }
 
 describe('BodyMap (YC-21)', () => {
@@ -74,9 +74,23 @@ describe('BodyMap (YC-21)', () => {
     );
 
     expect(partInfo('front', 'chest').fill).toBe(colors.light.primary);
-    expect(partInfo('front', 'triceps').fill).not.toBe(colors.light.primary);
-    expect(partInfo('front', 'triceps').fill).not.toBe(colors.light.surface);
+    // Chốt thẳng giá trị: nếu chỉ khẳng định "khác primary" thì hạ alpha xuống mức gần như vô hình
+    // (ví dụ 0F) vẫn xanh, mà YC-21 đòi vùng tô phải phân biệt được với nền.
+    expect(partInfo('front', 'triceps').fill).toBe(`${colors.light.primary}59`);
     expect(partInfo('front', 'abs').fill).toBe(colors.light.surface);
+  });
+
+  it('alpha của màu nhạt đủ đậm để phân biệt với nền (YC-21)', async () => {
+    await renderWithProviders(
+      <BodyMap side="front" regions={[{ slug: 'triceps', intensity: 2 }]} />,
+    );
+
+    const { fill } = partInfo('front', 'triceps');
+    const alpha = Number.parseInt(fill.slice(7, 9), 16);
+    expect({ fill, trongKhoang: alpha >= 0x40 && alpha <= 0xa0 }).toEqual({
+      fill,
+      trongKhoang: true,
+    });
   });
 
   it('màu tô lấy từ theme tối khi hệ điều hành ở chế độ tối', async () => {
@@ -104,18 +118,27 @@ describe('BodyMap (YC-21)', () => {
     expect(screen.queryByTestId('body-front-chest')).toBeNull();
   });
 
-  it.each(['light', 'dark'] as const)(
-    'mọi vùng trên hình đều lấy màu từ theme %s, không vùng nào giữ màu cứng của thư viện',
-    async (scheme) => {
-      mockColorScheme(scheme);
+  // Duyệt cả hai mặt: bốn vùng chỉ có ở mặt sau (upper-back, lower-back, gluteal, hamstring)
+  // phải được khẳng định luôn, nếu không một thay đổi bỏ sót nhánh mặt sau vẫn xanh.
+  it.each(
+    BODY_SIDES.flatMap((side) => (['light', 'dark'] as const).map((scheme) => [side, scheme])),
+  )(
+    'mặt %s, theme %s: mọi vùng đều lấy màu từ theme, không vùng nào giữ màu cứng của thư viện',
+    async (side, scheme) => {
+      mockColorScheme(scheme as 'light' | 'dark');
       await renderWithProviders(
-        <BodyMap side="front" regions={[{ slug: 'chest', intensity: 1 }]} />,
+        <BodyMap side={side as BodySide} regions={[{ slug: 'triceps', intensity: 1 }]} />,
       );
 
-      const theme = new Set(Object.values(colors[scheme]));
-      for (const slug of SLUGS_BY_SIDE.front) {
-        const { fill } = partInfo('front', slug);
-        expect({ slug, fill, tuTheme: theme.has(fill) }).toEqual({ slug, fill, tuTheme: true });
+      const theme = new Set<string>(Object.values(colors[scheme as 'light' | 'dark']));
+      for (const slug of SLUGS_BY_SIDE[side as BodySide]) {
+        const { fill } = partInfo(side as BodySide, slug);
+        expect({ side, slug, fill, tuTheme: theme.has(fill) }).toEqual({
+          side,
+          slug,
+          fill,
+          tuTheme: true,
+        });
       }
     },
   );

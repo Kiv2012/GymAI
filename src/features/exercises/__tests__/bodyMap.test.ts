@@ -1,5 +1,5 @@
 import { getExercises } from '@/lib/exercise-catalog';
-import { MUSCLES, type Muscle } from '@/lib/exercise-catalog/schema';
+import { MUSCLES, type Muscle, type MuscleGroup } from '@/lib/exercise-catalog/schema';
 
 import {
   BODY_SIDES,
@@ -78,20 +78,19 @@ describe('regionTarget: bảng vùng → nhóm cơ (YC-19)', () => {
   });
 
   it('mọi nhóm con mà bảng đặt ra đều có trong SUB_GROUPS_BY_GROUP của nhóm đó', () => {
-    const slugs = [
-      'chest',
-      'deltoids',
-      'obliques',
-      'trapezius',
-      'upper-back',
-      'lower-back',
-      'adductors',
-    ] as const;
+    // Duyệt MỌI vùng của cả hai mặt, không phải danh sách viết tay: nếu sau này thêm một vùng
+    // với nhóm con lạ thì `filtersForRegion` sẽ đặt một bộ lọc mà hàng chip không bao giờ hiện,
+    // người dùng chỉ xoá được bằng "Xoá lọc". Test này phải bắt được ngay.
     for (const side of BODY_SIDES) {
-      for (const slug of slugs) {
+      for (const slug of SLUGS_BY_SIDE[side]) {
         const target = regionTarget(slug, side);
-        if (target?.subGroup) {
-          expect(SUB_GROUPS_BY_GROUP[target.group]).toContain(target.subGroup);
+        if (target?.subGroup != null) {
+          expect({ slug, side, sub: target.subGroup, hopLe: true }).toEqual({
+            slug,
+            side,
+            sub: target.subGroup,
+            hopLe: SUB_GROUPS_BY_GROUP[target.group]?.includes(target.subGroup) ?? false,
+          });
         }
       }
     }
@@ -307,5 +306,55 @@ describe('SLUGS_BY_SIDE: vùng có trên từng mặt', () => {
 
   it('Lưng + Lưng dưới ở mặt trước không tô gì', () => {
     expect(filterRegions({ group: 'Back', subGroup: 'Lower back' }, 'front')).toEqual([]);
+  });
+});
+
+describe('filterRegions: nhóm con không ứng vùng nào thì tô nhạt vùng của nhóm (YC-19)', () => {
+  // Chủ dự án chốt 2026-12-10: thu hẹp bộ lọc không được làm bản đồ trắng. Nhóm con nào không ứng
+  // với vùng nào trên hình thì vẫn tô vùng của nhóm, nhưng ở mức 2 (nhạt) để báo "gần đúng".
+  it('Ngực + Ngực trên: mặt trước tô nhạt chest, mặt sau không có vùng ngực nên trống', () => {
+    const f = { group: 'Chest', subGroup: 'Upper chest' } as const;
+    expect(filterRegions(f, 'front')).toEqual([{ slug: 'chest', intensity: 2 }]);
+    expect(filterRegions(f, 'back')).toEqual([]);
+  });
+
+  it('Vai + Vai giữa: cả hai mặt tô nhạt deltoids', () => {
+    const f = { group: 'Shoulders', subGroup: 'Side delts' } as const;
+    expect(filterRegions(f, 'front')).toEqual([{ slug: 'deltoids', intensity: 2 }]);
+    expect(filterRegions(f, 'back')).toEqual([{ slug: 'deltoids', intensity: 2 }]);
+  });
+
+  it('Mông + Hông ngoài: mặt sau tô nhạt gluteal, mặt trước trống', () => {
+    const f = { group: 'Glutes', subGroup: 'Abductors' } as const;
+    expect(filterRegions(f, 'back')).toEqual([{ slug: 'gluteal', intensity: 2 }]);
+    expect(filterRegions(f, 'front')).toEqual([]);
+  });
+
+  it('nhóm con CÓ ứng vùng thì vẫn tô đậm, và mặt không có vùng đó vẫn trống', () => {
+    // Vai sau ứng với deltoids ở mặt sau, nên KHÔNG được rơi vào nhánh tô nhạt ở mặt trước.
+    const f = { group: 'Shoulders', subGroup: 'Rear delts' } as const;
+    expect(filterRegions(f, 'back')).toEqual([{ slug: 'deltoids', intensity: 1 }]);
+    expect(filterRegions(f, 'front')).toEqual([]);
+  });
+
+  it('nhóm vốn không có vùng nào (Core) thì vẫn trống, dù có nhóm con hay không', () => {
+    expect(filterRegions({ group: 'Core', subGroup: null }, 'front')).toEqual([]);
+    expect(filterRegions({ group: 'Core', subGroup: 'Obliques' }, 'front')).toEqual([]);
+    expect(filterRegions({ group: 'Core', subGroup: 'Lower back' }, 'back')).toEqual([]);
+  });
+
+  it('bất biến: nhóm nào có vùng thì mọi nhóm con của nhóm đó cũng tô được ở ít nhất một mặt', () => {
+    for (const [group, subs] of Object.entries(SUB_GROUPS_BY_GROUP)) {
+      const nhomCoVung = BODY_SIDES.some(
+        (side) => filterRegions({ group: group as MuscleGroup, subGroup: null }, side).length > 0,
+      );
+      if (!nhomCoVung) continue;
+      for (const sub of subs ?? []) {
+        const coTo = BODY_SIDES.some(
+          (side) => filterRegions({ group: group as MuscleGroup, subGroup: sub }, side).length > 0,
+        );
+        expect({ group, sub, coTo }).toEqual({ group, sub, coTo: true });
+      }
+    }
   });
 });

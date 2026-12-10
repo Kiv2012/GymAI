@@ -226,9 +226,25 @@ export function exerciseRegions(exercise: {
   ]);
 }
 
+/** Nhóm con này có ứng với vùng nào trên hình không, xét cả hai mặt. */
+function subGroupHasRegion(group: MuscleGroup, subGroup: SubGroup): boolean {
+  return BODY_SIDES.some((side) =>
+    SLUGS_BY_SIDE[side].some((slug) => {
+      const target = regionTarget(slug, side);
+      return target !== null && target.group === group && target.subGroup === subGroup;
+    }),
+  );
+}
+
 /**
- * Vùng cần tô trên bản đồ theo bộ lọc đang chọn (YC-19): vùng nào ứng với nhóm cơ
- * (và nhóm con, nếu có) thì tô đậm. Mặt nào không có vùng đó thì không tô gì.
+ * Vùng cần tô trên bản đồ theo bộ lọc đang chọn (YC-19).
+ *
+ * - Nhóm con ứng với vùng nào thì tô đậm đúng vùng đó. Mặt không có vùng đó thì không tô gì
+ *   (ví dụ Vai + Vai sau: chỉ tô ở mặt sau).
+ * - Nhóm con KHÔNG ứng với vùng nào trên hình (Ngực trên, Vai giữa, Hông ngoài) thì tô vùng của
+ *   nhóm ở mức nhạt, để thu hẹp bộ lọc không làm bản đồ trắng. Chủ dự án chốt 2026-12-10.
+ * - Nhóm vốn không có vùng nào (Core, Toàn thân) thì vẫn không tô gì: không vùng nào trên hình
+ *   ứng với chúng.
  */
 export function filterRegions(
   filters: Pick<ExerciseFilters, 'group' | 'subGroup'>,
@@ -237,11 +253,14 @@ export function filterRegions(
   const { group, subGroup } = filters;
   if (group === null) return [];
 
-  const slugs = SLUGS_BY_SIDE[side].filter((slug) => {
-    const target = regionTarget(slug, side);
-    if (target === null || target.group !== group) return false;
-    return subGroup === null || target.subGroup === subGroup;
-  });
+  const inGroup = SLUGS_BY_SIDE[side].filter((slug) => regionTarget(slug, side)?.group === group);
+  if (subGroup === null) return inGroup.map((slug) => ({ slug, intensity: 1 }));
 
-  return slugs.map((slug) => ({ slug, intensity: 1 }));
+  if (!subGroupHasRegion(group, subGroup)) {
+    return inGroup.map((slug) => ({ slug, intensity: 2 }));
+  }
+
+  return inGroup
+    .filter((slug) => regionTarget(slug, side)?.subGroup === subGroup)
+    .map((slug) => ({ slug, intensity: 1 }));
 }
