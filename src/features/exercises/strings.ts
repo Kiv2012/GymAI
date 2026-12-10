@@ -34,4 +34,6 @@ export const strings = {
   notFoundTitle: 'Không tìm thấy bài tập',
   notFoundMessage: 'Bài tập này không có trong thư viện, hoặc đường dẫn đã sai.',
   backToLibrary: 'Về thư viện',
+  bodyMapLabel: (side: 'front' | 'back') =>
+    side === 'front' ? 'Bản đồ cơ, mặt trước' : 'Bản đồ cơ, mặt sau',
 } as const;

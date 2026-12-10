@@ -51,7 +51,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 3: Màn thư viện
 
-- [ ] **4. Component BodyMap và mock**
+- [x] **4. Component BodyMap và mock**
   - File: `components/BodyMap.tsx`, `__mocks__/react-native-body-highlighter.tsx`, `__tests__/BodyMap.test.tsx`
   - Test (YC-21): dùng mock:
     - nhãn đọc được "Bản đồ cơ, mặt trước" / "mặt sau";
@@ -123,3 +123,73 @@ Bố cục file dự kiến:
 ## Lệch kế hoạch
 
 <!-- Ghi trong lúc làm: nhiệm vụ sai, thiếu, phát sinh, và cách xử lý. Đổi phạm vi thì phải quay lại Cổng 1. -->
+
+### NV1. Thư viện chạy được trong Jest, không cần `transformIgnorePatterns`
+Rủi ro "thư viện không chạy trong Jest (ESM)" trong đề xuất không xảy ra: `react-native-body-highlighter`
+phát hành dạng CommonJS (`dist/index.js`, `"use strict"` + `__importStar`), nên Jest nạp thẳng được.
+`jest.config.js` không phải sửa.
+
+`pnpm why react-native-svg` chỉ ra một bản (15.16.0), dùng chung cho app và cho body-highlighter,
+nên rủi ro "hai bản svg" cũng không xảy ra. Không cần `overrides`.
+
+### NV1. Kiểm tra cung ứng của hai thư viện mới (chủ dự án yêu cầu 2026-12-10)
+Thêm 13 gói: 2 gói trực tiếp và 11 gói gián tiếp (`css-select`, `css-tree`, `css-what`,
+`dom-serializer`, `domelementtype`, `domhandler`, `domutils`, `entities`, `mdn-data`,
+`nth-check`, `boolbase`) — đều là nhánh phân tích CSS của `react-native-svg`.
+
+| Mục kiểm | Kết quả |
+|---|---|
+| Script cài đặt (`preinstall`/`install`/`postinstall`) | Không gói nào có. Hai gói trực tiếp chỉ có `prepare`, mà `prepare` không chạy khi cài từ tarball registry; pnpm v10 cũng chặn script build trừ khi khai trong `allowBuilds` (đang chỉ có `@parcel/watcher: false`) |
+| Khoá băm toàn vẹn | Cả hai được ghim bản chính xác kèm `integrity: sha512-…` trong `pnpm-lock.yaml`. pnpm báo "Lockfile passes supply-chain policies" |
+| Mẫu mã nguy hiểm (`eval`, `new Function`, `child_process`, `XMLHttpRequest`, `WebSocket`, `atob`, `process.env`, `fetch`) | `react-native-body-highlighter`: không có mẫu nào. 11 gói gián tiếp: không có mẫu nào |
+| Đọc toàn bộ mã | body-highlighter chỉ có **249 dòng mã thật** (`index.js` 140, hai `Svg*Wrapper` 49+49, `differenceWith` 11); đã đọc hết, chỉ dựng React + `react-native-svg`, không đụng mạng, file hay tiến trình |
+| Dữ liệu hình | 4 file `assets/*.js` chỉ là mảng `{slug, color, path}` với `path` toàn chuỗi; không có `require`, `import`, `eval`, `process` |
+| Nguồn gốc, độ chín | body-highlighter: MIT, phát hành từ 2019-01-27, 33 bản, ~54k lượt tải/tuần, nhịp phát hành đều, bản 3.2.0 ra 2026-04-13. react-native-svg: MIT, Software Mansion, ~14,9 triệu lượt tải/tuần, nằm trong `bundledNativeModules.json` của Expo SDK 58 |
+| `pnpm audit --audit-level high` | Đạt (không có lỗ hổng cao hay nghiêm trọng) |
+
+**Hai điểm cần theo dõi, không chặn:**
+1. `react-native-body-highlighter` chỉ có **một maintainer** (`hichamelbsi`) và package.json phát hành
+   **không khai trường `repository`**. Rủi ro chính là tài khoản npm bị chiếm. Giảm bằng: lockfile ghim
+   bản và băm, chính sách tuổi phát hành tối thiểu của pnpm, và chỉ nâng bản khi có lý do.
+   Mã nhỏ (249 dòng) nên đọc lại được mỗi lần nâng.
+2. `pnpm audit` thêm **3 cảnh báo mức trung bình mới** cho `css-what` (GHSA-4x64-245j-54h4,
+   GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff: tràn ngăn xếp và tiêm selector khi phân tích selector CSS
+   lồng sâu), vào qua `react-native-svg > css-select > css-what`. Chưa có bản vá trong nhánh
+   `react-native-svg` của SDK 58 (cần `css-what >= 8.1.0`). **Không khai thác được ở đây:** app
+   không nhận selector CSS từ bên ngoài; SVG duy nhất là hình tĩnh đóng trong thư viện. Nhánh dùng
+   `fetch` của `react-native-svg` chỉ nằm trong `SvgUri`/`SvgFromUri`, mà app không dùng
+   (nhiệm vụ 8 có test chặn). Ghi vào nợ kỹ thuật ở `/hoan-tat`, nâng khi Expo nâng `react-native-svg`.
+
+### NV4. Không dùng `disabledParts` của thư viện
+Đề xuất (YC-19) ghi khoá vùng bằng `disabledParts`. Đọc mã thư viện thì thấy `getColorToFill` trả
+màu **cứng `#EBEBE4`** cho mọi vùng trong `disabledParts`, không theo theme và không đè được bằng
+`styles.fill`. Ở chế độ tối (nền `#1B1D22`) thì đầu, bàn tay và bàn chân sẽ sáng trắng, trái với
+YC-21 ("màu PHẢI lấy từ token theme").
+
+Thay bằng: `BodyMap` tự bỏ qua chạm vào vùng trong `DISABLED_SLUGS`, và tô các vùng đó bằng token
+`border`. Hành vi người dùng thấy vẫn đúng YC-19 ("không chạm được"), và màu theo theme đúng YC-21.
+Có test cho cả hai.
+
+### NV4. Nhãn đọc được của thư viện đè lên nhãn tiếng Việt
+`SvgMaleWrapper` đặt `accessible={true}` và `accessibilityLabel="male-body-front"` (tiếng Anh) lên
+thẻ `Svg`, các đường viền bên trong cũng `accessible`. Nếu chỉ bọc một `View` có nhãn ở ngoài thì
+trình đọc màn hình vẫn đọc nhãn tiếng Anh. Sửa: bọc thêm một `View` có
+`accessibilityElementsHidden` + `importantForAccessibility="no-hide-descendants"` quanh `Body`,
+và đặt nhãn tiếng Việt ở `View` ngoài cùng. Giấu khỏi trình đọc màn hình không chặn chạm; theo
+YC-21, người dùng trình đọc màn hình chọn nhóm cơ bằng hàng chip ở chế độ Danh sách.
+
+### NV4. Tên file test trùng nhau khi bỏ qua hoa thường (Windows)
+Kế hoạch đặt test component ở `__tests__/BodyMap.test.tsx`, cạnh test logic `__tests__/bodyMap.test.ts`.
+Trên Windows (hệ thống file không phân biệt hoa thường), TypeScript **lặng lẽ bỏ qua** một trong hai
+file: `tsc --listFilesOnly` không liệt kê `BodyMap.test.tsx`, và `pnpm lint` báo
+"was not found by the project service". Nghĩa là file đó không được typecheck, mà Jest vẫn chạy nó
+— một lỗ im lặng.
+
+Đổi tên: `BodyMapComponent.test.tsx` (dùng mock) và `BodyMapReal.test.tsx` (dùng thư viện thật,
+phải tách file vì `jest.mock` áp cho cả file). Sau khi đổi, typecheck mới bắt được 2 lỗi kiểu
+trong file đó, xác nhận trước đó nó không hề được kiểm.
+
+### NV4. Test phải `await` cả `render` và `fireEvent`
+RNTL v13 + React 19: `render` và `fireEvent.press` trả promise. Không `await` thì `screen` báo
+"`render` function has not been called", và act() chồng nhau làm hỏng các test sau trong cùng file.
+Đã theo mẫu sẵn có của repo (`ErrorFallback.test.tsx`).
