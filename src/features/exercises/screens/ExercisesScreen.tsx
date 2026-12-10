@@ -1,7 +1,7 @@
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Screen, ThemedText } from '@/components/ui';
 import {
@@ -160,7 +160,9 @@ export function ExercisesScreen() {
         )}
       </View>
       {viewMode === 'map' ? (
-        <View style={styles.map}>
+        /* Cuộn được: hình cao 400dp × scale, trên máy 360×640 thì phần dưới hình và dòng gợi ý
+           sẽ nằm ngoài màn hình nếu không cuộn (xem "Lệch kế hoạch", nhiệm vụ 8). */
+        <ScrollView testID="body-map-area" contentContainerStyle={styles.map}>
           <ViewModeSwitch
             label={strings.sideRow}
             options={sideOptions}
@@ -170,19 +172,18 @@ export function ExercisesScreen() {
           <BodyMap
             side={side}
             regions={filterRegions(filters, side)}
-            scale={1.4}
+            scale={1.2}
+            // BodyMap chỉ gọi lại với vùng ứng được nhóm cơ: vùng bị khoá nó đã chặn
+            // (bất biến có test trong bodyMap.test.ts và BodyMapComponent.test.tsx).
             onRegionPress={(slug, pressedSide) => {
-              const next = filtersForRegion(filters, slug, pressedSide, exercises);
-              // Vùng bị khoá: filtersForRegion trả về chính bộ lọc cũ, nên ở lại Bản đồ (YC-19).
-              if (next === filters) return;
-              setFilters(next);
+              setFilters(filtersForRegion(filters, slug, pressedSide, exercises));
               setViewMode('list');
             }}
           />
           <ThemedText muted style={styles.hint}>
             {strings.bodyMapHint}
           </ThemedText>
-        </View>
+        </ScrollView>
       ) : (
         /* Hàng chip cuộn theo danh sách để khi bàn phím mở vẫn còn chỗ xem kết quả; ô tìm đứng yên
            ngoài danh sách nên không mất focus khi danh sách dựng lại. */
@@ -242,6 +243,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingTop: spacing.sm,
+    paddingBottom: spacing.lg,
   },
   hint: {
     textAlign: 'center',

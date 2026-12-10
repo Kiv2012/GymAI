@@ -20,7 +20,7 @@ const part = (side: BodySide, slug: string) =>
 function partInfo(side: BodySide, slug: string) {
   const text = part(side, slug).props.accessibilityValue.text as string;
   const m = /^intensity:(\d+) fill:(\S+) disabled:(\S+)$/.exec(text);
-  if (m === null) throw new Error(`accessibilityValue lạ: ${text}`);
+  if (m?.[1] === undefined || m[2] === undefined) throw new Error(`accessibilityValue lạ: ${text}`);
   return { intensity: Number(m[1]), fill: m[2], disabled: m[3] === 'true' };
 }
 
@@ -103,6 +103,22 @@ describe('BodyMap (YC-21)', () => {
     expect(screen.queryByLabelText('Bản đồ cơ, mặt trước')).toBeNull();
     expect(screen.queryByTestId('body-front-chest')).toBeNull();
   });
+
+  it.each(['light', 'dark'] as const)(
+    'mọi vùng trên hình đều lấy màu từ theme %s, không vùng nào giữ màu cứng của thư viện',
+    async (scheme) => {
+      mockColorScheme(scheme);
+      await renderWithProviders(
+        <BodyMap side="front" regions={[{ slug: 'chest', intensity: 1 }]} />,
+      );
+
+      const theme = new Set(Object.values(colors[scheme]));
+      for (const slug of SLUGS_BY_SIDE.front) {
+        const { fill } = partInfo('front', slug);
+        expect({ slug, fill, tuTheme: theme.has(fill) }).toEqual({ slug, fill, tuTheme: true });
+      }
+    },
+  );
 
   it('vùng không được tô có mức 0', async () => {
     await renderWithProviders(<BodyMap side="front" regions={[{ slug: 'chest', intensity: 1 }]} />);

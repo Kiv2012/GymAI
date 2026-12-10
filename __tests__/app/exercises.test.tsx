@@ -401,6 +401,19 @@ describe('thư viện bài tập: chế độ Danh sách / Bản đồ (YC-18, Y
     expect(screen.getByText(`${countFor({ group: 'Chest' })} bài`)).toBeOnTheScreen();
   });
 
+  it('vùng bản đồ cuộn được, để trên màn hình nhỏ vẫn tới được hình và dòng gợi ý', async () => {
+    await openLibrary();
+
+    await fireEvent.press(chip('Bản đồ'));
+
+    // Hình cao 400dp × scale, cộng tiêu đề và hai hàng nút thì vượt màn hình 640dp.
+    // Không có ScrollView thì phần dưới hình và dòng gợi ý bị cắt, không chạm tới được.
+    const area = screen.getByTestId('body-map-area');
+    expect(area).toBeOnTheScreen();
+    expect(within(area).getByText(hint)).toBeOnTheScreen();
+    expect(within(area).getByLabelText('Bản đồ cơ, mặt trước')).toBeOnTheScreen();
+  });
+
   it('các nút chế độ xem và nút đổi mặt đều tự cao tối thiểu 48dp', async () => {
     await openLibrary();
     await fireEvent.press(chip('Bản đồ'));

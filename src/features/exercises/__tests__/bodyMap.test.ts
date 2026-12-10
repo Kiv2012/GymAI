@@ -58,6 +58,17 @@ describe('regionTarget: bảng vùng → nhóm cơ (YC-19)', () => {
     },
   );
 
+  it('bất biến: mọi vùng trên hình đều HOẶC có nhóm cơ, HOẶC bị khoá — không có vùng lửng lơ', () => {
+    for (const side of BODY_SIDES) {
+      for (const slug of SLUGS_BY_SIDE[side]) {
+        const mapped = regionTarget(slug, side) !== null;
+        const locked = DISABLED_SLUGS.includes(slug);
+        // Đúng một trong hai: vùng chạm được thì phải ra nhóm cơ; không ra nhóm thì phải bị khoá.
+        expect({ side, slug, mapped, locked }).toEqual({ side, slug, mapped: !locked, locked });
+      }
+    }
+  });
+
   it('mọi vùng có trong bảng đều không bị khoá', () => {
     for (const side of BODY_SIDES) {
       for (const slug of DISABLED_SLUGS) {

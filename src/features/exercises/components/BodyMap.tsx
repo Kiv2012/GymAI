@@ -5,6 +5,7 @@ import { useTheme } from '@/theme';
 
 import {
   DISABLED_SLUGS,
+  SLUGS_BY_SIDE,
   type BodySide,
   type BodySlug,
   type RegionHighlight,
@@ -31,6 +32,10 @@ export type BodyMapProps = {
  * Không dùng `disabledParts` của thư viện: nó tô vùng bị khoá bằng màu cứng `#EBEBE4`,
  * không theo theme (xem "Lệch kế hoạch", nhiệm vụ 4). Thay vào đó vùng bị khoá nhận
  * màu `border` từ theme, và chạm vào thì không gọi `onRegionPress`.
+ *
+ * Cũng không dựa vào `defaultFill`: mỗi vùng trong assets của thư viện tự khai `color: '#3f3f3f'`,
+ * mà `getColorToFill` ưu tiên màu đó trước `defaultFill`, nên `defaultFill` không có tác dụng.
+ * Vì vậy `data` phải có một mục cho MỌI vùng của mặt đang xem (xem "Lệch kế hoạch", nhiệm vụ 8).
  */
 export function BodyMap({
   side,
@@ -44,11 +49,14 @@ export function BodyMap({
   // intensity 1 là đậm, 2 là nhạt. Màu nhạt là primary pha trong suốt, nên hợp cả nền sáng lẫn tối.
   const fillColors = [colors.primary, `${colors.primary}59`] as const;
 
-  const data = [
-    ...regions.map((r) => ({ slug: r.slug, intensity: r.intensity })),
-    // Vùng không chạm được: tô bằng màu viền để thấy rõ là phần trơ, nhưng vẫn theo theme.
-    ...DISABLED_SLUGS.map((slug) => ({ slug, styles: { fill: colors.border } })),
-  ];
+  const intensityBySlug = new Map(regions.map((r) => [r.slug, r.intensity]));
+  const data = SLUGS_BY_SIDE[side].map((slug) => {
+    const intensity = intensityBySlug.get(slug);
+    if (intensity !== undefined) return { slug, intensity };
+    // Vùng không chạm được: màu viền, để thấy rõ là phần trơ. Vùng còn lại: màu nền.
+    const fill = DISABLED_SLUGS.includes(slug) ? colors.border : colors.surface;
+    return { slug, styles: { fill } };
+  });
 
   const label = decorative
     ? {}
@@ -66,7 +74,9 @@ export function BodyMap({
         rồi tự đặt nhãn tiếng Việt ở View ngoài (YC-21). Giấu khỏi trình đọc màn hình không chặn
         chạm; người dùng trình đọc màn hình chọn nhóm cơ bằng hàng chip ở chế độ Danh sách.
       */}
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {/* aria-hidden: RN map sang accessibilityElementsHidden + importantForAccessibility trên
+          native, và sang aria-hidden trên web, nên một prop đủ cho cả ba nền tảng. */}
+      <View aria-hidden>
         <Body
           data={data}
           side={side}

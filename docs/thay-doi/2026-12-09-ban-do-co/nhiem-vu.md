@@ -98,7 +98,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn cuối: Hoàn thiện
 
-- [ ] **8. Kiểm tra toàn bộ, đo trên máy thật**
+- [x] **8. Kiểm tra toàn bộ, đo trên máy thật**
   - Kiểm tra: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:coverage`, `npx expo export --platform android`, `pnpm dlx expo-doctor`. Mong đợi: tất cả ĐẠT, độ phủ ≥ 80%
   - Test (YC-22): `bundle.test.ts` xanh; grep `fetch|supabase|http` trong code mới không có kết quả
   - Đo:
@@ -204,3 +204,58 @@ hành vi đó, nên dùng lại cùng component (tham số hoá kiểu khoá) th
 RNTL v13 + React 19: `render` và `fireEvent.press` trả promise. Không `await` thì `screen` báo
 "`render` function has not been called", và act() chồng nhau làm hỏng các test sau trong cùng file.
 Đã theo mẫu sẵn có của repo (`ErrorFallback.test.tsx`).
+
+
+### NV8. Ba lỗi chỉ lộ ra khi xem bản web thật
+Test đều xanh nhưng xem trên web ở 360×640 thì thấy ba lỗi thật. Đã sửa, mỗi lỗi có test chặn.
+
+**1. Màu nền hình không theo theme (vi phạm YC-21).** Mỗi vùng trong assets của thư viện tự khai
+`color: '#3f3f3f'`, mà `getColorToFill` ưu tiên `bodyPart.color` **trước** `defaultFill`. Nên prop
+`defaultFill` hoàn toàn không có tác dụng: thân người luôn xám đậm `#3f3f3f` ở cả hai theme —
+ở chế độ sáng là hình xám đen trên nền trắng.
+
+*Vì sao test không bắt được:* mock tự viết tính màu theo `styles.fill → intensity → defaultFill`,
+tức là **dễ tính hơn thư viện thật** vì bỏ qua màu của assets. Đã chép bảng màu thật của assets vào
+mock và dựng lại đúng thứ tự ưu tiên của `getColorToFill`; sau đó hai test màu cũ lập tức đỏ.
+Sửa `BodyMap`: `data` nay có một mục cho **mọi** vùng của mặt đang xem (tô theo `intensity`, hoặc
+`styles.fill` là `border` cho vùng khoá, `surface` cho vùng còn lại). Thêm test duyệt mọi vùng ở
+cả hai theme, khẳng định không vùng nào giữ màu cứng của thư viện.
+Kiểm lại trên web: sáng `#F2F3F5`×58 + `#D9DCE1`×31; tối `#1B1D22`×58 + `#2E3138`×31.
+
+**2. Nhãn tiếng Anh của thư viện vẫn lọt ra trên web.** `accessibilityElementsHidden` và
+`importantForAccessibility` là prop riêng của iOS và Android; react-native-web bỏ qua, nên
+`aria-label="male-body-front"` của thư viện vẫn đọc được. Thay bằng một prop `aria-hidden`:
+React Native map nó sang hai prop native kia trên iOS/Android, và sang `aria-hidden` trên web.
+Kiểm lại trên web: `svg.closest('[aria-hidden="true"]')` nay khác null.
+
+**3. Dòng gợi ý nằm ngoài màn hình trên máy nhỏ (vi phạm YC-18).** Ở 360×640 với `scale={1.4}`,
+hình cao 560dp và kết thúc ở y=810; dòng gợi ý ở y=826, tức ngoài màn hình, **và trang không cuộn
+được** nên không tài nào tới được. Sửa: bọc vùng bản đồ trong `ScrollView` (`testID="body-map-area"`)
+và hạ `scale` còn 1.2 (hình 240×480). Thêm test khẳng định hình và dòng gợi ý đều nằm trong vùng
+cuộn đó. Kiểm lại trên web: vùng cuộn 658/402, cuộn xuống thì dòng gợi ý nằm gọn trong màn hình.
+
+### NV8. Cảnh báo của React chỉ có trên web, không sửa được
+Bản web in 7 cảnh báo từ **bên trong thư viện**: `Received true for a non-boolean attribute accessible`
+(do `SvgMaleWrapper` đặt `accessible={true}` lên `Path`) và `Unknown event handler property
+onStartShouldSetResponder / onResponderGrant / onResponderMove / onResponderTerminationRequest`
+(do react-native-svg xử lý chạm trên web). Không đến từ mã của dự án và không sửa được từ ngoài.
+Web chỉ dùng để xem nhanh, Android mới là nền tảng đích. Ghi lại để không mất công tìm lại.
+
+### NV8. Kết quả đo
+
+| Mục | Kết quả |
+|---|---|
+| Bundle Android (Hermes `.hbc`) | trước 4.375.062 B (4,17 MB) → sau 4.715.375 B (4,50 MB); **+340.313 B = +332 KB = +7,8%** |
+| `pnpm format:check` | ĐẠT |
+| `pnpm lint` | ĐẠT |
+| `pnpm typecheck` | ĐẠT |
+| `pnpm test:coverage` | **38 suite, 420 test xanh**; toàn dự án 99,53% dòng / 94,96% nhánh. Mã mới: `BodyMap.tsx`, `ViewModeSwitch.tsx`, `MuscleMap.tsx` đều 100%; `bodyMap.ts` 100% dòng, 96,42% nhánh |
+| `npx expo export --platform android` | ĐẠT |
+| `pnpm dlx expo-doctor` | 20/20 đạt |
+| `pnpm audit --audit-level high` | ĐẠT (3 cảnh báo trung bình của `css-what`, xem mục NV1) |
+| Grep `fetch|supabase|http` trong mã mới | không có kết quả; thêm test chặn trong `bundle.test.ts` (YC-22) |
+| Bản web 360×640, sáng và tối | ĐẠT sau khi sửa 3 lỗi trên. Chạm vùng vai mặt sau → về Danh sách, "Vai"+"Vai sau", **20 bài** (khớp dữ liệu). Trang chi tiết bench press: `chest` đậm, `deltoids`+`triceps` nhạt ở cả hai mặt, cả hai hình ẩn với trình đọc màn hình |
+
+**Còn thiếu, cần chủ dự án làm:** build APK preview và thử chạm từng vùng trên máy Android thật
+(`npx eas-cli build -p android --profile preview`). Đây là tiêu chí chấp nhận duy nhất chưa kiểm
+được ở đây, và là chỗ duy nhất xác nhận màu nhạt dạng `#RRGGBBAA` hiển thị đúng trên Android.
