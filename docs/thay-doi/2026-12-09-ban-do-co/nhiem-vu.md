@@ -39,7 +39,7 @@ Bố cục file dự kiến:
   - Kiểm tra: `pnpm test bodyMap`. Mong đợi: passed
   - Commit: `feat(ban-do-co): bảng vùng cơ và nhóm cơ`
 
-- [ ] **3. Dữ liệu tô màu**
+- [x] **3. Dữ liệu tô màu**
   - File: `logic/bodyMap.ts`, test
   - Test (YC-19, YC-20):
     - bench press: `chest` mức 1 (đậm); `deltoids` và `triceps` mức 2 (nhạt);

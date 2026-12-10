@@ -5,9 +5,13 @@ import {
   BODY_SIDES,
   DISABLED_SLUGS,
   REGION_FOR_MUSCLE,
+  SLUGS_BY_SIDE,
+  exerciseRegions,
+  filterRegions,
   filtersForRegion,
   regionTarget,
 } from '../logic/bodyMap';
+import type { ExerciseFilters } from '../logic/filter';
 import { SUB_GROUPS_BY_GROUP } from '../logic/subGroups';
 
 const all = getExercises();
@@ -163,5 +167,134 @@ describe('REGION_FOR_MUSCLE: bảng cơ → vùng (YC-20)', () => {
       (m: Muscle) => m !== 'cardiovascular system' && REGION_FOR_MUSCLE[m] === undefined,
     );
     expect(missing).toEqual([]);
+  });
+});
+
+describe('exerciseRegions: tô vùng cơ của một bài (YC-20)', () => {
+  const byId = (id: string) => {
+    const e = all.find((x) => x.id === id);
+    if (e === undefined) throw new Error(`Không có bài ${id}`);
+    return e;
+  };
+
+  it('bench press: chest mức 1 (đậm); deltoids và triceps mức 2 (nhạt)', () => {
+    expect(exerciseRegions(byId('Barbell_Bench_Press_-_Medium_Grip'))).toEqual([
+      { slug: 'chest', intensity: 1 },
+      { slug: 'deltoids', intensity: 2 },
+      { slug: 'triceps', intensity: 2 },
+    ]);
+  });
+
+  it('cơ vừa là chính vừa là phụ thì tô đậm, không lặp vùng', () => {
+    const e = {
+      ...byId('Barbell_Bench_Press_-_Medium_Grip'),
+      secondaryMuscles: ['chest', 'triceps'] as const,
+    };
+    expect(exerciseRegions(e)).toEqual([
+      { slug: 'chest', intensity: 1 },
+      { slug: 'triceps', intensity: 2 },
+    ]);
+  });
+
+  it('nhiều cơ cùng ra một vùng thì chỉ một mục', () => {
+    const e = {
+      ...byId('Barbell_Bench_Press_-_Medium_Grip'),
+      primaryMuscles: ['lats', 'middle back'] as const,
+      secondaryMuscles: [] as const,
+    };
+    expect(exerciseRegions(e)).toEqual([{ slug: 'upper-back', intensity: 1 }]);
+  });
+
+  it('cardio:run không có vùng nào', () => {
+    expect(exerciseRegions(byId('cardio:run'))).toEqual([]);
+  });
+
+  it('trên dữ liệu thật, mọi bài không phải cardio thuần đều có ít nhất một vùng', () => {
+    const withoutRegions = all
+      .filter((e) => exerciseRegions(e).length === 0)
+      .filter((e) =>
+        [...e.primaryMuscles, ...e.secondaryMuscles].some((m) => m !== 'cardiovascular system'),
+      );
+    expect(withoutRegions).toEqual([]);
+  });
+});
+
+describe('filterRegions: tô vùng đang lọc trên bản đồ (YC-19)', () => {
+  const base = {
+    query: '',
+    kind: null,
+    group: null,
+    subGroup: null,
+    equipment: [],
+    levels: [],
+    compoundOnly: false,
+  } as const;
+
+  it('Lưng + Lưng dưới chỉ tô lower-back', () => {
+    expect(filterRegions({ ...base, group: 'Back', subGroup: 'Lower back' }, 'back')).toEqual([
+      { slug: 'lower-back', intensity: 1 },
+    ]);
+  });
+
+  it('chỉ Lưng (không nhóm con) tô trapezius, upper-back và lower-back', () => {
+    const slugs = filterRegions({ ...base, group: 'Back', subGroup: null }, 'back').map(
+      (r) => r.slug,
+    );
+    expect(slugs.sort()).toEqual(['lower-back', 'trapezius', 'upper-back']);
+  });
+
+  it('Vai + Vai sau: mặt trước không tô gì, mặt sau tô deltoids', () => {
+    const f = { ...base, group: 'Shoulders', subGroup: 'Rear delts' } as const;
+    expect(filterRegions(f, 'front')).toEqual([]);
+    expect(filterRegions(f, 'back')).toEqual([{ slug: 'deltoids', intensity: 1 }]);
+  });
+
+  it('Vai + Vai trước: mặt trước tô deltoids, mặt sau không tô gì', () => {
+    const f = { ...base, group: 'Shoulders', subGroup: 'Front delts' } as const;
+    expect(filterRegions(f, 'front')).toEqual([{ slug: 'deltoids', intensity: 1 }]);
+    expect(filterRegions(f, 'back')).toEqual([]);
+  });
+
+  it('không có bộ lọc nhóm cơ thì không tô gì, kể cả khi đang tìm theo chữ', () => {
+    const withQuery: ExerciseFilters = { ...base, query: 'bench' };
+    expect(filterRegions(base, 'front')).toEqual([]);
+    expect(filterRegions(withQuery, 'front')).toEqual([]);
+  });
+
+  it('nhóm có vùng ở cả hai mặt: Tay sau tô ở mặt trước và mặt sau', () => {
+    expect(filterRegions({ ...base, group: 'Triceps' }, 'front')).toEqual([
+      { slug: 'triceps', intensity: 1 },
+    ]);
+    expect(filterRegions({ ...base, group: 'Triceps' }, 'back')).toEqual([
+      { slug: 'triceps', intensity: 1 },
+    ]);
+  });
+
+  it('nhóm không có vùng nào (Full Body) thì không tô gì', () => {
+    expect(filterRegions({ ...base, group: 'Full Body' }, 'front')).toEqual([]);
+    expect(filterRegions({ ...base, group: 'Full Body' }, 'back')).toEqual([]);
+  });
+});
+
+describe('SLUGS_BY_SIDE: vùng có trên từng mặt', () => {
+  it('mặt trước không có vùng lưng và mông, mặt sau không có vùng ngực và bụng', () => {
+    expect(SLUGS_BY_SIDE.front).not.toContain('upper-back');
+    expect(SLUGS_BY_SIDE.front).not.toContain('lower-back');
+    expect(SLUGS_BY_SIDE.front).not.toContain('gluteal');
+    expect(SLUGS_BY_SIDE.front).not.toContain('hamstring');
+    expect(SLUGS_BY_SIDE.back).not.toContain('chest');
+    expect(SLUGS_BY_SIDE.back).not.toContain('abs');
+    expect(SLUGS_BY_SIDE.back).not.toContain('obliques');
+    expect(SLUGS_BY_SIDE.back).not.toContain('quadriceps');
+  });
+
+  it('chỉ Lưng ở mặt trước chỉ tô trapezius', () => {
+    expect(filterRegions({ group: 'Back', subGroup: null }, 'front')).toEqual([
+      { slug: 'trapezius', intensity: 1 },
+    ]);
+  });
+
+  it('Lưng + Lưng dưới ở mặt trước không tô gì', () => {
+    expect(filterRegions({ group: 'Back', subGroup: 'Lower back' }, 'front')).toEqual([]);
   });
 });

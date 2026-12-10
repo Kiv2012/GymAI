@@ -71,6 +71,53 @@ const REGION_TARGETS: Partial<Record<BodySlug, RegionTarget | Record<BodySide, R
   tibialis: { group: 'Calves', subGroup: null },
 };
 
+/**
+ * Vùng có trên hình của từng mặt, theo tài sản của thư viện (`bodyFront`, `bodyBack`).
+ * Dùng để không tô một vùng ở mặt không có nó, ví dụ `upper-back` ở mặt trước.
+ * Test `BodyMap.test.tsx` đối chiếu bảng này với thư viện thật.
+ */
+export const SLUGS_BY_SIDE: Record<BodySide, readonly BodySlug[]> = {
+  front: [
+    'chest',
+    'obliques',
+    'abs',
+    'biceps',
+    'triceps',
+    'neck',
+    'trapezius',
+    'deltoids',
+    'adductors',
+    'quadriceps',
+    'knees',
+    'tibialis',
+    'calves',
+    'forearm',
+    'hands',
+    'ankles',
+    'feet',
+    'head',
+    'hair',
+  ],
+  back: [
+    'neck',
+    'trapezius',
+    'deltoids',
+    'upper-back',
+    'triceps',
+    'lower-back',
+    'forearm',
+    'gluteal',
+    'adductors',
+    'hamstring',
+    'calves',
+    'ankles',
+    'feet',
+    'hands',
+    'head',
+    'hair',
+  ],
+};
+
 /** Vùng không ứng với nhóm cơ nào nên không chạm được (YC-19). */
 export const DISABLED_SLUGS: readonly BodySlug[] = [
   'ankles',
@@ -138,3 +185,63 @@ export const REGION_FOR_MUSCLE: Partial<Record<Muscle, BodySlug>> = {
   calves: 'calves',
   neck: 'neck',
 };
+
+/** Mức tô: 1 là đậm (cơ chính, hoặc vùng đang lọc), 2 là nhạt (cơ phụ). Khớp `colors` của thư viện. */
+export type RegionIntensity = 1 | 2;
+
+/** Một vùng cần tô và mức tô của nó. */
+export type RegionHighlight = { slug: BodySlug; intensity: RegionIntensity };
+
+/** Gom vùng theo mức, mức đậm thắng mức nhạt, giữ thứ tự gặp lần đầu. */
+function mergeRegions(entries: readonly RegionHighlight[]): RegionHighlight[] {
+  const bySlug = new Map<BodySlug, RegionIntensity>();
+  for (const { slug, intensity } of entries) {
+    const current = bySlug.get(slug);
+    if (current === undefined || intensity < current) bySlug.set(slug, intensity);
+  }
+  return [...bySlug].map(([slug, intensity]) => ({ slug, intensity }));
+}
+
+function regionsForMuscles(
+  muscles: readonly Muscle[],
+  intensity: RegionIntensity,
+): RegionHighlight[] {
+  return muscles.flatMap((m) => {
+    const slug = REGION_FOR_MUSCLE[m];
+    return slug === undefined ? [] : [{ slug, intensity }];
+  });
+}
+
+/**
+ * Vùng cần tô cho một bài ở trang chi tiết (YC-20): cơ chính tô đậm, cơ phụ tô nhạt.
+ * Cơ vừa chính vừa phụ thì tô đậm. Bài chỉ có cơ không ánh xạ được (cardio thuần) cho mảng rỗng.
+ */
+export function exerciseRegions(exercise: {
+  readonly primaryMuscles: readonly Muscle[];
+  readonly secondaryMuscles: readonly Muscle[];
+}): RegionHighlight[] {
+  return mergeRegions([
+    ...regionsForMuscles(exercise.primaryMuscles, 1),
+    ...regionsForMuscles(exercise.secondaryMuscles, 2),
+  ]);
+}
+
+/**
+ * Vùng cần tô trên bản đồ theo bộ lọc đang chọn (YC-19): vùng nào ứng với nhóm cơ
+ * (và nhóm con, nếu có) thì tô đậm. Mặt nào không có vùng đó thì không tô gì.
+ */
+export function filterRegions(
+  filters: Pick<ExerciseFilters, 'group' | 'subGroup'>,
+  side: BodySide,
+): RegionHighlight[] {
+  const { group, subGroup } = filters;
+  if (group === null) return [];
+
+  const slugs = SLUGS_BY_SIDE[side].filter((slug) => {
+    const target = regionTarget(slug, side);
+    if (target === null || target.group !== group) return false;
+    return subGroup === null || target.subGroup === subGroup;
+  });
+
+  return slugs.map((slug) => ({ slug, intensity: 1 }));
+}
