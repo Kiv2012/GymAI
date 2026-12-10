@@ -25,6 +25,7 @@ export const strings = {
   description: 'Mô tả',
   primaryMuscles: 'Cơ chính',
   secondaryMuscles: 'Cơ phụ',
+  muscleMap: 'Vùng cơ',
   steps: 'Các bước',
   stepTitle: (n: number, title: string) => `${n}. ${title}`,
   breathing: 'Cách thở',

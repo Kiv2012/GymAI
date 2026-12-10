@@ -115,3 +115,87 @@ describe('id không tồn tại (YC-16)', () => {
 function escape(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+describe('trang chi tiết: mục "Vùng cơ" (YC-20)', () => {
+  /** Vùng trên hình. Hình ẩn với trình đọc màn hình (YC-20) nên phải tìm cả phần ẩn. */
+  const region = (side: 'front' | 'back', slug: string) =>
+    screen.getByTestId(`body-${side}-${slug}`, { includeHiddenElements: true });
+
+  const intensity = (side: 'front' | 'back', slug: string) => {
+    const text = region(side, slug).props.accessibilityValue.text as string;
+    const m = /^intensity:(\d+)/.exec(text);
+    if (m === null) throw new Error(`accessibilityValue lạ: ${text}`);
+    return Number(m[1]);
+  };
+
+  it('bench press: có mục "Vùng cơ" với hình trước và sau', async () => {
+    await renderRouter('./app', { initialUrl: BENCH });
+
+    expect(screen.getByRole('header', { name: 'Vùng cơ' })).toBeOnTheScreen();
+    expect(screen.getByTestId('body-front', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByTestId('body-back', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('bench press: chest tô đậm (mức 1); deltoids và triceps tô nhạt (mức 2)', async () => {
+    await renderRouter('./app', { initialUrl: BENCH });
+
+    expect(intensity('front', 'chest')).toBe(1);
+    expect(intensity('front', 'deltoids')).toBe(2);
+    expect(intensity('front', 'triceps')).toBe(2);
+    // Mặt sau cũng tô các vùng có ở mặt đó.
+    expect(intensity('back', 'deltoids')).toBe(2);
+    expect(intensity('back', 'triceps')).toBe(2);
+    // Vùng không liên quan thì không tô.
+    expect(intensity('front', 'quadriceps')).toBe(0);
+    expect(intensity('back', 'hamstring')).toBe(0);
+  });
+
+  it('hình ẩn với trình đọc màn hình, vì "Cơ chính" và "Cơ phụ" đã đọc bằng chữ', async () => {
+    await renderRouter('./app', { initialUrl: BENCH });
+
+    expect(screen.queryByLabelText('Bản đồ cơ, mặt trước')).toBeNull();
+    expect(screen.queryByLabelText('Bản đồ cơ, mặt sau')).toBeNull();
+    expect(screen.queryByTestId('body-front')).toBeNull();
+    expect(screen.getByText('Vai, Tay sau')).toBeOnTheScreen();
+  });
+
+  it('chạm vùng cơ trên trang chi tiết không điều hướng đi đâu (chỉ để xem)', async () => {
+    const router = await renderRouter('./app', { initialUrl: BENCH });
+
+    await fireEvent.press(region('front', 'chest'));
+
+    expect(router.getPathname()).toBe('/exercise/Barbell_Bench_Press_-_Medium_Grip');
+  });
+
+  it('cardio:run không có mục "Vùng cơ" vì không ánh xạ được cơ nào', async () => {
+    await renderRouter('./app', { initialUrl: '/exercise/cardio:run' });
+
+    expect(screen.queryByRole('header', { name: 'Vùng cơ' })).toBeNull();
+    expect(screen.queryByTestId('body-front', { includeHiddenElements: true })).toBeNull();
+  });
+
+  it('mục "Vùng cơ" nằm ngay sau mục "Cơ phụ"', async () => {
+    await renderRouter('./app', { initialUrl: BENCH });
+
+    const headers = screen
+      .getAllByRole('header')
+      .map((h) => h.props.children as string)
+      .filter((t) => typeof t === 'string');
+
+    expect(headers.indexOf('Vùng cơ')).toBe(headers.indexOf('Cơ phụ') + 1);
+  });
+
+  it('không có cơ phụ thì mục "Vùng cơ" nằm ngay sau "Cơ chính"', async () => {
+    await renderRouter('./app', { initialUrl: '/exercise/3_4_Sit-Up' });
+
+    const headers = screen
+      .getAllByRole('header')
+      .map((h) => h.props.children as string)
+      .filter((t) => typeof t === 'string');
+
+    expect(headers).not.toContain('Cơ phụ');
+    expect(headers.indexOf('Vùng cơ')).toBe(headers.indexOf('Cơ chính') + 1);
+    expect(intensity('front', 'abs')).toBe(1);
+    expect(intensity('front', 'chest')).toBe(0);
+  });
+});

@@ -86,7 +86,7 @@ Bố cục file dự kiến:
 
 ## Giai đoạn 4: Trang chi tiết
 
-- [ ] **7. Mục "Vùng cơ"**
+- [x] **7. Mục "Vùng cơ"**
   - File: `components/detail/MuscleMap.tsx`, `screens/ExerciseDetailScreen.tsx`, `__tests__/app/exercise-detail.test.tsx`
   - Test (YC-20):
     - bench press có mục "Vùng cơ", tô đúng mức;

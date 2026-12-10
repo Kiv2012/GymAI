@@ -15,9 +15,11 @@ import {
 import { spacing, useTheme } from '@/theme';
 
 import { IllustrationPlaceholder } from '../components/detail/IllustrationPlaceholder';
+import { MuscleMap } from '../components/detail/MuscleMap';
 import { Section } from '../components/detail/Section';
 import { SimilarList } from '../components/detail/SimilarList';
 import { TagList } from '../components/detail/TagList';
+import { exerciseRegions } from '../logic/bodyMap';
 import { displayName, equipmentText } from '../logic/display';
 import { findSimilar } from '../logic/similar';
 import { strings } from '../strings';
@@ -87,6 +89,8 @@ function ExerciseDetail({
   const muscles = (list: Exercise['primaryMuscles']) =>
     list.map((m) => MUSCLE_LABELS[m].vi).join(', ');
   const rest = e.recommendation.rest.vi;
+  // Bài chỉ có cơ không ánh xạ được (cardio thuần) thì ẩn cả mục (YC-20).
+  const regions = exerciseRegions(e);
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
@@ -110,6 +114,11 @@ function ExerciseDetail({
       {e.secondaryMuscles.length > 0 && (
         <Section title={strings.secondaryMuscles}>
           <ThemedText>{muscles(e.secondaryMuscles)}</ThemedText>
+        </Section>
+      )}
+      {regions.length > 0 && (
+        <Section title={strings.muscleMap}>
+          <MuscleMap regions={regions} />
         </Section>
       )}
       <Section title={strings.steps}>
